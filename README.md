@@ -1,129 +1,51 @@
-# 无人机通信定位一体化协同优化：毕业设计研究分支
+# 多无人机通信定位轨迹规划
 
-本分支用于吴泽龙硕士毕业设计的模型修订、算法研究与仿真实验。项目以现有 CL 工作中的**通信定位质量地图／指纹辅助规划**为基础，先核验理论、实现和实验结论，再开展毕业论文相关的扩展研究。
+本项目按体素组织城市场景和通信定位服务。离线保存逐站链路增益和定位误差下界（PEB），在线结合站点负载生成候选通定指纹。
 
-研究方向暂定为：**基于多智能体强化学习的无人机通信定位一体化协同优化**。正式题目及新增内容根据模型核验、实验结果和导师意见确定。
+正式主对比采用反事实指纹 MAPPO 和通定代价适配的 MURM-A*。两者共享场景、任务、运动安全规则和实际通定结算。地图消融在纯几何可行图上运行同一个反事实 MAPPO，分别保留和置零候选动作的两列指纹。
 
-## 分支与起点
+## 运行
 
-| 项目 | 说明 |
-| --- | --- |
-| 毕设研究分支 | `GradProj_main` |
-| 原 CL 工作分支 | `scenario-redesign` |
-| 分支起点 | [`b31fefd`](https://github.com/lilBlil/clf-uav-trajectory-planning/commit/b31fefda8a648559bbd7f5e7ee3b8a951712f0f7) |
-| 起点提交说明 | `Snapshot latest CL manuscript and experiment scripts` |
-
-本分支从上述提交独立开展后续工作。当前继承的是 CL 实现与论文材料，尚未完成毕设版本的模型修订或正式重验证。此前讨论中已撤销的审计文档与重验证代码不属于分支起点。
-
-## 研究目标与开题衔接
-
-开题方向为“基于 MARL 的无人机通信定位一体化资源分配方法研究”。毕设工作延续通信与定位联合评价、多无人机协作及集中训练与分布执行的主线，以质量地图辅助的协同规划作为现阶段基础。
-
-- 原开题主要考虑无人机为地面用户提供通信与定位服务，并优化功率及用户关联。
-- 当前 CL 实现主要考虑地面基站为无人机提供通信与定位服务，优化变量为无人机移动动作。
-- 轨迹规划成果不能直接等同于已经完成原开题的功率与用户关联优化。服务对象、决策变量与最终研究范围的调整应在论文和中期材料中明确说明。
-
-本分支首先研究通定质量地图对任务规划的作用，并区分地图信息、邻域预览和指纹表示的贡献。后续可围绕地图不确定性、服务连续性或链路决策选择扩展，具体方案在基础结果核验后确定。
-
-## 已继承的实现
-
-| 模块 | 当前内容 |
-| --- | --- |
-| 城市环境 | 三维体素、建筑占用、安全距离与高度约束 |
-| 通信质量 | 可见基站与 LoS 判定、路径损耗、SNR 和香农容量 |
-| 定位质量 | 基于 TDOA 几何与测量噪声的定位性能下界 |
-| 通定指纹 | 将通信容量与定位性能下界映射为有界质量指标 |
-| 协同规划 | 27 个离散移动动作，含悬停；MAPPO 的共享 actor 与集中式 critic |
-| 对照方法 | 几何规划、CLF 加权图搜索及多种强化学习实现 |
-| 论文与资料 | CL 写作资料、英文稿件、参考文献与模板 |
-
-以上表示已有代码和材料，不表示物理假设、性能结论或泛化能力已经通过毕设版本的验证。代码中的 CLF 与论文使用的 LCF 均指本项目的通定质量指纹，后续将统一命名。
-
-## 优先修订的内容
-
-1. **模型与参数一致性：**统一论文、配置和脚本参数；核验通信／定位信号功率、带宽、SNR、测量噪声和定位下界。
-2. **目标与奖励一致性：**明确任务时域、到达条件、失败处理及奖励塑形，核对数学目标与实际优化行为。
-3. **运动与安全模型：**当前训练环境的运动代价是距离代理；核对其与论文能耗表述的差异，并补充时隙内机间最小距离检查。
-4. **公平对照：**在相同信息、预算与评价口径下，区分地图预览、指纹表示和学习算法的作用。
-5. **结果可追溯性：**保存实际训练记录、完整种子结果与配置，将任务完成、服务质量、安全和代价一并评价。
-
-定位指标应准确称为定位性能下界；没有实际估计器与测量误差实验时，不将其称为实测 RMSE。定位不可用样本应计入服务失败，并与有限条件下的下界统计一起报告。
-
-## 环境与运行
-
-现有实现使用 Python 与 NumPy，不依赖 PyTorch 或 TensorFlow。建议 Python 3.10 及以上，原项目开发环境为 Python 3.12。依赖见 [requirements.txt](requirements.txt)。
-
-Windows PowerShell 下安装：
+在项目根目录使用 Python 3.12 和 uv。预检和指纹质量检验依赖 NumPy，反事实 MAPPO 训练和策略评估额外依赖 PyTorch。
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+uv sync --locked --extra training
+uv run pytest -q
+uv run python -m cltraj.cli experiment preflight --output runs/cl-preflight
+uv run python -m cltraj.cli experiment fingerprint-quality --output runs/cl-fingerprint-quality
+uv run --extra training python -m cltraj.cli experiment main --output runs/cl-main
+uv run --extra training python -m cltraj.cli experiment map-ablation --output runs/cl-map-ablation
+uv run --extra training python -m cltraj.cli experiment pressure --main-run runs/cl-main --output runs/cl-pressure
+uv run python -m cltraj.cli experiment sensitivity --factor sync-residual --main-run runs/cl-main --output runs/cl-sync
+uv run --extra training python -m cltraj.cli experiment sensitivity --factor communication-slope --output runs/cl-slope
+uv run --extra training python -m cltraj.cli experiment scale --factor uav-count --output runs/cl-fleet-scale
+uv run --with matplotlib python -m cltraj.plot_comparison runs/cl-main
+uv run --with matplotlib python -m cltraj.plot_comparison runs/cl-fingerprint-quality
 ```
 
-查看旧版训练入口参数：
+主对比和消融默认按配置中的种子和交互预算运行。可用 `--seed` 选定单个种子。压力测试读取主对比的冻结策略，同步敏感性在保存的轨迹上重算 PEB。映射斜率、服务权重、无人机和基站数量的扫描取值见实验配置。
 
-```powershell
-.\.venv\Scripts\python.exe main.py --help
-```
+运行目录记录生效配置和 `summary.json`。主对比另保存检查点、每轮更新指标和逐周期执行轨迹。无效 PEB 在 JSON 中表示为 `null`。几何选路用于任务预检及共同续飞保护。
 
-运行继承的 CL 实验：
+## 文档与配置
 
-```powershell
-# 小预算运行，用于检查现有流程
-.\.venv\Scripts\python.exe main.py --quick
+| 文件 | 用途 |
+|---|---|
+| [CL 整体理论架构](paper/CL整体理论架构.md) | 模型、目标、执行时序及反事实更新 |
+| [CL 仿真设计](paper/CL仿真设计.md) | 实验分组、指标、参数及执行顺序 |
+| [公共参数](configs/baseline.json) | 无线、定位、几何和训练取值 |
+| [CL 实验协议](configs/experiments/counterfactual_mappo.json) | 主对比、地图消融、质量检验、压力及敏感性设置 |
+| [主实验任务](configs/experiments/counterfactual_mappo_tasks.json) | 分地图冻结的训练、验证和测试任务 |
+| [压力测试任务](configs/experiments/pressure_tasks.json) | 遮挡压力场景与固定起终点 |
+| [IEEE 论文格式参考](<paper/CL_paper_IEEE_English polished.tex>) | 排版、公式、图表和参考文献格式 |
 
-# 指定预算与种子
-.\.venv\Scripts\python.exe main.py --episodes 1200 --seed 42
-```
+## 关键模块
 
-这些命令运行旧版模型，不代表修订后的毕设实验。默认结果写入 `outputs/`，重复运行会覆盖同名文件；保留既有结果时，应先备份或在实验入口中指定独立输出目录。当前分支尚未验证端到端实验流程。
-
-其他入口位于 `scripts/`，使用前检查配置、种子选择和结果生成逻辑：
-
-```powershell
-.\.venv\Scripts\python.exe scripts\compare_three_methods.py --help
-.\.venv\Scripts\python.exe scripts\compare_four_methods.py --help
-.\.venv\Scripts\python.exe scripts\pareto_clf.py --help
-```
-
-## 实验约定
-
-- 正式实验预先确定参数和种子，保存全部结果，包括任务失败的运行。
-- 代表性轨迹与跨种子统计分别展示；成功条件下的指标明确注明筛选条件。
-- 比较观测表示时保持原始信息与奖励一致，避免同时改变多个因素后归因于单一设计。
-- 权重扫描保留各点实际结果，不以跨种子挑选单调曲线替代统计验证。
-- 图表来自实际记录。`scripts/make_paper_figures.py` 包含合成训练曲线逻辑，其生成内容不能用作真实训练证据。
-- 原有 `GeoAgg-style` 对照是适配基线，不能表述为完整复现 GeoAgg-HSAC。
-- 图搜索作为已知地图条件下的强参考，算法排名由实验决定。
-
-`outputs/` 已被 `.gitignore` 忽略，论文和代码提交不会自动备份其中的数据。正式结果应另行归档，保留配置、代码提交号、训练历史、模型及评价结果。
-
-## 目录结构
-
-```text
-.
-├── README.md                    # 毕设研究分支说明
-├── main.py                      # 现有训练入口
-├── requirements.txt             # Python 依赖
-├── src/
-│   ├── config.py                # 参数与配置
-│   ├── environment.py           # 城市体素与可行空间
-│   ├── clf.py                   # 通信与定位质量地图
-│   ├── marl_env.py              # 多无人机交互环境
-│   ├── mappo.py                 # MAPPO 训练器
-│   ├── clf_dijkstra.py          # CLF 加权图搜索
-│   ├── networks.py              # NumPy 网络与优化器
-│   └── ...                     # 其他算法、几何和绘图模块
-├── experiments/
-│   └── run_experiment.py        # 现有端到端实验流程
-├── scripts/                     # 对照实验、诊断与绘图脚本
-│   └── legacy/                  # 历史实验与重绘脚本
-├── paper/                       # CL 稿件与参考文献
-├── figures/                     # 已跟踪的框架示意图
-├── sample/                      # IEEE 模板资料
-└── outputs/                     # 本地实验输出，Git 忽略
-```
-
-## 中期前工作顺序
-
-先完成模型、实现与评价口径核验，再重跑最小核心对照；根据可信结果选择一项扩展，最后整理中期报告与答辩材料。进展按实际完成的代码、理论核验和实验记录更新，不预设所有方法均收敛或某种方法必然最优。
+| 模块 | 职责 |
+|---|---|
+| [env.py](src/cltraj/env.py) | 候选观测、联合转移试算与提交、通定服务和奖励 |
+| [navigation.py](src/cltraj/navigation.py) | 共同续飞保护 |
+| [counterfactual_mappo.py](src/cltraj/policies/counterfactual_mappo.py) | 逐机反事实估值与 PPO 更新 |
+| [murm_astar.py](src/cltraj/policies/murm_astar.py) | 通定代价下的时空优先级搜索 |
+| [study.py](src/cltraj/study.py) | 正式实验流程与配对统计 |
+| [evaluation.py](src/cltraj/evaluation.py) | 轨迹指标和指纹质量检验 |
