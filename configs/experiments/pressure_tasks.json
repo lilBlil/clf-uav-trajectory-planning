@@ -1,0 +1,163 @@
+{
+  "map_layouts": {
+    "test-map-1": {
+      "footprint_seed": 184946,
+      "height_seed": 82021,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [145, 115],
+        [445, 415]
+      ],
+      "highrise_height_scale_m": 50
+    },
+    "test-map-2": {
+      "footprint_seed": 184947,
+      "height_seed": 82022,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [90, 155],
+        [390, 455]
+      ],
+      "highrise_height_scale_m": 50
+    },
+    "test-map-3": {
+      "footprint_seed": 184948,
+      "height_seed": 82023,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [190, 170],
+        [490, 470]
+      ],
+      "highrise_height_scale_m": 50
+    }
+  },
+  "representative_test_id": "test-map-1-task-1",
+  "test": [
+    {
+      "id": "test-map-1-task-1",
+      "map": "test-map-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [512.5, 62.5, 97.5],
+          "goal_m": [142.5, 212.5, 82.5]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [22.5, 227.5, 82.5],
+          "goal_m": [532.5, 57.5, 72.5]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [522.5, 172.5, 87.5],
+          "goal_m": [12.5, 442.5, 102.5]
+        }
+      ]
+    },
+    {
+      "id": "test-map-1-task-2",
+      "map": "test-map-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [337.5, 157.5, 72.5],
+          "goal_m": [562.5, 547.5, 72.5]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [572.5, 197.5, 92.5],
+          "goal_m": [67.5, 37.5, 82.5]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [507.5, 397.5, 87.5],
+          "goal_m": [102.5, 452.5, 97.5]
+        }
+      ]
+    },
+    {
+      "id": "test-map-2-task-1",
+      "map": "test-map-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [72.5, 207.5, 82.5],
+          "goal_m": [492.5, 22.5, 97.5]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [597.5, 142.5, 102.5],
+          "goal_m": [47.5, 517.5, 82.5]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [42.5, 352.5, 92.5],
+          "goal_m": [592.5, 532.5, 82.5]
+        }
+      ]
+    },
+    {
+      "id": "test-map-2-task-2",
+      "map": "test-map-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [77.5, 592.5, 107.5],
+          "goal_m": [512.5, 207.5, 112.5]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [2.5, 67.5, 82.5],
+          "goal_m": [457.5, 37.5, 107.5]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [522.5, 212.5, 87.5],
+          "goal_m": [32.5, 462.5, 112.5]
+        }
+      ]
+    },
+    {
+      "id": "test-map-3-task-1",
+      "map": "test-map-3",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [22.5, 52.5, 112.5],
+          "goal_m": [32.5, 552.5, 92.5]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [37.5, 287.5, 82.5],
+          "goal_m": [447.5, 197.5, 82.5]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [397.5, 337.5, 77.5],
+          "goal_m": [142.5, 2.5, 112.5]
+        }
+      ]
+    },
+    {
+      "id": "test-map-3-task-2",
+      "map": "test-map-3",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [512.5, 42.5, 107.5],
+          "goal_m": [347.5, 562.5, 92.5]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [572.5, 2.5, 97.5],
+          "goal_m": [102.5, 207.5, 107.5]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [572.5, 197.5, 82.5],
+          "goal_m": [457.5, 577.5, 102.5]
+        }
+      ]
+    }
+  ]
+}

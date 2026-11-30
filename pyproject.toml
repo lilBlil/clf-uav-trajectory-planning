@@ -1,0 +1,23 @@
+[project]
+name = "cltraj"
+description = "Voxel fingerprint aided multi-UAV trajectory planning"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+readme = "README.md"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+training = ["torch"]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

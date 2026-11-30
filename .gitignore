@@ -1,56 +1,36 @@
-# ---- Python ----
+# Local tools and Python environments
+.agents/
+.claude/
+.venv/
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
+*.egg-info/
 build/
 dist/
-*.egg-info/
-.eggs/
-
-# ---- Virtual environments ----
-.venv/
-venv/
-env/
-ENV/
-
-# ---- Test / coverage / cache ----
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
-htmlcov/
 
-# ---- Generated outputs (figures + CSV metrics) ----
-# These are reproducible from `python main.py`; keep them out of version control.
-outputs/
+# Generated maps, trajectories and checkpoints
+.cache/
+/runs/
+/outputs/
+/tmp/
 
-# ---- LaTeX build artifacts ----
+# LaTeX build artifacts
 *.aux
-*.log
-*.fls
-*.fdb_latexmk
-*.xdv
-*.synctex.gz
-*.out
-*.toc
 *.bbl
 *.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
 
-# ---- Reference PDFs and annotated drafts (copyright / large binaries) ----
-paper/refs/
-*批注*.pdf
-
-# ---- IDE / editor ----
-.vscode/
+# Editor and OS files
 .idea/
-*.swp
-*~
-
-# ---- OS ----
+.vscode/
 .DS_Store
 Thumbs.db
-
-# ---- Claude Code local settings ----
-.claude/

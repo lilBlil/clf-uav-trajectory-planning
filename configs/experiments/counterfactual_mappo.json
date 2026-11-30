@@ -1,0 +1,108 @@
+{
+  "name": "counterfactual_mappo",
+  "baseline": "../baseline.json",
+  "task_suite": "counterfactual_mappo_tasks.json",
+  "arrival_guard": true,
+  "continuous_service": true,
+  "protocol": {
+    "comparison": [
+      "counterfactual_mappo",
+      "murm_astar"
+    ],
+    "counterfactual": {
+      "alternative_rule": "enumerate_all_admissible_actions_per_active_uav",
+      "freeze_other_actions": "sampled_candidates",
+      "reuse_real_transition": true
+    },
+    "arrival": {
+      "candidate_mask": "geometry_and_service_feasibility",
+      "candidate_navigation_feature": "remaining_navigation_distance",
+      "acceptance_rule": "retain_safe_completion_within_remaining_horizon"
+    },
+    "map_ablation": {
+      "algorithm": "counterfactual_mappo",
+      "continuous_service": false,
+      "candidate_mask": "geometry_feasibility",
+      "groups": [
+        {
+          "name": "full_fingerprint",
+          "candidate_fingerprint": true
+        },
+        {
+          "name": "without_candidate_fingerprint",
+          "candidate_fingerprint": false
+        }
+      ]
+    },
+    "prioritized_search": {
+      "priority": "ascending_uav_id",
+      "edge_cost": "shared_communication_localization_cost",
+      "per_uav_expansion_cap": 200000
+    },
+    "map_validation": {
+      "seed": 10000,
+      "samples_per_group_per_map": 500,
+      "continuous_service": false,
+      "static_load_reference": "fixed_reference_associations_except_querying_uav"
+    },
+    "pressure_test": {
+      "task_suite": "pressure_tasks.json",
+      "split": "test",
+      "continuous_service": false,
+      "reuse_main_policy_weights": true
+    },
+    "sensitivity": {
+      "communication-slope": [
+        0.5,
+        1,
+        2
+      ],
+      "service-weights": [
+        [
+          0.25,
+          0.75
+        ],
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.75,
+          0.25
+        ]
+      ],
+      "sync-residual": [
+        25,
+        50,
+        100
+      ]
+    },
+    "scale": {
+      "uav-count": [
+        2,
+        3,
+        4
+      ],
+      "station-count": [
+        9,
+        12,
+        16
+      ],
+      "extra_uav_seed": 1146138,
+      "minimum_extra_uav_distance_m": 200
+    },
+    "rate_calibration": {
+      "split": "train",
+      "rollout_policy": "geodesic",
+      "percentile": 0.95,
+      "target_score": 0.95,
+      "observed_quantile_bps": 46984864.67,
+      "sample_count": 1071
+    },
+    "statistics": {
+      "confidence_level": 0.95,
+      "bootstrap_replicates": 10000,
+      "seed": 10001
+    }
+  }
+}
