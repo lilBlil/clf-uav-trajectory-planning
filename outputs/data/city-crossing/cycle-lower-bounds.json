@@ -1,0 +1,31 @@
+{
+  "continuous": {
+    "shortest_individual_periods": [
+      119,
+      133,
+      95
+    ]
+  },
+  "geometric": {
+    "shortest_individual_periods": [
+      99,
+      95,
+      95
+    ],
+    "joint_short_schedule": {
+      "cycle": 99,
+      "delays": [
+        0,
+        0,
+        0
+      ],
+      "min_separation_m": 20.0,
+      "length_m": [
+        704.8032720526203,
+        681.2865594830948,
+        685.5722365751451
+      ],
+      "joint_pass": 0.7162629757785467
+    }
+  }
+}

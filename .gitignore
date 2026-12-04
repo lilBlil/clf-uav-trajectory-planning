@@ -15,7 +15,16 @@ dist/
 # Generated maps, trajectories and checkpoints
 .cache/
 /runs/
-/outputs/
+/outputs/*
+!/outputs/figure/
+!/outputs/data/
+/outputs/figure/*
+!/outputs/figure/*.pdf
+!/outputs/figure/*.png
+/outputs/data/*
+!/outputs/data/city-crossing/
+!/outputs/data/跨城交叉仿真基准.zip
+/outputs/data/city-crossing/paper-figures/
 /tmp/
 
 # LaTeX build artifacts

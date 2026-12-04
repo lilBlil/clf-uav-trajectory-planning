@@ -1,0 +1,14 @@
+{
+  "trace_comparison": "byte_identical_after_gzip_decompression",
+  "traces_and_cycle_counts": {
+    "counterfactual_mappo": 133,
+    "geodesic": 133,
+    "murm-tail-0.85": 143,
+    "murm-tail-0.95": 133,
+    "murm-tail-1": 133,
+    "murm_astar": 133
+  },
+  "same_effective_parameters": true,
+  "same_selected_murm_trial": true,
+  "checkpoint_sha256": "a8995704d99a13c89a8e7082e0217bc63d457d10112cd643315df0a0fef55f2a"
+}

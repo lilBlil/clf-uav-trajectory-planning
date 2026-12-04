@@ -30,14 +30,19 @@ def _comparison_methods(names, *, refined_murm=False):
 
 def read_comparison(directory):
     config_path = directory / "representative_config.json"
+    if not config_path.is_file():
+        config_path = directory / "effective_config.json"
     record = json.loads(config_path.read_text(encoding="utf-8"))
     summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
+    if "representative_task" not in summary and "task" in summary:
+        summary["representative_task"] = summary["task"]
+    trace_dirs = summary.get("method_trace_dirs") or summary["trace_dirs"]
     method_keys = set(summary["methods"])
     if not {"counterfactual_mappo", "murm_astar"} <= method_keys or method_keys - {name for name, *_ in METHODS}:
         raise ValueError("Comparison plots require counterfactual MAPPO and MURM-A* results")
     logs = {}
     for key, *_ in _comparison_methods(method_keys):
-        trace_dir = summary["method_trace_dirs"][key]
+        trace_dir = trace_dirs[key]
         with gzip.open(directory / trace_dir / "evaluation_steps.jsonl.gz", "rt", encoding="utf-8") as stream:
             rows = [json.loads(line) for line in stream]
         if len(rows) != summary["methods"][key]["joint_steps"]:

@@ -14,6 +14,6 @@
 
 ## 当前验收记录
 
-跨城交叉任务的六个起终点位于同一连续通定分量。预检证明 133 周期可完成，并满足 10 m 的最小机间距。三种方法的轻量回放均实现全员到达和全程通定达标。正式多种子复训及地图消融单列验收。 [任务配置](../configs/experiments/city_crossing_tasks.json) · [预检记录](../runs/representative-task-design/design-preflight.json)
+跨城交叉任务的六个起终点位于同一连续通定分量。预检证明 133 周期可完成，并满足 10 m 的最小机间距。三种方法的轻量回放均实现全员到达和全程通定达标。正式多种子复训及地图消融单列验收。 [任务配置](../configs/experiments/city_crossing_tasks.json) · [预检记录](../outputs/data/city-crossing/design-preflight.json)
 
-反事实指纹 MAPPO 相比 MURM-A* 加强对照的平均吞吐率提高 8.0%，PEB P95 降低 3.0%，平均单机航程增加 1.5%。结果目录附运行配置、逐周期数据、作图与回放脚本、冻结源代码、种子 0 检查点和哈希校验清单。 [运行汇总](../runs/representative-task-design/lightweight-comparison/summary.json) · [结果图](../runs/representative-task-design/lightweight-comparison/跨城任务性能对比.png)
+LCF MAPPO 相比 MURM-A* 加强对照的平均吞吐率提高 8.0%，PEB P95 降低 3.0%，平均单机航程增加 1.5%。数据目录附生效配置、逐周期记录、种子 0 检查点和校验清单。完整归档包含回放脚本和冻结源代码。 [运行汇总](../outputs/data/city-crossing/summary.json) · [结果图](../outputs/figure/fig4_service_metrics.pdf)

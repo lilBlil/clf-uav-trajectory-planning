@@ -1,0 +1,4 @@
+# Preserve archived payload bytes for cross-platform checksum verification.
+outputs/data/** -text
+outputs/data/city-crossing/*.json text eol=lf
+outputs/figure/** -text

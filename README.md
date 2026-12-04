@@ -2,19 +2,20 @@
 
 本项目按体素组织城市场景和通信定位服务。离线保存逐站链路增益和定位误差下界（PEB），在线结合站点负载生成候选通定指纹。
 
-当前结果基准为 600×600 m 跨城交叉任务。反事实指纹 MAPPO、MURM-A* 加强对照和几何贪心共享任务、连续通定可行图、安全条件及服务结算。三种方法均在 133 个周期内完成任务。当前记录来自种子 0 的冻结检查点回放。正式多种子试验和地图消融的执行规则见 [CL 仿真设计](paper/CL仿真设计.md)。
+当前结果基准为 600×600 m 跨城交叉任务。LCF MAPPO、MURM-A* 和几何贪心共享任务、连续通定可行图、安全条件及服务结算。三种方法均在 133 个周期内完成任务。当前记录来自种子 0 的冻结检查点回放。正式多种子试验和地图消融的执行规则见 [CL 仿真设计](paper/CL仿真设计.md)。
 
 ## 当前基准
 
 - [跨城任务配置](configs/experiments/city_crossing_tasks.json)
-- [场景与航迹预检](runs/representative-task-design/跨城交叉代表任务.png)
-- [性能汇总图](runs/representative-task-design/lightweight-comparison/跨城任务性能对比.png)、[三维航迹与高度剖面](runs/representative-task-design/lightweight-comparison/跨城三维航迹对比.png)、[逐周期通定曲线](runs/representative-task-design/lightweight-comparison/跨城通信定位曲线.png)
-- [运行汇总与轨迹目录](runs/representative-task-design/lightweight-comparison/summary.json)、[校验清单](runs/representative-task-design/lightweight-comparison/sha256.json)、[完整归档](runs/representative-task-design/跨城交叉仿真基准.zip)
+- [场景与航迹预检](outputs/data/city-crossing/design-preflight.json)
+- [三维航迹与高度剖面](outputs/figure/fig1_trajectories.pdf)、[逐周期通定曲线](outputs/figure/fig2_along_route_service.pdf)、[PEB 累积分布](outputs/figure/fig3_peb_cdf.pdf)、[通定性能柱状图](outputs/figure/fig4_service_metrics.pdf)
+- [运行汇总与轨迹目录](outputs/data/city-crossing/summary.json)、[校验清单](outputs/data/city-crossing/sha256.json)、[完整归档](outputs/data/跨城交叉仿真基准.zip)
 
-本地结果目录包含逐周期记录、生效配置，以及 `reproduction/` 下的冻结源代码、任务配置和模型检查点。已有结果可直接查看，复跑输出写入新目录。
+`outputs/figure` 保存论文图的 PDF 和 PNG。`outputs/data/city-crossing` 保存逐周期记录、生效配置和模型检查点。完整归档包含原始结果目录及冻结源代码。复跑输出写入新目录。
 
 ```powershell
-uv run --extra training python -m cltraj.cli experiment city-crossing --checkpoint runs/representative-task-design/lightweight-comparison/reproduction/seed-0-update-15.pt --output runs/city-crossing-replay
+uv run --with matplotlib python -m cltraj.plot_paper outputs/data/city-crossing --output outputs/figure
+uv run --extra training python -m cltraj.cli experiment city-crossing --checkpoint outputs/data/city-crossing/seed-0-update-15.pt --output runs/city-crossing-replay
 uv run --with matplotlib python -m cltraj.plot_comparison runs/city-crossing-replay
 ```
 
