@@ -5,16 +5,26 @@ from itertools import product
 import numpy as np
 import pytest
 
-def test_tdma_and_interference_include_other_active_stations_below_access_threshold(world):
+
+@pytest.mark.parametrize("serving_gain", [1e-12, 1e-9])
+def test_tdma_and_interference_include_other_active_stations_below_access_threshold(world, serving_gain):
     radio = world.radio
-    gains = np.array([[1e-9, 1e-14, 0, 0], [1e-9, 0, 0, 0], [0, 1e-9, 0, 0]])
+    gains = np.array([[serving_gain, 1e-14, 0, 0], [serving_gain, 0, 0, 0], [0, serving_gain, 0, 0]])
     service = radio.service(gains, np.ones(3, dtype=bool))
     assert service.association.tolist() == [0, 0, 1]
     assert service.load.tolist() == [2, 1, 0, 0]
     assert service.interference_w[0] == pytest.approx(radio.tx_w * 1e-14, abs=0)
-    expected = radio.data_fraction * radio.bandwidth / 2 * np.log2(1 + service.sinr[0])
+    efficiency = 0.6 * np.log2(1 + service.sinr[0]) if serving_gain == 1e-12 else 3.4
+    expected = radio.data_fraction * radio.bandwidth / 2 * efficiency
     assert service.rate_bps[0] == pytest.approx(expected)
     assert radio.preview(gains[0], 0, service.load) == pytest.approx(expected)
+
+
+def test_data_link_curve_has_decoder_floor_and_saturation(world):
+    radio = world.radio
+    sinr = 10 ** (np.array([-5, -4.5, 0, 16.71, 16.72, 40]) / 10)
+    expected = np.array([0.0, 0.6 * np.log2(1 + sinr[1]), 0.6, 0.6 * np.log2(1 + sinr[3]), 3.4, 3.4])
+    np.testing.assert_allclose(radio._tdma_rate(sinr, 2), radio.bandwidth * radio.data_fraction * expected / 2)
 
 
 def test_rate_bound_covers_all_other_uav_associations(world):

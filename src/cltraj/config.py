@@ -131,6 +131,16 @@ def _validate(config):
 
     require(min(radio["carrier_hz"], radio["data_bandwidth_hz"], radio["prs_noise_bandwidth_hz"]) > 0,
             "Invalid carrier or bandwidth")
+    if "max_data_spectral_efficiency_bps_hz" in radio:
+        efficiency = radio["max_data_spectral_efficiency_bps_hz"]
+        require(isfinite(efficiency) and efficiency > 0, "Invalid data spectral efficiency cap")
+    curve_keys = ("data_spectral_efficiency_factor", "data_sinr_min_db", "data_sinr_saturation_db")
+    if any(key in radio for key in curve_keys):
+        require(all(key in radio for key in (*curve_keys, "max_data_spectral_efficiency_bps_hz")),
+                "Incomplete data link performance curve")
+        factor, minimum, saturation = (radio[key] for key in curve_keys)
+        require(0 < factor <= 1 and isfinite(minimum) and isfinite(saturation) and minimum < saturation,
+                "Invalid data link performance curve")
     require(radio["propagation_model"] == "3gpp_tr_36_777_umi_av"
             and radio["association"] == "strongest_accessible_power_tie_lowest_id"
             and radio["data_scheduling"] == "equal_time_tdma_full_bandwidth"
@@ -176,8 +186,17 @@ def _validate(config):
             and not training["recurrent_policy"] and training["bootstrap_on_truncation"]
             and training["exclude_inactive_actor_samples"] and training["gamma"] == 1
             and not any(training[key] for key in ("arrival_bonus", "collision_penalty", "energy_reward_weight",
-                                                  "navigation_shaping_enabled", "curriculum_enabled")),
+                                                  "curriculum_enabled")),
             "Unsupported MAPPO rollout or reward settings")
+    prior_weight = training.get("navigation_logit_weight", 0.0)
+    require(type(prior_weight) in (int, float) and isfinite(prior_weight) and prior_weight >= 0,
+            "Invalid navigation logit weight")
+    slack = training.get("navigation_slack_m", 0.0)
+    ranking_weight = training.get("counterfactual_ranking_weight", 0.0)
+    require(type(slack) in (int, float) and isfinite(slack) and slack >= 0
+            and (slack == 0 or (prior_weight > 0 and config.arrival_guard)), "Invalid navigation slack")
+    require(type(ranking_weight) in (int, float) and isfinite(ranking_weight) and ranking_weight >= 0
+            and (ranking_weight == 0 or slack > 0), "Action ranking requires navigation slack")
     require(min(training[key] for key in ("episode_step_cap", "total_joint_steps", "rollout_steps_per_update",
                                          "ppo_epochs", "mini_batches_per_epoch")) > 0, "Invalid training budget")
     numerics, repeat = config["numerics"], config["reproducibility"]

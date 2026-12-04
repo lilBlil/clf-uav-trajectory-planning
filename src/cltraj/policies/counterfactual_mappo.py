@@ -71,6 +71,7 @@ class Sample:
     next_value: float
     episode_end: bool
     counterfactual_baseline: np.ndarray
+    counterfactual_values: np.ndarray | None = None
 
 
 class CounterfactualMAPPO:
@@ -81,6 +82,12 @@ class CounterfactualMAPPO:
         torch.manual_seed(seed)
         torch.set_num_threads(config["reproducibility"]["blas_threads"])
         obs = config["observation"]
+        self.max_step_m = float(
+            config["scene"]["voxel_edge_m"] * np.linalg.norm(config["motion"]["action_offsets"], axis=1).max()
+        )
+        self.navigation_logit_scale = self.settings.get("navigation_logit_weight", 0.0) / self.max_step_m
+        self.navigation_slack_m = self.settings.get("navigation_slack_m", 0.0)
+        self.ranking_weight = self.settings.get("counterfactual_ranking_weight", 0.0)
         self.actor = _network(obs["actor_input_dim"], config["motion"]["action_count"], self.settings,
                               self.settings["actor_output_init_gain"]).to(self.device)
         self.critic = _network(obs["critic_input_dim"], 1, self.settings,
@@ -98,17 +105,43 @@ class CounterfactualMAPPO:
     def _tensor(self, values):
         return torch.as_tensor(values, device=self.device)
 
-    def _logits(self, local, mask):
-        return self.actor(local).masked_fill(~mask, self.masked_logit)
+    def _navigation_prior(self, navigation, mask, spare_cycles):
+        if not self.navigation_slack_m:
+            progress = torch.where(mask, navigation[..., :1] - navigation, 0.0)
+            return progress.float() * self.navigation_logit_scale, mask
+
+        shortest = navigation.masked_fill(~mask, torch.inf).amin(dim=-1, keepdim=True)
+        gap = torch.where(mask, navigation - shortest, 0.0)
+        spare_m = self._tensor(spare_cycles) * self.max_step_m
+        slack = torch.minimum((navigation[..., :1] - shortest) / 2, shortest)
+        slack = torch.minimum(slack.clamp(min=0, max=self.navigation_slack_m), spare_m)
+        # Preserve at least half the best available progress inside the unpenalized set.
+        penalty = (gap - slack).clamp_min(0)
+        return -penalty * self.navigation_logit_scale, mask & (gap <= slack + self.epsilon)
+
+    def _logits(self, local, mask, prior=None):
+        logits = self.actor(local)
+        if prior is not None:
+            logits = logits + prior.to(dtype=logits.dtype)
+        return logits.masked_fill(~mask, self.masked_logit)
+
+    def _observation_logits(self, observation):
+        mask = self._tensor(observation.action_mask)
+        prior = None
+        if self.navigation_logit_scale:
+            prior, _ = self._navigation_prior(
+                self._tensor(observation.navigation_m), mask, observation.arrival_spare_cycles,
+            )
+        return self._logits(self._tensor(observation.local), mask, prior)
 
     @torch.no_grad()
     def act(self, observation):
-        logits = self._logits(self._tensor(observation.local), self._tensor(observation.action_mask))
+        logits = self._observation_logits(observation)
         return logits.argmax(dim=-1).cpu().numpy()
 
     @torch.no_grad()
     def _sample_actions(self, observation):
-        logits = self._logits(self._tensor(observation.local), self._tensor(observation.action_mask))
+        logits = self._observation_logits(observation)
         distribution = torch.distributions.Categorical(logits=logits)
         probabilities = distribution.probs.double().cpu().numpy()
         probabilities /= probabilities.sum(axis=1, keepdims=True)
@@ -122,15 +155,18 @@ class CounterfactualMAPPO:
 
     @torch.no_grad()
     def counterfactual_baseline(self, environment, state, observation, actions, probabilities,
-                                actual_reward, actual_next_value):
+                                actual_reward, actual_next_value, *, action_values=None):
         gamma = self.settings["gamma"]
-        owners, weights, rewards = [], [], []
+        owners, alternatives, weights, rewards = [], [], [], []
         successor_rows, features = [], []
         active = np.flatnonzero(observation.active)
         baseline = np.zeros(len(actions), dtype=np.float64)
+        actual_value = actual_reward + gamma * actual_next_value
         for agent in active:
             real_action = actions[agent]
-            baseline[agent] = probabilities[agent, real_action] * (actual_reward + gamma * actual_next_value)
+            baseline[agent] = probabilities[agent, real_action] * actual_value
+            if action_values is not None:
+                action_values[agent, real_action] = actual_value
             for alternative in np.flatnonzero(observation.action_mask[agent]):
                 if alternative == real_action:
                     continue
@@ -141,6 +177,8 @@ class CounterfactualMAPPO:
                     successor_rows.append(len(rewards))
                     features.append(environment.critic_features(branch.state))
                 owners.append(agent)
+                if action_values is not None:
+                    alternatives.append(alternative)
                 weights.append(probabilities[agent, alternative])
                 rewards.append(branch.reward)
         if rewards:
@@ -149,7 +187,16 @@ class CounterfactualMAPPO:
                 normalized = self.critic(self._tensor(np.stack(features))).squeeze(-1).cpu().numpy()
                 branch_values[successor_rows] += gamma * (normalized * self.value_scale.std + self.value_scale.mean)
             np.add.at(baseline, owners, np.asarray(weights) * branch_values)
+            if action_values is not None:
+                action_values[owners, alternatives] = branch_values
         return baseline, len(rewards)
+
+    def _ranking_loss(self, logits, action_values, eligible):
+        preferred = action_values.unsqueeze(-1) - action_values.unsqueeze(-2)
+        pairs = eligible.unsqueeze(-1) & eligible.unsqueeze(-2)
+        weights = torch.where(pairs, preferred.clamp_min(0), 0.0)
+        logit_gaps = logits.unsqueeze(-1) - logits.unsqueeze(-2)
+        return (weights * F.softplus(-logit_gaps)).sum() / weights.sum().clamp_min(self.epsilon)
 
     def _optimize(self, network, optimizer, loss):
         optimizer.zero_grad(set_to_none=True)
@@ -175,6 +222,13 @@ class CounterfactualMAPPO:
         rows, agents = np.nonzero(active)
         local = self._tensor(np.stack([sample.observation.local for sample in samples])[rows, agents])
         mask = self._tensor(np.stack([sample.observation.action_mask for sample in samples])[rows, agents])
+        prior = None
+        if self.navigation_logit_scale:
+            navigation = self._tensor(np.stack([sample.observation.navigation_m for sample in samples])[rows, agents])
+            spare_cycles = np.asarray([sample.observation.arrival_spare_cycles for sample in samples])[rows, None]
+            prior, eligible = self._navigation_prior(navigation, mask, spare_cycles)
+        if self.ranking_weight:
+            action_values = self._tensor(np.stack([sample.counterfactual_values for sample in samples])[rows, agents])
         actions = self._tensor(np.stack([sample.actions for sample in samples])[rows, agents])
         old_log = self._tensor(np.stack([sample.log_probability for sample in samples])[rows, agents])
         baseline = np.stack([sample.counterfactual_baseline for sample in samples])
@@ -184,19 +238,26 @@ class CounterfactualMAPPO:
         actor_advantage = self._tensor(actor_advantage)
 
         epsilon = p["clip_epsilon"]
-        actor_losses, critic_losses, entropies = [], [], []
+        actor_losses, critic_losses, entropies, ranking_losses = [], [], [], []
         for _ in range(p["ppo_epochs"]):
             actor_batches = np.array_split(self.rng.permutation(len(rows)), p["mini_batches_per_epoch"])
             critic_batches = np.array_split(self.rng.permutation(len(samples)), p["mini_batches_per_epoch"])
             for actor_ids, critic_ids in zip(actor_batches, critic_batches, strict=True):
                 if len(actor_ids):
-                    distribution = torch.distributions.Categorical(logits=self._logits(local[actor_ids], mask[actor_ids]))
+                    bias = prior[actor_ids] if prior is not None else None
+                    logits = self._logits(local[actor_ids], mask[actor_ids], bias)
+                    distribution = torch.distributions.Categorical(logits=logits)
                     ratio = (distribution.log_prob(actions[actor_ids]) - old_log[actor_ids]).exp()
                     adv = actor_advantage[actor_ids]
                     objective = torch.minimum(ratio * adv, ratio.clamp(1 - epsilon, 1 + epsilon) * adv)
                     entropy = distribution.entropy().mean()
                     loss = -objective.mean()
-                    self._optimize(self.actor, self.actor_optimizer, loss - p["entropy_coefficient"] * entropy)
+                    actor_loss = loss - p["entropy_coefficient"] * entropy
+                    if self.ranking_weight:
+                        ranking = self._ranking_loss(logits, action_values[actor_ids], eligible[actor_ids])
+                        actor_loss = actor_loss + self.ranking_weight * ranking
+                        ranking_losses.append(float(ranking.item()))
+                    self._optimize(self.actor, self.actor_optimizer, actor_loss)
                     actor_losses.append(float(loss.item()))
                     entropies.append(float(entropy.item()))
                 if len(critic_ids):
@@ -210,8 +271,11 @@ class CounterfactualMAPPO:
                     loss = error.mean()
                     self._optimize(self.critic, self.critic_optimizer, p["value_loss_coefficient"] * loss)
                     critic_losses.append(float(loss.item()))
-        return {"actor_loss": float(np.mean(actor_losses)), "critic_loss": float(np.mean(critic_losses)),
-                "entropy": float(np.mean(entropies)), "actor_samples": len(rows)}
+        stats = {"actor_loss": float(np.mean(actor_losses)), "critic_loss": float(np.mean(critic_losses)),
+                 "entropy": float(np.mean(entropies)), "actor_samples": len(rows)}
+        if ranking_losses:
+            stats["counterfactual_ranking_loss"] = float(np.mean(ranking_losses))
+        return stats
 
     def _value_error(self, estimate, target):
         if self.settings["use_huber_loss"]:
@@ -242,13 +306,15 @@ class CounterfactualMAPPO:
                 next_value = 0.0 if transition.terminated else self.value(transition.observation)[0]
                 episode_end = transition.terminated or truncated
                 started = perf_counter()
+                action_values = np.zeros(probabilities.shape, dtype=np.float32) if self.ranking_weight else None
                 baseline, count = self.counterfactual_baseline(
                     environment, before, observation, actions, probabilities, transition.reward, next_value,
+                    action_values=action_values,
                 )
                 branches += count
                 branch_seconds += perf_counter() - started
                 rollout.append(Sample(observation, actions, log_probability, value, network_value,
-                                      transition.reward, next_value, episode_end, baseline))
+                                      transition.reward, next_value, episode_end, baseline, action_values))
                 observation = environment.reset() if episode_end else transition.observation
                 if episode_end:
                     episode_step = 0

@@ -38,10 +38,13 @@ class FingerprintMap:
         scene = config["scene"]
         geometry_keys = ("area_m", "voxel_edge_m", "grid_origin_m", "flight_height_min_m",
                          "flight_height_max_m", "buildings", "building_clearance_m")
+        service_parameters = {"max_data_spectral_efficiency_bps_hz", "data_spectral_efficiency_factor",
+                              "data_sinr_min_db", "data_sinr_saturation_db"}
+        link_parameters = {key: value for key, value in config["radio"].items() if key not in service_parameters}
         inputs = {
             "geometry": {key: scene[key] for key in geometry_keys},
             "inflation": geometry.inflation, "tolerance": geometry.tolerance,
-            "stations": config.stations, "radio": config["radio"],
+            "stations": config.stations, "radio": link_parameters,
             "positioning": config["positioning"],
             "fim_threshold": positioning.relative_threshold,
         }

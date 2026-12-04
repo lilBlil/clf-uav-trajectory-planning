@@ -13,4 +13,4 @@ def test_offline_round_trip_and_invalid_positioning_normalize_to_zero(small_conf
     np.testing.assert_array_equal(world.offline.peb_m, reloaded.offline.peb_m)
     model = Fingerprint(small_config, world.radio, world.offline)
     np.testing.assert_allclose(model.normalize([0, np.inf], [np.inf, 0]), [[0, 0], [1, 1]], atol=1e-10)
-    np.testing.assert_allclose(model.normalize([46984864.67], [np.inf]), [[0.95, 0]], atol=1e-10)
+    np.testing.assert_allclose(model.normalize([9973333.333333334], [np.inf]), [[0.95, 0]], atol=1e-10)

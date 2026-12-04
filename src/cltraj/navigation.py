@@ -30,6 +30,26 @@ class ArrivalGuard:
             raise ValueError("Arrival guard requires a safe geometric route within the configured horizon")
         return ArrivalPlan(self.horizon, actions)
 
+    def certify_route(self, positions, start, remaining):
+        """Accept a complete legal route as the shared safe continuation."""
+        positions = np.asarray(positions)
+        if (positions.ndim != 2 or positions.shape[1] != len(self.agents) or not len(positions)
+                or len(positions) - 1 > remaining or not np.issubdtype(positions.dtype, np.integer)
+                or np.any((positions < 0) | (positions >= len(self.geometry.adjacent)))
+                or not np.array_equal(positions[0], start)):
+            return None
+        adjacent = self.geometry.adjacent
+        arrived = self.navigation[self.agents, positions] == 0
+        moves = positions[1:] != positions[:-1]
+        matches = adjacent[positions[:-1]] == positions[1:, :, None]
+        if (not arrived[-1].all() or not (adjacent[positions, 0] >= 0).all()
+                or np.any(arrived[:-1] & moves) or not matches.any(axis=-1).all()
+                or not self.safety.trajectory_safe(positions)):
+            return None
+        steps = int(np.flatnonzero(arrived.all(axis=1))[0])
+        actions = matches[:steps].argmax(axis=-1)
+        return ArrivalPlan(remaining, tuple(map(tuple, actions)))
+
     def _candidates(self, voxels):
         destinations = self.geometry.adjacent[voxels]
         distance = self.navigation[self.agents[:, None], np.maximum(destinations, 0)]

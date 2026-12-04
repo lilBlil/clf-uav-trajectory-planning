@@ -26,6 +26,10 @@ class Radio:
         self.carrier = self.config["carrier_hz"]
         self.light_speed = config["positioning"]["c_m_s"]
         self.bandwidth = self.config["data_bandwidth_hz"]
+        self.max_data_spectral_efficiency = self.config.get("max_data_spectral_efficiency_bps_hz", np.inf)
+        self.data_spectral_efficiency_factor = self.config.get("data_spectral_efficiency_factor", 1.0)
+        self.data_sinr_min = 10 ** (self.config.get("data_sinr_min_db", -np.inf) / 10)
+        self.data_sinr_saturation = 10 ** (self.config.get("data_sinr_saturation_db", np.inf) / 10)
         self.tx_w = dbm_to_w(self.config["bs_total_tx_dbm"])
         self.threshold_w = dbm_to_w(self.config["access_power_threshold_dbm"])
         noise_psd = dbm_to_w(self.config["noise_psd_dbm_hz"] + self.config["receiver_noise_figure_db"])
@@ -81,6 +85,13 @@ class Radio:
             return (connected[..., None] == np.arange(self.station_count)).sum(axis=-2)
         return np.bincount(connected[connected >= 0], minlength=self.station_count)
 
+    def _tdma_rate(self, sinr, users):
+        efficiency = self.data_spectral_efficiency_factor * np.log2(1 + sinr)
+        efficiency = np.minimum(efficiency, self.max_data_spectral_efficiency)
+        efficiency = np.where(sinr >= self.data_sinr_saturation, self.max_data_spectral_efficiency, efficiency)
+        efficiency = np.where(sinr < self.data_sinr_min, 0.0, efficiency)
+        return self.data_fraction * self.bandwidth * efficiency / np.maximum(users, 1)
+
     def rates(self, gains, associations, load):
         """The common TDMA/SINR calculation for both preview and realized service."""
         received = self.tx_w * np.asarray(gains)
@@ -93,7 +104,7 @@ class Radio:
         interferers = (load > 0) & (np.arange(self.station_count) != serving)
         interference = np.where(connected, (received * interferers).sum(axis=-1), 0)
         sinr = np.where(connected, power / (self.data_noise_w + interference), 0)
-        rate = self.data_fraction * self.bandwidth * np.log1p(sinr) / (np.log(2) * np.maximum(users, 1))
+        rate = self._tdma_rate(sinr, users)
         return interference, sinr, rate
 
     def service(self, gains, active):
@@ -119,7 +130,7 @@ class Radio:
             interferers = min(agent_count - 1 - shared_users, self.station_count - 1)
             sinr = desired / (self.data_noise_w + interference[:, interferers])
             users = 1 + shared_users
-            rate = self.data_fraction * self.bandwidth * np.log1p(sinr) / (np.log(2) * users)
+            rate = self._tdma_rate(sinr, users)
             bound = np.minimum(bound, rate)
         return np.where(associations >= 0, bound, 0)
 

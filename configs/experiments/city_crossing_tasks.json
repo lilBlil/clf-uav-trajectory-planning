@@ -1,0 +1,35 @@
+{
+  "map_layouts": {
+    "test-map-3": {
+      "footprint_seed": 184948,
+      "height_seed": 82023,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [[255, 235], [425, 405]],
+      "highrise_height_scale_m": 50
+    }
+  },
+  "representative_test_id": "city-crossing-service-task",
+  "test": [
+    {
+      "map": "test-map-3",
+      "id": "city-crossing-service-task",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [62.5, 42.5, 117.5],
+          "goal_m": [527.5, 537.5, 102.5]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [537.5, 62.5, 102.5],
+          "goal_m": [82.5, 537.5, 102.5]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [302.5, 537.5, 92.5],
+          "goal_m": [302.5, 62.5, 92.5]
+        }
+      ]
+    }
+  ]
+}

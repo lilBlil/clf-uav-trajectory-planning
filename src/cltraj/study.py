@@ -18,8 +18,9 @@ METHODS = ("counterfactual_mappo", "murm_astar")
 METRICS = (
     "all_arrived", "task_completion_rate", "mission_time_s", "mean_uav_path_length_m", "completed_cost",
     "completed_reference_cost",
-    "mean_rate_mbps", "rate_p05_mbps", "min_rate_mbps", "rate_service_pass_rate",
-    "median_finite_peb_m", "peb_p95_m", "finite_peb_samples", "peb_service_pass_rate",
+    "mean_rate_mbps", "rate_p05_mbps", "min_rate_mbps", "rate_saturation_fraction", "rate_service_pass_rate",
+    "joint_service_pass_rate",
+    "mean_finite_peb_m", "median_finite_peb_m", "peb_p95_m", "finite_peb_samples", "peb_service_pass_rate",
     "localization_unavailable_rate", "worst_uav_rate_outage_s", "worst_uav_peb_outage_s",
     "longest_rate_outage_s", "longest_peb_outage_s", "min_separation_m", "safety_intervention_rate",
     "navigation_fallback_rate", "p95_decision_seconds", "decision_budget_exceeded_rate",
@@ -45,6 +46,12 @@ def experiment_protocol(config):
     if (search["priority"] != "ascending_uav_id" or search["edge_cost"] != "shared_communication_localization_cost"
             or type(search["per_uav_expansion_cap"]) is not int or search["per_uav_expansion_cap"] <= 0):
         raise ValueError("Unsupported MURM-A* search protocol")
+    if (refinement := protocol.get("trajectory_refinement")) is not None:
+        if (type(refinement["sweeps"]) is not int or refinement["sweeps"] < 1
+                or not refinement["trigger_ratios"] or not all(0 < value <= 1 for value in refinement["trigger_ratios"])
+                or not 0 < refinement["min_mean_rate_ratio"] <= 1
+                or not refinement["max_uav_distance_ratio"] >= 1 or not refinement["max_team_cost_ratio"] >= 1):
+            raise ValueError("Invalid trajectory refinement limits")
     return protocol
 
 
@@ -139,7 +146,9 @@ class Study:
                     raise ValueError("The same physical map appears in two data splits")
 
     def evaluate(self, cases, actor=None, directory=None, *, candidate_fingerprint=True,
-                 search=False, reference_cost=None):
+                 search=False, reference_cost=None, refinement_sweeps=0, peb_trigger=None):
+        if refinement_sweeps and (actor is None or search):
+            raise ValueError("Trajectory refinement requires a counterfactual MAPPO policy")
         results = {}
         for task_name, config in cases:
             world = self.worlds.get(config)
@@ -147,7 +156,14 @@ class Study:
             planner = None
             policy = geodesic if actor is None else actor.act
             if search:
-                planner = MURMAStar(environment, self.protocol["prioritized_search"]["per_uav_expansion_cap"])
+                planner = MURMAStar(environment, self.protocol["prioritized_search"]["per_uav_expansion_cap"],
+                                    peb_trigger=peb_trigger)
+                policy = planner
+            elif refinement_sweeps:
+                from .policies.trajectory_refinement import TrajectoryRefinement
+
+                peb_tail = self.protocol.get("trajectory_refinement") if config.continuous_service else None
+                planner = TrajectoryRefinement(environment, actor.act, refinement_sweeps, peb_tail=peb_tail)
                 policy = planner
             prepare = None if planner is None else planner.prepare
             if directory is None:
@@ -163,7 +179,8 @@ class Study:
             results[task_name] = metrics
         return results
 
-    def train(self, seed, directory, max_steps, device, *, candidate_fingerprint=True, reference_cost=None):
+    def train(self, seed, directory, max_steps, device, *, candidate_fingerprint=True, reference_cost=None,
+              refinement_sweeps=0):
         from .policies.counterfactual_mappo import CounterfactualMAPPO
 
         directory.mkdir(parents=True, exist_ok=True)
@@ -177,7 +194,8 @@ class Study:
                 record = {"update": update, "joint_steps": steps, **stats}
                 if validation_interval and update % validation_interval == 0:
                     started = perf_counter()
-                    scores = self.evaluate(self.validation, actor, candidate_fingerprint=candidate_fingerprint)
+                    scores = self.evaluate(self.validation, actor, candidate_fingerprint=candidate_fingerprint,
+                                           refinement_sweeps=refinement_sweeps)
                     record["validation"] = summarize(scores, self.validation)
                     validation_seconds += perf_counter() - started
                 write_json_line(log, record)
@@ -190,7 +208,7 @@ class Study:
                     "training_seconds": elapsed - validation_seconds, "training_task_episodes": environment.counts}
         actor.save(directory / "final.pt", metadata)
         results = self.evaluate(self.test, actor, directory, candidate_fingerprint=candidate_fingerprint,
-                                reference_cost=reference_cost)
+                                reference_cost=reference_cost, refinement_sweeps=refinement_sweeps)
         write_json(directory / "summary.json", {"training": metadata, "test_results": results,
                                                  "test_statistics": summarize(results, self.test)})
         return metadata, results
@@ -220,6 +238,8 @@ class Study:
 
     def comparison(self, seeds, max_steps, device, checkpoints=None, reference_cost=None):
         self.verify_splits()
+        refinement = self.protocol.get("trajectory_refinement", {}) if self.config.continuous_service else {}
+        refinement_sweeps = refinement.get("sweeps", 0)
         baseline_dir = self.output / METHODS[1]
         baseline = self.evaluate(self.test, directory=baseline_dir, candidate_fingerprint=False, search=True,
                                  reference_cost=reference_cost)
@@ -228,7 +248,8 @@ class Study:
         for seed in seeds:
             directory = self.output / "seeds" / f"seed-{seed}" / METHODS[0]
             if checkpoints is None:
-                metadata, results = self.train(seed, directory, max_steps, device, reference_cost=reference_cost)
+                metadata, results = self.train(seed, directory, max_steps, device, reference_cost=reference_cost,
+                                               refinement_sweeps=refinement_sweeps)
             else:
                 from .policies.counterfactual_mappo import CounterfactualMAPPO
 
@@ -247,6 +268,52 @@ class Study:
                 "method_trace_dirs": {METHODS[0]: f"seeds/seed-{seed}/{METHODS[0]}", METHODS[1]: METHODS[1]},
                 "seeds": runs, "murm_astar": {"test_results": baseline, "test_statistics": summarize(baseline, self.test)},
                 "paired_differences": paired_intervals(pairs, self.test, self.protocol["statistics"])}
+
+    def crossing_comparison(self, seed, checkpoint, device):
+        from .policies.counterfactual_mappo import CounterfactualMAPPO
+
+        if len(self.test) != 1 or not self.config.continuous_service:
+            raise ValueError("The crossing comparison requires one task on the continuous-service graph")
+        actor = CounterfactualMAPPO(self.config, seed, device)
+        training = actor.load(checkpoint)
+        if training.get("seed") != seed or training.get("candidate_fingerprint") is False:
+            raise ValueError("The checkpoint must match the requested seed and use complete fingerprints")
+        refinement = self.protocol["trajectory_refinement"]
+        paths = {key: key for key in (*METHODS, "geodesic")}
+        rows = {
+            "geodesic": self.evaluate(self.test, directory=self.output / "geodesic", candidate_fingerprint=False),
+            METHODS[0]: self.evaluate(self.test, actor, self.output / METHODS[0],
+                                      refinement_sweeps=refinement["sweeps"]),
+            METHODS[1]: self.evaluate(self.test, directory=self.output / METHODS[1],
+                                      candidate_fingerprint=False, search=True),
+        }
+        results = {key: data[self.figure] for key, data in rows.items()}
+        reference = results[METHODS[1]]
+        trials = []
+        if reference["all_arrived"] and reference["initial_search_success"] and reference["peb_p95_m"] is not None:
+            for ratio in refinement["trigger_ratios"]:
+                trigger = reference["peb_p95_m"] * ratio
+                directory = f"murm-tail-{ratio:g}"
+                trial = self.evaluate(self.test, directory=self.output / directory, candidate_fingerprint=False,
+                                      search=True, peb_trigger=trigger)[self.figure]
+                accepted = bool(
+                    trial["all_arrived"] and trial["initial_search_success"]
+                    and trial["joint_steps"] <= reference["joint_steps"]
+                    and trial["mean_rate_mbps"] >= refinement["min_mean_rate_ratio"] * reference["mean_rate_mbps"]
+                    and np.all(np.asarray(trial["uav_path_length_m"]) <=
+                               np.asarray(reference["uav_path_length_m"]) * refinement["max_uav_distance_ratio"])
+                    and trial["objective_cost_observed"] <= refinement["max_team_cost_ratio"] * reference["objective_cost_observed"]
+                )
+                trials.append({"ratio": ratio, "trigger_peb_m": trigger, "accepted": accepted,
+                               "trace_dir": directory, "metrics": trial})
+                if (accepted and trial["peb_p95_m"] is not None
+                        and trial["peb_p95_m"] < results[METHODS[1]]["peb_p95_m"]):
+                    paths[METHODS[1]], results[METHODS[1]] = directory, trial
+        return {"representative_task": self.figure, "seed": seed, "checkpoint": str(checkpoint),
+                "training_this_run": False,
+                "checkpoint_training": training, "methods": results, "method_trace_dirs": paths,
+                "murm_standard": reference, "murm_tail_trials": trials,
+                "murm_tail_selected": paths[METHODS[1]] != METHODS[1]}
 
     def map_ablation(self, seeds, max_steps, device):
         self.verify_splits()
@@ -274,8 +341,17 @@ class Study:
                 "paired_differences": paired_intervals(pairs, self.test, self.protocol["statistics"])}
 
 
-def run_experiment(config, cache_dir, output, phase, *, seeds, max_steps=None, device="cpu", main_run=None, factor=None):
+def run_experiment(config, cache_dir, output, phase, *, seeds, max_steps=None, device="cpu",
+                   main_run=None, factor=None, checkpoint=None):
     protocol = experiment_protocol(config)
+    if phase == "city-crossing":
+        if checkpoint is None:
+            raise ValueError("The crossing comparison requires a frozen policy checkpoint")
+        config = replace(config, experiment={**config.experiment, "task_suite": protocol["representative_task_suite"]})
+        study = Study(config, cache_dir, output, test_only=True)
+        study.snapshot()
+        return {"phase": phase, **study.crossing_comparison(seeds[0], checkpoint, device),
+                "world_build_seconds": study.worlds.build_seconds}
     if phase == "preflight":
         pressure = geometry_only(config, task_suite=protocol["pressure_test"]["task_suite"])
         main_study = Study(config, cache_dir, output)
@@ -302,10 +378,16 @@ def run_experiment(config, cache_dir, output, phase, *, seeds, max_steps=None, d
         if missing := [str(path) for path in checkpoints.values() if not path.is_file()]:
             raise ValueError(f"Missing main-comparison checkpoint: {missing[0]}")
         config = geometry_only(config, task_suite=settings["task_suite"])
-    study = Study(config, cache_dir, output, test_only=phase == "pressure")
+    study = Study(config, cache_dir, output, test_only=phase in ("pressure", "fingerprint-resolution"))
     study.snapshot()
     if phase == "fingerprint-quality":
         result = {"maps": study.quality()}
+    elif phase == "fingerprint-resolution":
+        from .map_resolution import validate_resolutions
+
+        cases = dict(study.test)
+        cities = {layout: cases[names[0]] for layout, names in _map_groups(study.test).items()}
+        return {"phase": phase, **validate_resolutions(cities, protocol["map_validation"], output)}
     elif phase == "map-ablation":
         result = study.map_ablation(seeds, max_steps, device)
     elif phase == "pressure":

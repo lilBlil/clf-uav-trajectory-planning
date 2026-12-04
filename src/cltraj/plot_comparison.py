@@ -16,20 +16,27 @@ import numpy as np
 METHODS = (
     ("counterfactual_mappo", "反事实指纹 MAPPO", "#174fba", "-"),
     ("murm_astar", "MURM-A*（通定代价适配）", "#a34513", (0, (5, 2))),
+    ("geodesic", "几何贪心", "#557561", ":"),
 )
 UAV_COLORS = ("#1d64b7", "#c04928", "#067b65")
 INK = "#152b40"
 MUTED = "#536776"
 
 
+def _comparison_methods(names, *, refined_murm=False):
+    return [(key, "MURM-A*（加强对照）" if refined_murm and key == "murm_astar" else name, color, style)
+            for key, name, color, style in METHODS if key in names]
+
+
 def read_comparison(directory):
     config_path = directory / "representative_config.json"
     record = json.loads(config_path.read_text(encoding="utf-8"))
     summary = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
-    if set(summary["methods"]) != {name for name, *_ in METHODS}:
+    method_keys = set(summary["methods"])
+    if not {"counterfactual_mappo", "murm_astar"} <= method_keys or method_keys - {name for name, *_ in METHODS}:
         raise ValueError("Comparison plots require counterfactual MAPPO and MURM-A* results")
     logs = {}
-    for key, *_ in METHODS:
+    for key, *_ in _comparison_methods(method_keys):
         trace_dir = summary["method_trace_dirs"][key]
         with gzip.open(directory / trace_dir / "evaluation_steps.jsonl.gz", "rt", encoding="utf-8") as stream:
             rows = [json.loads(line) for line in stream]
@@ -81,7 +88,7 @@ def _draw_city(ax, scene, bounds=None):
 
 
 def trajectory_plot(parameters, summary, logs, output):
-    methods = METHODS
+    methods = _comparison_methods(logs, refined_murm=summary.get("murm_tail_selected", False))
     scene = parameters["scene"]
     tasks = sorted(scene["tasks"], key=lambda row: row["uav_id"])
     start = np.array([task["start_m"] for task in tasks])
@@ -89,10 +96,10 @@ def trajectory_plot(parameters, summary, logs, output):
     fig = plt.figure(figsize=(12.5, 5.5), facecolor="white")
     fig.suptitle("规划方法的三维城市轨迹", x=0.065, y=0.969, ha="left", color=INK, fontsize=23,
                  fontweight="bold")
-    context = f"留出任务 {summary['representative_task']} · 训练种子 {summary['seed']} · 最终策略确定性评估"
+    context = f"留出任务 {summary['representative_task']} · 种子 {summary['seed']} · 冻结策略确定性评估"
     fig.text(0.065, 0.910, context, color=MUTED, fontsize=11)
     for index, (key, name, _, _) in enumerate(methods):
-        ax = fig.add_subplot(1, 2, index + 1, projection="3d", computed_zorder=False)
+        ax = fig.add_subplot(1, len(methods), index + 1, projection="3d", computed_zorder=False)
         _draw_city(ax, scene)
         rows = logs[key]
         result = summary["methods"][key]
@@ -133,8 +140,8 @@ def trajectory_plot(parameters, summary, logs, output):
     plt.close(fig)
 
 
-def trajectory_detail(parameters, logs, output):
-    methods = METHODS
+def trajectory_detail(parameters, logs, output, *, refined_murm=False):
+    methods = _comparison_methods(logs, refined_murm=refined_murm)
     scene = parameters["scene"]
     tasks = sorted(scene["tasks"], key=lambda item: item["uav_id"])
     count = len(tasks)
@@ -192,7 +199,7 @@ def _outage_bands(axis, time, unavailable, line, color, cycle):
 
 
 def service_plot(parameters, summary, logs, output):
-    methods = METHODS
+    methods = _comparison_methods(logs, refined_murm=summary.get("murm_tail_selected", False))
     cycle = parameters["timing"]["cycle_s"]
     agent_count = parameters["scene"]["uav_count"]
     max_time = max(item["observed_time_s"] for item in summary["methods"].values())
@@ -259,7 +266,7 @@ def service_plot(parameters, summary, logs, output):
 
 
 def paper_comparison(parameters, summary, logs, output):
-    methods = METHODS
+    methods = _comparison_methods(logs, refined_murm=summary.get("murm_tail_selected", False))
     tasks = sorted(parameters["scene"]["tasks"], key=lambda row: row["uav_id"])
     cycle = parameters["timing"]["cycle_s"]
     limits = parameters["fingerprint"]
@@ -334,20 +341,80 @@ def quality_plot(reports, output):
     plt.close(fig)
 
 
+def resolution_plot(report, output):
+    edges = report["voxel_edges_m"]
+    data = [report["pooled_resolutions"][str(edge)] for edge in edges]
+    x = np.arange(len(edges))
+    fig, axes = plt.subplots(1, 3, figsize=(max(11.5, 2.25 * len(edges)), 3.8), layout="constrained")
+    for axis, metric, title in zip(axes[:2], ("false_pass_rate", "missed_pass_rate"),
+                                   ("(a) 通定误判达标率", "(b) 通定漏判达标率"), strict=True):
+        for offset, region, label, color in (
+            (-0.17, "open", "开阔区", "#174fba"), (0.17, "shadow_boundary", "遮挡边界", "#a34513"),
+        ):
+            values = np.asarray([row["regions"][region]["joint"][metric] for row in data], dtype=float) * 100
+            bars = axis.bar(x + offset, values, width=0.32, color=color, label=label)
+            axis.bar_label(bars, labels=[f"{value:.1f}" if np.isfinite(value) else "–" for value in values],
+                           padding=3, fontsize=8)
+        axis.set(title=title, ylabel="比例 (%)")
+    rate_axis_max = max(1, *(axis.get_ylim()[1] * 1.18 for axis in axes[:2]))
+    for axis in axes[:2]:
+        axis.set_ylim(0, rate_axis_max)
+    axes[0].legend(frameon=False)
+    times = [row["mean_build_seconds"] for row in data]
+    axes[2].plot(x, times, "o-", color="#067b65")
+    for position, elapsed in zip(x, times, strict=True):
+        axes[2].annotate(f"{elapsed:.2f}", (position, elapsed), xytext=(0, 7), textcoords="offset points",
+                         ha="center", fontsize=9)
+    axes[2].set(title="(c) 平均离线建图耗时", ylabel="耗时 (s，对数刻度)", yscale="log")
+    axes[2].margins(y=0.20)
+    for axis in axes:
+        _style_axis(axis)
+        axis.set(xticks=x, xticklabels=[f"{edge:g}" for edge in edges], xlabel="体素边长 (m)")
+    fig.savefig(output, dpi=280)
+    plt.close(fig)
+
+
+def metrics_plot(summary, output):
+    methods = _comparison_methods(summary["methods"], refined_murm=summary.get("murm_tail_selected", False))
+    fields = (("mean_rate_mbps", "平均下行吞吐率（Mbit/s）"), ("peb_p95_m", "PEB P95（m）"),
+              ("mean_finite_peb_m", "平均 PEB（m）"), ("mean_uav_path_length_m", "单机平均航程（m）"))
+    fig, axes = plt.subplots(2, 2, figsize=(11.5, 6.7), layout="constrained")
+    fig.suptitle("跨城任务性能对比", color=INK, fontsize=20, fontweight="bold")
+    for axis, (field, title) in zip(axes.flat, fields, strict=True):
+        values = [summary["methods"][key][field] for key, *_ in methods]
+        colors = [color for _, _, color, _ in methods]
+        bars = axis.barh([name for _, name, _, _ in methods],
+                         [value if value is not None else 0 for value in values], color=colors, height=0.52)
+        axis.bar_label(bars, labels=[f"{value:.2f}" if value is not None else "–" for value in values], padding=3)
+        axis.invert_yaxis()
+        axis.margins(x=0.18)
+        axis.set_title(title, loc="left", color=INK)
+        _style_axis(axis)
+        axis.grid(False, axis="y")
+    fig.savefig(output, dpi=280)
+    plt.close(fig)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", type=Path, help="Directory written by compare-main")
+    parser.add_argument("run", type=Path, help="Output directory of a CL experiment")
     args = parser.parse_args(argv)
     _font()
     report = json.loads((args.run / "summary.json").read_text(encoding="utf-8"))
     if report.get("phase") == "fingerprint-quality":
         quality_plot(report["maps"], args.run / "fingerprint-quality.png")
         return
+    if report.get("phase") == "fingerprint-resolution":
+        resolution_plot(report, args.run / "fingerprint-resolution.png")
+        return
     parameters, summary, logs = read_comparison(args.run)
     trajectory_plot(parameters, summary, logs, args.run / "trajectory-comparison-3d.png")
-    trajectory_detail(parameters, logs, args.run / "trajectory-detail.png")
+    trajectory_detail(parameters, logs, args.run / "trajectory-detail.png",
+                      refined_murm=summary.get("murm_tail_selected", False))
     service_plot(parameters, summary, logs, args.run / "service-comparison.png")
     paper_comparison(parameters, summary, logs, args.run / "paper-comparison.png")
+    if report.get("phase") == "city-crossing":
+        metrics_plot(summary, args.run / "metrics-comparison.png")
 
 
 if __name__ == "__main__":

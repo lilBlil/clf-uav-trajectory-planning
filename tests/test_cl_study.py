@@ -12,6 +12,7 @@ from cltraj.env import Environment
 from cltraj.evaluation import evaluate_policy
 from cltraj.policies.geodesic import act
 from cltraj.policies.murm_astar import MURMAStar
+from cltraj.policies.trajectory_refinement import TrajectoryRefinement
 from cltraj.study import paired_intervals
 
 
@@ -44,33 +45,124 @@ def test_snapshot_counterfactual_and_execution_match(formal_config, world):
     assert before.arrival.remaining == formal_config["training"]["episode_step_cap"]
 
 
+def test_complete_route_certificate_checks_arrival_horizon_and_motion(formal_config, world):
+    env = Environment(formal_config, world)
+    observation = env.reset()
+    initial = env.snapshot()
+    simulated = initial
+    positions = [initial.voxels]
+    while not simulated.terminated:
+        next_step = env.simulate(simulated, act(observation))
+        simulated = next_step.state
+        positions.append(simulated.voxels)
+        observation = env._observe(simulated)
+    positions = np.stack(positions)
+    too_long = np.concatenate((np.repeat(positions[:1], initial.arrival.remaining, axis=0), positions))
+    conflicting = positions.copy()
+    conflicting[1, 0] = conflicting[1, 1]
+    for candidate in (positions[:-1], too_long, conflicting, positions[::-1]):
+        assert not env.register_arrival_route(candidate)
+        assert env.snapshot() is initial
+
+    assert env.register_arrival_route(positions)
+    assert env.snapshot().arrival.remaining == initial.arrival.remaining
+    for target in positions[1:]:
+        actions = np.asarray(env.snapshot().arrival.actions[0])
+        executed = env.step(actions)
+        assert not executed.navigation_fallback
+        np.testing.assert_array_equal(env.snapshot().voxels, target)
+    assert env.snapshot().terminated
+
+
 def test_counterfactual_baseline_uses_terminal_bootstrap_and_frozen_probabilities(formal_config, world):
     torch = pytest.importorskip("torch")
     from cltraj.policies.counterfactual_mappo import CounterfactualMAPPO
 
-    env = Environment(formal_config, world)
+    config = formal_config
+    env = Environment(config, world)
     first = env.step(act(env.reset()))
     observation, before = first.observation, env.snapshot()
     actions = act(observation)
     assert env.simulate(before, actions).state.terminated
-    model = CounterfactualMAPPO(formal_config, 0)
+    model = CounterfactualMAPPO(config, 0)
     with torch.no_grad():
         for parameter in model.critic.parameters():
             parameter.zero_()
         model.critic[-1].bias.fill_(4)
     probabilities = observation.action_mask / observation.action_mask.sum(axis=-1, keepdims=True)
+    simulated = env.simulate(before, actions)
     final = env.step(actions)
-    baseline, count = model.counterfactual_baseline(env, before, observation, actions, probabilities, final.reward, 0)
+    assert final.reward == pytest.approx(simulated.reward)
+    action_values = np.zeros_like(probabilities)
+    baseline, count = model.counterfactual_baseline(
+        env, before, observation, actions, probabilities, final.reward, 0, action_values=action_values,
+    )
     expected = 0
     active_agent = int(np.flatnonzero(observation.active)[0])
     for action in np.flatnonzero(observation.action_mask[active_agent]):
         alternative = actions.copy()
         alternative[active_agent] = action
         branch = env.simulate(before, alternative)
-        expected += probabilities[active_agent, action] * (branch.reward + (0 if branch.state.terminated else 4))
+        branch_value = branch.reward + (0 if branch.state.terminated else 4)
+        assert action_values[active_agent, action] == pytest.approx(branch_value)
+        expected += probabilities[active_agent, action] * branch_value
     assert count == observation.action_mask[active_agent].sum() - 1
     assert baseline[active_agent] == pytest.approx(expected)
     assert env.snapshot().terminated
+
+
+def test_navigation_prior_reaches_sampling_and_ppo(formal_config, world):
+    torch = pytest.importorskip("torch")
+    from cltraj.policies.counterfactual_mappo import CounterfactualMAPPO
+
+    config = parameter_variant(formal_config, {"training": {"navigation_logit_weight": 4.0,
+                                                          "navigation_slack_m": 0.0,
+                                                          "counterfactual_ranking_weight": 0.0}})
+    env = Environment(config, world)
+    observation = env.reset()
+    model = CounterfactualMAPPO(config, 0)
+    with torch.no_grad():
+        for parameter in model.actor.parameters():
+            parameter.zero_()
+
+    expected = observation.navigation_m.argmin(axis=1)
+    np.testing.assert_array_equal(model.act(observation), expected)
+    _, _, probabilities = model._sample_actions(observation)
+    assert (probabilities[~observation.action_mask] == 0).all()
+    assert (probabilities[env.rows, expected] > probabilities[:, 0]).all()
+    report = model.train(env, max_steps=3)
+    assert report["joint_steps"] == 3 and report["updates"] == 1
+
+
+def test_ranking_uses_only_actions_within_available_navigation_slack(formal_config, world):
+    torch = pytest.importorskip("torch")
+    from cltraj.policies.counterfactual_mappo import CounterfactualMAPPO
+
+    config = parameter_variant(formal_config, {"training": {
+        "navigation_logit_weight": 4.0, "navigation_slack_m": 5.0, "counterfactual_ranking_weight": 0.5,
+    }})
+    model = CounterfactualMAPPO(config, 0)
+    distances = torch.tensor([[16.0, 10.0, 12.0, 14.0, float("inf")]])
+    mask = distances.isfinite()
+    prior, eligible = model._navigation_prior(distances, mask, spare_cycles=1)
+    assert eligible.tolist() == [[False, True, True, False, False]]
+    assert prior[0, 1] == prior[0, 2] == 0.0 and prior[0, 0] < 0.0
+    _, urgent = model._navigation_prior(distances, mask, spare_cycles=0)
+    assert urgent.tolist() == [[False, True, False, False, False]]
+
+    logits = torch.zeros_like(distances, requires_grad=True)
+    values = torch.tensor([[100.0, -2.0, -1.0, 100.0, 100.0]])
+    loss = model._ranking_loss(logits, values, eligible)
+    loss.backward()
+    assert logits.grad[0, 1] > 0.0 and logits.grad[0, 2] < 0.0
+    assert not logits.grad[~eligible].any()
+    assert model._ranking_loss(logits.detach(), values, urgent) == 0.0
+
+    logged = []
+    env = Environment(config, world)
+    model.train(env, max_steps=3, on_update=lambda _, __, stats: logged.append(stats))
+    assert np.isfinite(logged[0]["counterfactual_ranking_loss"])
+    assert logged[0]["counterfactual_branches"] > 0
 
 
 def test_murm_search_and_failure_fallback(formal_config, world):
@@ -85,6 +177,69 @@ def test_murm_search_and_failure_fallback(formal_config, world):
         else:
             assert planner.statistics["search_failures"][0]["reason"] == "expansion_cap"
             assert planner.statistics["search_fallback_steps"] > 0
+
+
+def test_trajectory_refinement_improves_delayed_seed_and_replays_safely(formal_config, world):
+    env = Environment(formal_config, world)
+
+    def delayed_actor(observation):
+        if observation.local[0, -1] == 1.0:
+            return np.zeros(env.agent_count, dtype=int)
+        return act(observation)
+
+    policy = TrajectoryRefinement(env, delayed_actor, sweeps=2)
+    result = evaluate_policy(formal_config, env, policy, prepare=policy.prepare)
+    assert result["all_arrived"]
+    assert result["joint_steps"] <= policy.statistics["initial_actor_cycles"]
+    assert result["objective_cost_observed"] == pytest.approx(policy.statistics["refined_plan_cost"])
+    assert result["objective_cost_observed"] < policy.statistics["initial_actor_cost"]
+    assert result["safety_intervention_rate"] == 0
+    assert result["navigation_fallback_steps"] == policy.statistics["refinement_actor_fallback_steps"] == 0
+    assert env.safety.trajectory_safe(policy.positions)
+
+
+def test_murm_replans_from_executed_positions(formal_config, world):
+    env = Environment(formal_config, world, candidate_fingerprint=False)
+    observation = env.reset()
+    planner = MURMAStar(env, 64)
+    planner.prepare()
+    assert planner.statistics["initial_search_success"]
+    assert planner(observation).any()
+
+    # A safe delay changes the actual position relative to the stored route.
+    delayed = env.step(np.zeros(env.agent_count, dtype=int))
+    assert not delayed.safety.actions.any() and not delayed.navigation_fallback
+    actions = planner(delayed.observation)
+    assert planner.statistics["replans"] == 1
+    np.testing.assert_array_equal(planner.positions[0], env.voxels)
+    assert env.safety.trajectory_safe(planner.positions)
+
+    observation = env.step(actions).observation
+    while not observation.terminated:
+        observation = env.step(planner(observation)).observation
+    assert planner.statistics["search_fallback_steps"] == 0
+
+
+def test_murm_goal_bounds_are_consistent_with_the_shared_cost(formal_config, world):
+    env = Environment(formal_config, world)
+    observation = env.reset()
+    planner = MURMAStar(env, 64)
+    agent = 0
+    steps, solo_cost = planner._goal_lower_bounds(agent)
+    np.testing.assert_array_equal(steps[env.goal_sets[agent]], 0)
+    np.testing.assert_array_equal(solo_cost[env.goal_sets[agent]], 0)
+
+    origins, actions = np.nonzero(world.geometry.adjacent >= 0)
+    destinations = world.geometry.adjacent[origins, actions]
+    assert (steps[origins] <= 1 + steps[destinations]).all()
+    assert (solo_cost[origins] <= planner._solo_cost[destinations] + solo_cost[destinations] + 1e-12).all()
+
+    endpoints = world.geometry.adjacent[env.voxels, act(observation)]
+    peer_active = observation.active.copy()
+    peer_active[agent] = False
+    peer_cost = env.evaluate_endpoints(endpoints, peer_active)[-1]
+    joint_cost = env.evaluate_endpoints(endpoints, observation.active)[-1]
+    assert peer_cost + planner._solo_cost[endpoints[agent]] <= joint_cost + 1e-12
 
 
 def test_search_endpoint_batches_use_the_same_team_cost(formal_config, world):

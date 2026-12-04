@@ -21,7 +21,7 @@ def segments_hit_box(start, end, low, high, tolerance):
 
 
 class Geometry:
-    def __init__(self, config):
+    def __init__(self, config, *, build_adjacency=True):
         scene, motion = config["scene"], config["motion"]
         self.origin = np.asarray(scene["grid_origin_m"], dtype=float)
         self.extent = np.asarray(scene["area_m"], dtype=float)
@@ -63,7 +63,7 @@ class Geometry:
             raise ValueError("The flight band contains no feasible voxel centers")
         self.ids = np.full(self.shape, -1, dtype=np.int32)
         self.ids[tuple(self.indices.T)] = np.arange(len(self.indices))
-        self.adjacent = self._build_adjacency()
+        self.adjacent = self._build_adjacency() if build_adjacency else None
         self._navigation_cache = {}
 
     def restrict_voxels(self, allowed):

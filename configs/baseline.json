@@ -1768,6 +1768,10 @@
     "radio": {
       "carrier_hz": 2000000000.0,
       "data_bandwidth_hz": 10000000.0,
+      "max_data_spectral_efficiency_bps_hz": 3.4,
+      "data_spectral_efficiency_factor": 0.6,
+      "data_sinr_min_db": -4.5,
+      "data_sinr_saturation_db": 16.72,
       "prs_noise_bandwidth_hz": 10000000.0,
       "bs_total_tx_dbm": 41.0,
       "noise_psd_dbm_hz": -174.0,
@@ -1800,7 +1804,7 @@
       "effective_observation_s": 0.0005333333333333334,
       "rms_bandwidth_hz": 2604444.518510617,
       "kappa_prs_m2": 0.031464636946672585,
-      "sync_residual_std_s": 5e-08,
+      "sync_residual_std_s": 2e-08,
       "sync_cross_station_correlation": 0.0,
       "min_anchor_count": 4,
       "anchor_selection": "accessible_geometric_los_first_path_resolvable",
@@ -1824,7 +1828,7 @@
       "prs_frequency_reuse": 6,
       "prs_pci_mod6": 0,
       "prs_noise_model": "awgn_with_independent_symbol_phase",
-      "sync_max_abs_error_s": 1e-07,
+      "sync_max_abs_error_s": 4e-08,
       "sync_distribution": "rms_matched_truncated_normal"
     },
     "fingerprint": {
@@ -1832,8 +1836,8 @@
       "required_peb_m": 50.0,
       "delta_rate_bps": 0.0,
       "delta_peb_m": 0.0,
-      "alpha_rate_per_bps": 7.8806885953e-08,
-      "alpha_inverse_peb_m": 219.72245773362195,
+      "alpha_rate_per_bps": 3.881793899858873e-07,
+      "alpha_inverse_peb_m": 59.09042659115241,
       "auto_calibration": false,
       "communication_weight": 0.5,
       "localization_weight": 0.5,
@@ -1889,7 +1893,9 @@
       "arrival_bonus": 0.0,
       "collision_penalty": 0.0,
       "energy_reward_weight": 0.0,
-      "navigation_shaping_enabled": false,
+      "navigation_logit_weight": 0.0,
+      "navigation_slack_m": 0.0,
+      "counterfactual_ranking_weight": 0.0,
       "curriculum_enabled": false,
       "hidden_layer_norm": true,
       "total_joint_steps": 204800,
@@ -1958,9 +1964,9 @@
     "receiver_noise_dbm": -95.0,
     "receiver_noise_w": 3.162277660168379e-13,
     "access_power_threshold_w": 1e-12,
-    "sync_range_std_m": 14.989622899999999,
-    "sync_range_variance_m2": 224.68879468420437,
-    "sync_underlying_gaussian_std_s": 6.889510620592408e-08,
+    "sync_range_std_m": 5.99584916,
+    "sync_range_variance_m2": 35.950207149472714,
+    "sync_underlying_gaussian_std_s": 2.7558042482369634e-08,
     "city_coverage_alpha": 0.5,
     "city_density_beta_per_km2": 300.0,
     "building_grid_pitch_m": [
@@ -3027,6 +3033,28 @@
       ],
       "reason": "固定10 MHz；站内TDMA不是再除以用户数后另算噪声带宽。"
     },
+    "radio.max_data_spectral_efficiency_bps_hz": {
+      "kind": "标准参考上限",
+      "refs": [
+        26
+      ],
+      "reason": "E-UTRA TDD 共存评估的单流下行频谱效率饱和值。"
+    },
+    "radio.data_spectral_efficiency_factor": {
+      "kind": "标准参考值",
+      "refs": [26],
+      "reason": "中间 SINR 区间的链路实现损失，以 0.6 乘 Shannon 频谱效率。"
+    },
+    "radio.data_sinr_min_db": {
+      "kind": "标准参考值",
+      "refs": [26],
+      "reason": "数据链路最低可用 SINR，低于该值时周期速率为零。"
+    },
+    "radio.data_sinr_saturation_db": {
+      "kind": "标准参考值",
+      "refs": [26],
+      "reason": "达到该 SINR 后使用频谱效率饱和值。"
+    },
     "radio.prs_noise_bandwidth_hz": {
       "kind": "文献值/设计",
       "refs": [
@@ -3157,11 +3185,12 @@
       "reason": "由PRS频点与8符号能量计算，全部有效PRS RE的瞬时总功率固定为统一站功率。"
     },
     "positioning.sync_residual_std_s": {
-      "kind": "标准尺度适配",
+      "kind": "室外定位仿真参考值",
       "refs": [
-        16
+        16,
+        27
       ],
-      "reason": "采用TR 38.855的50 ns RMS参考场景，PEB用二阶矩匹配高斯近似。"
+      "reason": "名义值采用室外 UMi DL-TDOA 公开评估中的 20 ns RMS。TR 38.855 的 50 ns RMS 作为同步退化对照。"
     },
     "positioning.sync_cross_station_correlation": {
       "kind": "统计假设",
@@ -3239,12 +3268,12 @@
     "fingerprint.alpha_rate_per_bps": {
       "kind": "训练集标定",
       "refs": [],
-      "reason": "训练几何路线速率的第 95 百分位经零点校正后映射到 0.95。"
+      "reason": "纯几何图上 6 项训练任务的周期速率第 95 百分位经零点校正后映射到 0.95。"
     },
     "fingerprint.alpha_inverse_peb_m": {
-      "kind": "推导",
+      "kind": "训练集标定",
       "refs": [],
-      "reason": "倒数PEB的10%—90%原Sigmoid过渡宽度取1/50=0.02 m⁻¹。"
+      "reason": "20 ns 名义工况下，纯几何图 6 项训练任务的 750 个有限 PEB 样本中，第 10 百分位 13.4112 m 经零点校正后映射到 0.95。"
     },
     "fingerprint.auto_calibration": {
       "kind": "理论定义",
@@ -3541,10 +3570,20 @@
       "refs": [],
       "reason": "当前目标不含推进能耗。"
     },
-    "training.navigation_shaping_enabled": {
-      "kind": "目标定义",
+    "training.navigation_logit_weight": {
+      "kind": "策略设计",
       "refs": [],
-      "reason": "导航距离仅进入观测。"
+      "reason": "可选导航先验。按候选动作缩短的可行航程调整 Actor 的动作分数。"
+    },
+    "training.navigation_slack_m": {
+      "kind": "策略设计",
+      "refs": [],
+      "reason": "候选剩余航程相对最短动作的容差上限，受当前推进量、剩余航程与安全续飞余量约束。"
+    },
+    "training.counterfactual_ranking_weight": {
+      "kind": "训练设计",
+      "refs": [],
+      "reason": "Actor 辅助排序损失的权重，标签来自同一状态下逐机反事实分支的团队估值。"
     },
     "training.curriculum_enabled": {
       "kind": "理论范围",
@@ -3783,18 +3822,18 @@
       "reason": "各PRS符号提供独立AWGN时延信息，按符号求和。"
     },
     "positioning.sync_max_abs_error_s": {
-      "kind": "标准参考值",
+      "kind": "参考分布推导",
       "refs": [
         16
       ],
-      "reason": "参考误差分布的绝对值上界T2=2T1=100 ns。"
+      "reason": "按 TR 38.855 的 T2=2T1 从 20 ns RMS 推导出 40 ns 的绝对值上界。"
     },
     "positioning.sync_distribution": {
       "kind": "明确分布实现",
       "refs": [
         16
       ],
-      "reason": "按截断后RMS=50 ns且范围±100 ns求基础高斯尺度，独立站残差。"
+      "reason": "按截断后 RMS 为 20 ns、范围为 ±40 ns 求基础高斯尺度。PEB 使用各站独立残差的二阶矩。"
     },
     "training.hidden_layer_norm": {
       "kind": "作者实现参考",
@@ -3914,7 +3953,7 @@
     "16": {
       "citation": "3GPP. Study on NR positioning support: TR 38.855 V16.0.0[S]. 2019.",
       "url": "https://atisorg.s3.amazonaws.com/archive/3gpp-documents/Rel16/ATIS.3GPP.38.855.V1600.pdf",
-      "location": "第6.1节，T1=50 ns RMS、T2=100 ns的同步误差参考场景。本文借用误差尺度，按明确二阶矩模型适配。"
+      "location": "表 6.1.1-1，50 ns RMS 同步误差参考工况及 T2=2T1 的截断规则。"
     },
     "17": {
       "citation": "3GPP. Study on channel model for frequencies from 0.5 to 100 GHz: TR 38.901 V14.0.0[S]. 2017.",
@@ -3925,6 +3964,16 @@
       "citation": "MARLBENCHMARK. On-policy MLP implementation[CP/OL]. [2026-11-19].",
       "url": "https://github.com/marlbenchmark/on-policy/blob/main/onpolicy/algorithms/utils/mlp.py",
       "location": "MLPLayer和MLPBase，输入隐藏层、layer_N附加隐藏层、ReLU与LayerNorm。"
+    },
+    "26": {
+      "citation": "3GPP. E-UTRA Radio Frequency (RF) system scenarios: TR 36.942 V18.0.0[S]. 2024.",
+      "url": "https://www.etsi.org/deliver/etsi_tr/136900_136999/136942/18.00.00_60/tr_136942v180000p.pdf#page=102",
+      "location": "附录 A.4、表 A.5，E-UTRA TDD 单流下行链路参考曲线。"
+    },
+    "27": {
+      "citation": "5G Americas. Cellular Communications in a 5G Era: Appendix[R]. 2022.",
+      "url": "https://www.5gamericas.org/wp-content/uploads/2022/01/Cellular-Communications-in-a-5G-Era-APPENDIX-InDesign.pdf",
+      "location": "第 12.4 节图 46 的室外 UMi DL-TDOA 网络同步残差对照，含 20 ns RMS。"
     }
   },
   "parameter_selection_basis": "primary_standards_and_papers_with_explicit_task_design",

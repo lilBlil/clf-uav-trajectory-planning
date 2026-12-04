@@ -7,28 +7,77 @@ import numpy as np
 
 
 class MURMAStar:
-    def __init__(self, environment, expansion_cap):
+    def __init__(self, environment, expansion_cap, *, peb_trigger=None):
         if expansion_cap < 1 or environment.arrival_guard is None:
             raise ValueError("MURM-A* requires a positive expansion cap and the shared arrival guard")
         self.environment = environment
         self.expansion_cap = expansion_cap
+        self.peb_trigger = peb_trigger
         self.positions = None
         self.index = 0
+        self._solo_cost = None
+        self._goal_bounds = {}
         self.statistics = {
             "initial_search_success": False, "initial_search_seconds": 0.0,
             "search_seconds": 0.0, "replans": 0, "expanded_nodes": 0,
             "search_failures": [], "search_fallback_steps": 0,
+            "registered_arrival_routes": 0,
         }
+
+    def _goal_lower_bounds(self, agent):
+        """Minimum hops and solo service cost to the goal, ignoring reservations."""
+        if agent in self._goal_bounds:
+            return self._goal_bounds[agent]
+        env = self.environment
+        adjacent = env.geometry.adjacent
+        if self._solo_cost is None:
+            voxels = np.flatnonzero(adjacent[:, 0] >= 0)
+            offline = env.world.offline
+            rates = env.radio.preview(offline.gains[voxels], -1, np.zeros(env.radio.station_count, dtype=int))
+            scores = env.fingerprint.normalize(rates, offline.peb_m[voxels])
+            self._solo_cost = np.full(len(adjacent), np.inf)
+            self._solo_cost[voxels] = env.agent_costs(scores) / env.agent_count
+
+        goals = env.goal_sets[agent]
+        steps = np.full(len(adjacent), np.inf)
+        frontier = goals
+        depth = 0
+        while len(frontier):
+            steps[frontier] = depth
+            neighbors = adjacent[frontier, 1:].ravel()
+            neighbors = neighbors[neighbors >= 0]
+            frontier = np.unique(neighbors[np.isinf(steps[neighbors])])
+            depth += 1
+
+        costs = np.full(len(adjacent), np.inf)
+        costs[goals] = 0
+        queue = [(0.0, int(goal)) for goal in goals]
+        while queue:
+            cost, voxel = heappop(queue)
+            if cost != costs[voxel]:
+                continue
+            # Each reversed edge pays the solo cost at its original destination.
+            previous = adjacent[voxel, 1:]
+            previous = previous[previous >= 0]
+            candidate = cost + self._solo_cost[voxel]
+            for source in previous[candidate < costs[previous]].tolist():
+                costs[source] = candidate
+                heappush(queue, (candidate, source))
+
+        self._goal_bounds[agent] = (steps, costs)
+        return steps, costs
 
     def _route(self, agent, reserved, active, reserved_agents, horizon):
         env = self.environment
         geometry = env.geometry
         points = geometry.positions
         other_positions = points[reserved[:, reserved_agents]]
-        distances = env.navigation[agent]
-        maximum_edge = geometry.action_lengths.max()
-        steps = np.ceil(np.maximum(0, distances - geometry.tolerance) / maximum_edge)
-        minimum_cost = np.r_[0, np.cumsum(active.sum(axis=1) / env.agent_count)]
+        steps, solo_costs = self._goal_lower_bounds(agent)
+        peers_active = active.copy()
+        peers_active[:, agent] = False
+        # Removing the planned UAV can only reduce contention for the fixed peers.
+        peer_costs = env.planning_cost(reserved[1:], peers_active, self.peb_trigger)
+        peer_prefix = np.r_[0, np.cumsum(peer_costs)]
         goals = env.goal_sets[agent]
         goal_points = points[goals][:, None, None, :]
         hold_clearance = env.safety.segment_clearance(
@@ -42,7 +91,8 @@ class MURMAStar:
         start = (0, int(reserved[0, agent]))
         if steps[start[1]] > horizon:
             return None, 0, "no_feasible_route"
-        queue = [(minimum_cost[int(steps[start[1]])], 0.0, *start)]
+        initial_bound = solo_costs[start[1]] + peer_prefix[int(steps[start[1]])]
+        queue = [(initial_bound, 0.0, *start)]
         best, parents = {start: 0.0}, {start: None}
         expanded = 0
         while queue and expanded < self.expansion_cap:
@@ -72,14 +122,14 @@ class MURMAStar:
                 continue
             endpoints = np.broadcast_to(reserved[cycle + 1], (len(destinations), env.agent_count)).copy()
             endpoints[:, agent] = destinations
-            _, _, _, edge_costs = env.evaluate_endpoints(endpoints, active[cycle])
+            edge_costs = env.planning_cost(endpoints, active[cycle], self.peb_trigger)
             for destination, edge_cost in zip(destinations.tolist(), edge_costs.tolist(), strict=True):
                 successor = (cycle + 1, destination)
                 value = cost + edge_cost
                 if value < best.get(successor, np.inf):
                     best[successor], parents[successor] = value, (cycle, voxel)
                     arrival = successor[0] + int(steps[destination])
-                    heuristic = minimum_cost[arrival] - minimum_cost[successor[0]]
+                    heuristic = solo_costs[destination] + peer_prefix[arrival] - peer_prefix[successor[0]]
                     heappush(queue, (value + heuristic, value, *successor))
         return None, expanded, "expansion_cap" if queue else "no_feasible_route"
 
@@ -109,6 +159,12 @@ class MURMAStar:
     def _rebuild(self, state):
         start = perf_counter()
         self.positions = self._plan(state)
+        if self.positions is not None:
+            if self.environment.register_arrival_route(self.positions):
+                self.statistics["registered_arrival_routes"] += 1
+            else:
+                self.statistics["search_failures"].append({"reason": "route_certification"})
+                self.positions = None
         self.index = 0
         elapsed = perf_counter() - start
         self.statistics["search_seconds"] += elapsed

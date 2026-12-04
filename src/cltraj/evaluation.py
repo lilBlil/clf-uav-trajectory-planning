@@ -44,7 +44,7 @@ def evaluate_policy(config, environment, policy, *, max_steps=None, on_step=None
         prepare()
     arrivals = [None if active else 0 for active in observation.active]
     elapsed, total_reward, min_separation = 0, 0.0, np.inf
-    navigation_fallbacks = 0
+    navigation_fallbacks, saturated_samples = 0, 0
     previous = environment.geometry.positions[environment.voxels]
     path_length = np.zeros(len(observation.active))
     active_cycles = np.zeros(len(observation.active), dtype=int)
@@ -78,6 +78,7 @@ def evaluate_policy(config, environment, policy, *, max_steps=None, on_step=None
         active = transition.active_before
         station = transition.radio.association
         connected = active & (station >= 0)
+        saturated_samples += int((connected & (transition.radio.sinr >= environment.radio.data_sinr_saturation)).sum())
         load = transition.radio.load[np.maximum(station, 0)]
         active_cycles += active
         rate_pass_cycles += active & (transition.radio.rate_bps >= settings["required_rate_bps"])
@@ -101,6 +102,8 @@ def evaluate_policy(config, environment, policy, *, max_steps=None, on_step=None
 
     rates, pebs = np.asarray(rates), np.asarray(pebs)
     finite_pebs = pebs[np.isfinite(pebs)]
+    rate_pass = rates >= settings["required_rate_bps"]
+    peb_pass = pebs <= settings["required_peb_m"]
     decision_seconds = np.asarray(decision_seconds)
     cycle = timing["cycle_s"]
     return {
@@ -134,14 +137,16 @@ def evaluate_policy(config, environment, policy, *, max_steps=None, on_step=None
         "mean_rate_mbps": _mean(rates / 1e6),
         "min_rate_mbps": float(rates.min() / 1e6) if len(rates) else None,
         "rate_p05_mbps": float(np.quantile(rates, 0.05) / 1e6) if len(rates) else None,
+        "rate_saturation_fraction": saturated_samples / len(rates) if len(rates) else None,
         "localization_availability": _mean(np.isfinite(pebs)),
         "mean_finite_peb_m": _mean(finite_pebs),
         "median_finite_peb_m": float(np.median(finite_pebs)) if len(finite_pebs) else None,
         "peb_p95_m": float(np.quantile(finite_pebs, 0.95)) if len(finite_pebs) else None,
         "finite_peb_samples": len(finite_pebs),
         "localization_unavailable_rate": _mean(~np.isfinite(pebs)),
-        "rate_service_pass_rate": _mean(rates >= settings["required_rate_bps"]),
-        "peb_service_pass_rate": _mean(pebs <= settings["required_peb_m"]),
+        "rate_service_pass_rate": _mean(rate_pass),
+        "peb_service_pass_rate": _mean(peb_pass),
+        "joint_service_pass_rate": _mean(rate_pass & peb_pass),
         "safety_intervention_rate": _mean(interventions),
         "navigation_fallback_steps": navigation_fallbacks,
         "navigation_fallback_rate": navigation_fallbacks / elapsed if elapsed else 0,

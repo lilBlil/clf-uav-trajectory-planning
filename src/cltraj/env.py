@@ -1,6 +1,6 @@
 """组织多无人机观测、联合动作执行、服务重算及奖励结算。"""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from time import perf_counter
 
 import numpy as np
@@ -42,6 +42,7 @@ class Observation:
     navigation_m: np.ndarray
     active: np.ndarray
     terminated: bool
+    arrival_spare_cycles: int = 0
 
 
 @dataclass(frozen=True)
@@ -126,7 +127,9 @@ class Environment:
         self.weights = np.array([settings["communication_weight"], settings["localization_weight"]])
         self.service_weight = settings["time_service_lambda"]
         self.obs = config["observation"]
-        self.unreachable_m = len(self.geometry.positions) * self.geometry.action_lengths.max()
+        self.max_action_distance_m = self.geometry.action_lengths.max()
+        self.unreachable_m = len(self.geometry.positions) * self.max_action_distance_m
+        training = config["training"]
         self.arrival_guard = None
         self._state = None
         if config.arrival_guard:
@@ -145,6 +148,16 @@ class Environment:
         if self._state is None:
             raise RuntimeError("Reset the environment before taking a planning snapshot")
         return self._state
+
+    def register_arrival_route(self, positions):
+        state = self.snapshot()
+        if state.arrival is None:
+            return False
+        plan = self.arrival_guard.certify_route(positions, state.voxels, state.arrival.remaining)
+        if plan is None:
+            return False
+        self._state = replace(state, arrival=plan)
+        return True
 
     @property
     def voxels(self):
@@ -204,7 +217,8 @@ class Environment:
                                 neighbors.reshape(self.agent_count, -1), load,
                                 np.broadcast_to(remaining, (self.agent_count, len(remaining)))),
                                axis=1).astype(np.float32)
-        return Observation(local, critic, feasible, distance, active, state.terminated)
+        spare = 0 if state.arrival is None else state.arrival.remaining - len(state.arrival.actions)
+        return Observation(local, critic, feasible, distance, active, state.terminated, spare)
 
     def _timed_observation(self):
         started = perf_counter()
@@ -217,8 +231,18 @@ class Environment:
         peb = offline.peb_m[voxels]
         service = self.radio.service(offline.gains[voxels], active)
         scores = self.fingerprint.normalize(service.rate_bps, peb)
-        costs = np.mean(active * (1 + self.service_weight * (1 - scores @ self.weights)), axis=-1)
+        costs = np.mean(active * self.agent_costs(scores), axis=-1)
         return service, peb, scores, costs
+
+    def agent_costs(self, scores):
+        return 1 + self.service_weight * (1 - scores @ self.weights)
+
+    def planning_cost(self, voxels, active, peb_trigger=None):
+        _, peb, _, costs = self.evaluate_endpoints(voxels, active)
+        if peb_trigger is None:
+            return costs
+        excess = (peb > peb_trigger) + np.maximum(0, peb / peb_trigger - 1)
+        return costs + self.weights[1] * np.where(active, excess, 0).mean(axis=-1)
 
     def _resolve_motion(self, state, candidates, action_mask):
         if state.terminated:
