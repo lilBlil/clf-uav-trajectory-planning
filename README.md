@@ -19,6 +19,22 @@ uv run --extra training python -m cltraj.cli experiment city-crossing --checkpoi
 uv run --with matplotlib python -m cltraj.plot_comparison runs/city-crossing-replay
 ```
 
+## 指纹地图消融归档
+
+多布局测试集包含 3 张留出布局的 5 项任务，按布局等权汇总。交叉任务 A、B 共用布局 1，分别包含东西向和南北向贯穿航线，单列结果。性能表使用种子 0、1 的配对回放，轨迹图展示种子 0。
+
+- [多布局性能主表](outputs/data/map-ablation/performance_table.md)和[逐次回放指标 CSV](outputs/data/map-ablation/per_run_metrics.csv)
+- [交叉任务 A 主轨迹图](outputs/figure/ablation_crossing_a.pdf)、[任务 B 轨迹图](outputs/figure/ablation_crossing_b.pdf)和[多布局轨迹总览](outputs/figure/ablation_heldout_trajectories.pdf)
+- [平均下行速率、三维 PEB 与联合达标率对比](outputs/figure/ablation_service_metrics.pdf)
+- [消融协议、检查点和逐周期轨迹](outputs/data/map-ablation)
+
+归档保存 28 条逐周期轨迹、4 份冻结检查点、训练日志、任务和生效配置。导出命令先校验原始文件与三项主指标，再生成 PDF、PNG、Markdown、CSV 和汇总 JSON。回放复核写入新目录。
+
+```powershell
+uv run --with matplotlib python -m cltraj.plot_ablation outputs/data/map-ablation --output outputs/figure
+uv run --extra training python -m cltraj.ablation outputs/data/map-ablation --seed 0 --task test-map-1-cross-service-ablation --output runs/map-ablation-replay
+```
+
 ## 正式试验入口
 
 在项目根目录使用 Python 3.12 和 uv。预检和指纹质量检验依赖 NumPy，反事实 MAPPO 训练和策略评估额外依赖 PyTorch。正式主对比使用单独的训练、验证和留出任务清单，开跑前按当前物理参数重新验收起终点、连续服务和联合可达性。

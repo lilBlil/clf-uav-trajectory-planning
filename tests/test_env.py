@@ -1,12 +1,13 @@
 """覆盖环境时序、奖励结算、到达与截断。"""
 
+from dataclasses import replace
 import json
 
 import numpy as np
 import pytest
 
-from cltraj.config import load_config
-from cltraj.env import Environment
+from cltraj.config import load_config, parameter_variant
+from cltraj.env import Environment, World
 from cltraj.policies.geodesic import act
 
 
@@ -33,6 +34,28 @@ def test_fingerprint_ablation_preserves_mask_and_reward(small_config, world):
     candidate_features = second.local[:, 7:115].reshape(2, 27, 4)
     assert not candidate_features[..., 2:].any()
     assert ordinary.step(act(first)).reward == ablated.step(act(second)).reward
+
+
+def test_service_lookahead_only_changes_policy_guidance(small_config):
+    experiment = {**small_config.experiment, "arrival_guard": True, "service_lookahead": True}
+    config = parameter_variant(replace(small_config, experiment=experiment), {"training": {"episode_step_cap": 5}})
+    world = World.build(config)
+    penalty = np.ones(len(world.geometry.positions))
+    world = replace(world, service_penalty=penalty)
+    full = Environment(config, world)
+    removed = Environment(config, world, candidate_fingerprint=False)
+
+    first, second = full.reset(), removed.reset()
+    np.testing.assert_array_equal(first.action_mask, second.action_mask)
+    np.testing.assert_array_equal(first.navigation_m, second.navigation_m)
+    np.testing.assert_allclose(first.policy_navigation_m, 2 * second.policy_navigation_m)
+    actions = act(first)
+    assert full.step(actions).reward == removed.step(actions).reward
+
+    state = full.snapshot()
+    urgent = replace(state, arrival=replace(state.arrival, remaining=len(state.arrival.actions)))
+    observation = full._observe(urgent)
+    np.testing.assert_array_equal(observation.policy_navigation_m, observation.navigation_m)
 
 
 def test_arrival_guard_keeps_a_safe_suffix_and_reaches_within_budget(small_config, world, tmp_path):

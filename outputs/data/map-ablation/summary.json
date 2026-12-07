@@ -1,0 +1,210 @@
+{
+  "seeds": [
+    0,
+    1
+  ],
+  "groups": {
+    "holdout": {
+      "without_candidate_fingerprint": {
+        "mean_rate_mbps": 5.254872066608761,
+        "mean_finite_peb_m": 19.673317987626813,
+        "joint_service_pass_rate": 0.7965433529027509,
+        "localization_unavailable_rate": 0.1825033902407759,
+        "longest_peb_outage_s": 66.0,
+        "mission_time_s": 292.75,
+        "mean_uav_path_length_m": 341.4055399385923
+      },
+      "full_fingerprint": {
+        "mean_rate_mbps": 8.366912438832658,
+        "mean_finite_peb_m": 18.189854596051592,
+        "joint_service_pass_rate": 0.9837215158997749,
+        "localization_unavailable_rate": 0.009400927267331901,
+        "longest_peb_outage_s": 6.5,
+        "mission_time_s": 194.0,
+        "mean_uav_path_length_m": 411.9546967043243
+      }
+    },
+    "test-map-1-cross-service-ablation": {
+      "without_candidate_fingerprint": {
+        "mean_rate_mbps": 7.220667395473097,
+        "mean_finite_peb_m": 87.62012202952963,
+        "joint_service_pass_rate": 0.48470390932222995,
+        "localization_unavailable_rate": 0.46204892435808465,
+        "longest_peb_outage_s": 117.0,
+        "mission_time_s": 285.0,
+        "mean_uav_path_length_m": 602.5554509300734
+      },
+      "full_fingerprint": {
+        "mean_rate_mbps": 8.986828583423552,
+        "mean_finite_peb_m": 22.98582566155261,
+        "joint_service_pass_rate": 0.9663550226396109,
+        "localization_unavailable_rate": 0.01495332327128403,
+        "longest_peb_outage_s": 9.0,
+        "mission_time_s": 297.0,
+        "mean_uav_path_length_m": 691.099392484195
+      }
+    },
+    "test-map-1-cross-service-ablation-alternate": {
+      "without_candidate_fingerprint": {
+        "mean_rate_mbps": 6.0890559704394,
+        "mean_finite_peb_m": 36.497439637503234,
+        "joint_service_pass_rate": 0.6990537834150872,
+        "localization_unavailable_rate": 0.2323890517516617,
+        "longest_peb_outage_s": 64.5,
+        "mission_time_s": 279.0,
+        "mean_uav_path_length_m": 631.1795937370814
+      },
+      "full_fingerprint": {
+        "mean_rate_mbps": 8.747420233467176,
+        "mean_finite_peb_m": 20.33892431195425,
+        "joint_service_pass_rate": 0.9688707599828252,
+        "localization_unavailable_rate": 0.021978316874194936,
+        "longest_peb_outage_s": 15.0,
+        "mission_time_s": 304.5,
+        "mean_uav_path_length_m": 709.0715162768283
+      }
+    }
+  },
+  "per_task": {
+    "test-map-1-service-task-1": {
+      "without_candidate_fingerprint": {
+        "mean_rate_mbps": 4.720876452857183,
+        "mean_finite_peb_m": 23.61570964802049,
+        "joint_service_pass_rate": 0.6943127962085308,
+        "localization_unavailable_rate": 0.2796208530805687,
+        "longest_peb_outage_s": 96.0,
+        "mission_time_s": 234.0,
+        "mean_uav_path_length_m": 463.42230989734344
+      },
+      "full_fingerprint": {
+        "mean_rate_mbps": 9.008383351386229,
+        "mean_finite_peb_m": 15.756199935321103,
+        "joint_service_pass_rate": 1.0,
+        "localization_unavailable_rate": 0.0,
+        "longest_peb_outage_s": 0.0,
+        "mission_time_s": 234.0,
+        "mean_uav_path_length_m": 525.9280451634162
+      }
+    },
+    "test-map-1-service-task-2": {
+      "without_candidate_fingerprint": {
+        "mean_rate_mbps": 5.837354280258419,
+        "mean_finite_peb_m": 17.431449663866072,
+        "joint_service_pass_rate": 0.8789808917197452,
+        "localization_unavailable_rate": 0.09872611464968153,
+        "longest_peb_outage_s": 33.0,
+        "mission_time_s": 189.0,
+        "mean_uav_path_length_m": 301.88331893925977
+      },
+      "full_fingerprint": {
+        "mean_rate_mbps": 9.273149216040405,
+        "mean_finite_peb_m": 17.680674683586005,
+        "joint_service_pass_rate": 0.9490445859872612,
+        "localization_unavailable_rate": 0.012738853503184714,
+        "longest_peb_outage_s": 24.0,
+        "mission_time_s": 189.0,
+        "mean_uav_path_length_m": 392.1866709330642
+      }
+    },
+    "test-map-2-service-task-1": {
+      "without_candidate_fingerprint": {
+        "mean_rate_mbps": 5.829844389687909,
+        "mean_finite_peb_m": 20.391499083011865,
+        "joint_service_pass_rate": 0.7373417721518987,
+        "localization_unavailable_rate": 0.24050632911392406,
+        "longest_peb_outage_s": 66.0,
+        "mission_time_s": 195.0,
+        "mean_uav_path_length_m": 328.16185855536884
+      },
+      "full_fingerprint": {
+        "mean_rate_mbps": 8.091658948117924,
+        "mean_finite_peb_m": 17.933488284830528,
+        "joint_service_pass_rate": 1.0,
+        "localization_unavailable_rate": 0.0,
+        "longest_peb_outage_s": 0.0,
+        "mission_time_s": 195.0,
+        "mean_uav_path_length_m": 386.8540839146331
+      }
+    },
+    "test-map-3-service-task-1": {
+      "without_candidate_fingerprint": {
+        "mean_rate_mbps": 4.615083213438061,
+        "mean_finite_peb_m": 18.019410298533373,
+        "joint_service_pass_rate": 0.9015675295824455,
+        "localization_unavailable_rate": 0.06902570612503967,
+        "longest_peb_outage_s": 33.0,
+        "mission_time_s": 477.0,
+        "mean_uav_path_length_m": 354.159619610662
+      },
+      "full_fingerprint": {
+        "mean_rate_mbps": 7.753986348564343,
+        "mean_finite_peb_m": 19.998693053752884,
+        "joint_service_pass_rate": 0.9847560975609756,
+        "localization_unavailable_rate": 0.012195121951219513,
+        "longest_peb_outage_s": 6.0,
+        "mission_time_s": 186.0,
+        "mean_uav_path_length_m": 423.05343807764314
+      }
+    },
+    "test-map-3-service-task-2": {
+      "without_candidate_fingerprint": {
+        "mean_rate_mbps": 4.696229673723087,
+        "mean_finite_peb_m": 18.190340149317223,
+        "joint_service_pass_rate": 0.8297153556019863,
+        "localization_unavailable_rate": 0.16663500936151737,
+        "longest_peb_outage_s": 102.0,
+        "mission_time_s": 466.5,
+        "mean_uav_path_length_m": 272.644274073551
+      },
+      "full_fingerprint": {
+        "mean_rate_mbps": 7.982637820769122,
+        "mean_finite_peb_m": 19.836583333988518,
+        "joint_service_pass_rate": 0.9685284118504127,
+        "localization_unavailable_rate": 0.03147158814958718,
+        "longest_peb_outage_s": 9.0,
+        "mission_time_s": 165.0,
+        "mean_uav_path_length_m": 356.85185822255573
+      }
+    },
+    "test-map-1-cross-service-ablation": {
+      "without_candidate_fingerprint": {
+        "mean_rate_mbps": 7.220667395473097,
+        "mean_finite_peb_m": 87.62012202952963,
+        "joint_service_pass_rate": 0.48470390932222995,
+        "localization_unavailable_rate": 0.46204892435808465,
+        "longest_peb_outage_s": 117.0,
+        "mission_time_s": 285.0,
+        "mean_uav_path_length_m": 602.5554509300734
+      },
+      "full_fingerprint": {
+        "mean_rate_mbps": 8.986828583423552,
+        "mean_finite_peb_m": 22.98582566155261,
+        "joint_service_pass_rate": 0.9663550226396109,
+        "localization_unavailable_rate": 0.01495332327128403,
+        "longest_peb_outage_s": 9.0,
+        "mission_time_s": 297.0,
+        "mean_uav_path_length_m": 691.099392484195
+      }
+    },
+    "test-map-1-cross-service-ablation-alternate": {
+      "without_candidate_fingerprint": {
+        "mean_rate_mbps": 6.0890559704394,
+        "mean_finite_peb_m": 36.497439637503234,
+        "joint_service_pass_rate": 0.6990537834150872,
+        "localization_unavailable_rate": 0.2323890517516617,
+        "longest_peb_outage_s": 64.5,
+        "mission_time_s": 279.0,
+        "mean_uav_path_length_m": 631.1795937370814
+      },
+      "full_fingerprint": {
+        "mean_rate_mbps": 8.747420233467176,
+        "mean_finite_peb_m": 20.33892431195425,
+        "joint_service_pass_rate": 0.9688707599828252,
+        "localization_unavailable_rate": 0.021978316874194936,
+        "longest_peb_outage_s": 15.0,
+        "mission_time_s": 304.5,
+        "mean_uav_path_length_m": 709.0715162768283
+      }
+    }
+  }
+}

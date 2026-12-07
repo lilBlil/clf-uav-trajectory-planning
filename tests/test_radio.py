@@ -39,6 +39,17 @@ def test_rate_bound_covers_all_other_uav_associations(world):
     assert bounds[1] == 0
 
 
+def test_spatial_reference_uses_the_distribution_of_other_uav_associations(world):
+    radio = world.radio
+    gains = np.array([[1e-9, 7e-10, 0, 0], [1e-10, 5e-10, 0, 0], [1e-10, 3e-10, 0, 0], [0, 0, 0, 0]])
+    expected = []
+    for focal in gains:
+        rates = [radio.service(np.stack([focal, *peers]), np.ones(3, dtype=bool)).rate_bps[0]
+                 for peers in product(gains, repeat=2)]
+        expected.append(np.mean(rates))
+    np.testing.assert_allclose(radio.spatial_reference_rates(gains, 3), expected)
+
+
 def test_stations_with_no_active_task_users_remain_idle(world):
     radio = world.radio
     gains = np.array([[1e-9, 4e-10, 8e-10, 2e-10]])

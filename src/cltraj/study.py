@@ -159,12 +159,15 @@ class Study:
                 planner = MURMAStar(environment, self.protocol["prioritized_search"]["per_uav_expansion_cap"],
                                     peb_trigger=peb_trigger)
                 policy = planner
-            elif refinement_sweeps:
-                from .policies.trajectory_refinement import TrajectoryRefinement
+            elif actor is not None:
+                joint_sweeps = config.joint_refinement_sweeps if candidate_fingerprint and not refinement_sweeps else 0
+                if sweeps := refinement_sweeps or joint_sweeps:
+                    from .policies.trajectory_refinement import TrajectoryRefinement
 
-                peb_tail = self.protocol.get("trajectory_refinement") if config.continuous_service else None
-                planner = TrajectoryRefinement(environment, actor.act, refinement_sweeps, peb_tail=peb_tail)
-                policy = planner
+                    peb_tail = self.protocol.get("trajectory_refinement") if config.continuous_service and not joint_sweeps else None
+                    planner = TrajectoryRefinement(environment, actor.act, sweeps, peb_tail=peb_tail,
+                                                   joint_quality=bool(joint_sweeps))
+                    policy = planner
             prepare = None if planner is None else planner.prepare
             if directory is None:
                 metrics = evaluate_policy(config, environment, policy, prepare=prepare)
@@ -204,6 +207,8 @@ class Study:
             counts = actor.train(environment, max_steps=max_steps, on_update=on_update)
             elapsed = perf_counter() - started
         metadata = {"method": METHODS[0], "candidate_fingerprint": candidate_fingerprint, "seed": seed, **counts,
+                    "service_lookahead": self.config.service_lookahead and candidate_fingerprint,
+                    "joint_refinement_sweeps": self.config.joint_refinement_sweeps if candidate_fingerprint else 0,
                     "training_wall_seconds": elapsed, "validation_seconds": validation_seconds,
                     "training_seconds": elapsed - validation_seconds, "training_task_episodes": environment.counts}
         actor.save(directory / "final.pt", metadata)
@@ -316,11 +321,17 @@ class Study:
                 "murm_tail_selected": paths[METHODS[1]] != METHODS[1]}
 
     def map_ablation(self, seeds, max_steps, device):
-        self.verify_splits()
         settings = self.protocol["map_ablation"]
         if (self.config.continuous_service or settings["continuous_service"] is not False
                 or settings["candidate_mask"] != "geometry_feasibility" or settings["algorithm"] != METHODS[0]):
             raise ValueError("The map ablation uses counterfactual MAPPO on a purely geometric graph")
+        if type(self.config.service_lookahead) is not bool:
+            raise ValueError("service_lookahead must be a boolean")
+        sweeps = self.config.joint_refinement_sweeps
+        ceiling = self.config["radio"].get("max_data_spectral_efficiency_bps_hz", np.inf)
+        if type(sweeps) is not int or sweeps < 0 or (sweeps and (not self.config.service_lookahead or not np.isfinite(ceiling))):
+            raise ValueError("Joint refinement requires service lookahead, a finite rate ceiling, and a valid sweep count")
+        self.verify_splits()
         groups = settings["groups"]
         if len(groups) != 2 or [group["candidate_fingerprint"] for group in groups] != [True, False]:
             raise ValueError("The map ablation requires complete and removed candidate fingerprints")
@@ -337,6 +348,8 @@ class Study:
             runs[str(seed)] = {group["name"]: summarize(rows, self.test)
                                for group, rows in zip(groups, results, strict=True)}
         return {"continuous_service": False, "seeds": runs,
+                "service_lookahead": self.config.service_lookahead,
+                "joint_refinement_sweeps": sweeps,
                 "comparison_order": [group["name"] for group in groups],
                 "paired_differences": paired_intervals(pairs, self.test, self.protocol["statistics"])}
 
@@ -366,7 +379,11 @@ def run_experiment(config, cache_dir, output, phase, *, seeds, max_steps=None, d
         from .sensitivity import run_variants
 
         return run_variants(config, cache_dir, output, phase, seeds, max_steps, device, main_run, factor)
-    if phase != "main":
+    if phase == "map-ablation":
+        ablation = protocol["map_ablation"]
+        config = geometry_only(config, service_lookahead=ablation.get("service_lookahead", False),
+                               joint_refinement_sweeps=ablation.get("joint_refinement_sweeps", 0))
+    elif phase != "main":
         config = geometry_only(config)
     if phase == "pressure":
         settings = protocol["pressure_test"]

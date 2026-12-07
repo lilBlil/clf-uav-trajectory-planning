@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 from cltraj.config import parameter_variant
-from cltraj.env import Environment
+from cltraj.env import Environment, World
 from cltraj.evaluation import evaluate_policy
 from cltraj.policies.geodesic import act
 from cltraj.policies.murm_astar import MURMAStar
@@ -196,6 +196,27 @@ def test_trajectory_refinement_improves_delayed_seed_and_replays_safely(formal_c
     assert result["safety_intervention_rate"] == 0
     assert result["navigation_fallback_steps"] == policy.statistics["refinement_actor_fallback_steps"] == 0
     assert env.safety.trajectory_safe(policy.positions)
+
+
+def test_joint_refinement_uses_its_cost_with_the_same_service_settlement(formal_config):
+    experiment = {**formal_config.experiment, "service_lookahead": True, "joint_refinement_sweeps": 2}
+    config = parameter_variant(replace(formal_config, experiment=experiment), {"training": {"episode_step_cap": 7}})
+    env = Environment(config, World.build(config))
+
+    def delayed_actor(observation):
+        if observation.action_mask[observation.active, 0].all() and observation.local[0, -1] > 0.4:
+            return np.zeros(env.agent_count, dtype=int)
+        return act(observation)
+
+    policy = TrajectoryRefinement(env, delayed_actor, sweeps=2, joint_quality=True)
+    result = evaluate_policy(config, env, policy, prepare=policy.prepare)
+    assert result["all_arrived"]
+    assert env.safety.trajectory_safe(policy.positions)
+    assert policy.statistics["registered_arrival_routes"] == 1
+    assert policy.statistics["refinement_selected_seed"] == "remaining_hops"
+    assert policy.statistics["initial_actor_cycles"] > 2 * result["joint_steps"]
+    assert policy.statistics["refined_plan_cost"] <= policy.statistics["initial_actor_cost"]
+    assert result["min_separation_m"] >= config["motion"]["min_separation_m"]
 
 
 def test_murm_replans_from_executed_positions(formal_config, world):

@@ -51,13 +51,13 @@ def _paper_axis(axis, *, grid="both"):
     axis.grid(axis=grid, color="#dfe3e6", linewidth=0.45)
 
 
-def _save(fig, output, name):
-    fig.savefig(output / f"{name}.pdf", facecolor="white")
-    fig.savefig(output / f"{name}.png", dpi=600, facecolor="white")
+def _save(fig, output, name, *, dpi=600):
+    fig.savefig(output / f"{name}.pdf", facecolor="white", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(output / f"{name}.png", dpi=dpi, facecolor="white")
     plt.close(fig)
 
 
-def trajectory_figure(parameters, methods, traces, output):
+def trajectory_figure(parameters, methods, traces, output, *, name="fig1_trajectories"):
     tasks = sorted(parameters["scene"]["tasks"], key=lambda task: task["uav_id"])
     horizon = max(trace.step[-1] for trace in traces.values())
     height_min = parameters["scene"]["flight_height_min_m"]
@@ -110,7 +110,7 @@ def trajectory_figure(parameters, methods, traces, output):
     fig.supxlabel("Decision cycle", y=0.106, fontsize=8)
     fig.legend(handles=legend, loc="lower center", bbox_to_anchor=(0.50, 0.032),
                ncol=len(legend), frameon=False, handlelength=2.0, columnspacing=1.5)
-    _save(fig, output, "fig1_trajectories")
+    _save(fig, output, name)
 
 
 def service_figure(parameters, methods, traces, output):

@@ -130,7 +130,7 @@ class CounterfactualMAPPO:
         prior = None
         if self.navigation_logit_scale:
             prior, _ = self._navigation_prior(
-                self._tensor(observation.navigation_m), mask, observation.arrival_spare_cycles,
+                self._tensor(observation.policy_navigation_m), mask, observation.arrival_spare_cycles,
             )
         return self._logits(self._tensor(observation.local), mask, prior)
 
@@ -224,7 +224,7 @@ class CounterfactualMAPPO:
         mask = self._tensor(np.stack([sample.observation.action_mask for sample in samples])[rows, agents])
         prior = None
         if self.navigation_logit_scale:
-            navigation = self._tensor(np.stack([sample.observation.navigation_m for sample in samples])[rows, agents])
+            navigation = self._tensor(np.stack([sample.observation.policy_navigation_m for sample in samples])[rows, agents])
             spare_cycles = np.asarray([sample.observation.arrival_spare_cycles for sample in samples])[rows, None]
             prior, eligible = self._navigation_prior(navigation, mask, spare_cycles)
         if self.ranking_weight:

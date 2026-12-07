@@ -35,6 +35,14 @@ class Config:
     def continuous_service(self):
         return self.experiment.get("continuous_service", False)
 
+    @property
+    def service_lookahead(self):
+        return self.experiment.get("service_lookahead", False)
+
+    @property
+    def joint_refinement_sweeps(self):
+        return self.experiment.get("joint_refinement_sweeps", 0)
+
     def snapshot(self):
         return {"source": str(self.source), "parameters": self.parameters, "experiment": self.experiment}
 
@@ -179,6 +187,12 @@ def _validate(config):
     require(type(config.arrival_guard) is bool, "arrival_guard must be a boolean")
     require(type(config.continuous_service) is bool and (not config.continuous_service or config.arrival_guard),
             "continuous_service requires the shared arrival guard")
+    require(type(config.service_lookahead) is bool and (not config.service_lookahead or config.arrival_guard),
+            "service_lookahead requires the shared arrival guard")
+    sweeps = config.joint_refinement_sweeps
+    require(type(sweeps) is int and sweeps >= 0 and (
+        not sweeps or (config.service_lookahead and "max_data_spectral_efficiency_bps_hz" in radio)),
+        "Joint refinement requires service lookahead and a finite downlink rate ceiling")
     obs["actor_input_dim"] = (7 + 4 * len(offsets) + 5 * obs["neighbor_slots"]
                               + len(config.stations) + int(config.arrival_guard))
     obs["critic_input_dim"] = 7 * len(config.tasks) + int(config.arrival_guard)

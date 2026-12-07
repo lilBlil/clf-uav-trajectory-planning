@@ -1,0 +1,21 @@
+{
+  "method": "counterfactual_mappo",
+  "candidate_fingerprint": false,
+  "seed": 1,
+  "joint_steps": 4096,
+  "updates": 4,
+  "counterfactual_branches": 252072,
+  "counterfactual_seconds": 123.58097589992394,
+  "service_lookahead": false,
+  "training_wall_seconds": 132.1508165999985,
+  "validation_seconds": 0.0,
+  "training_seconds": 132.1508165999985,
+  "training_task_episodes": {
+    "service-map-1-task-1": 10,
+    "service-map-1-task-2": 9,
+    "service-map-2-task-1": 9,
+    "service-map-2-task-2": 9,
+    "service-map-3-task-1": 9,
+    "service-map-3-task-2": 10
+  }
+}

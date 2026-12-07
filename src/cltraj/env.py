@@ -1,6 +1,6 @@
 """组织多无人机观测、联合动作执行、服务重算及奖励结算。"""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from time import perf_counter
 
 import numpy as np
@@ -19,6 +19,8 @@ class World:
     radio: Radio
     positioning: Positioning
     offline: FingerprintMap
+    service_penalty: np.ndarray | None = None
+    _service_navigation_cache: dict = field(default_factory=dict, init=False, repr=False, compare=False)
 
     @classmethod
     def build(cls, config, cache_dir=None):
@@ -26,12 +28,33 @@ class World:
         radio = Radio(config, geometry)
         positioning = Positioning(config, radio)
         offline = FingerprintMap.build(config, geometry, radio, positioning, cache_dir)
-        if config.continuous_service:
+        service_penalty = None
+        if config.continuous_service or config.service_lookahead:
             limits = config["fingerprint"]
             rate_bound = radio.lower_rate_bound(offline.gains, len(config.tasks))
-            geometry.restrict_voxels((rate_bound >= limits["required_rate_bps"])
-                                     & (offline.peb_m <= limits["required_peb_m"]))
-        return cls(geometry, radio, positioning, offline)
+            rate_ok = rate_bound >= limits["required_rate_bps"]
+            peb_ok = offline.peb_m <= limits["required_peb_m"]
+            if config.continuous_service:
+                geometry.restrict_voxels(rate_ok & peb_ok)
+            if config.service_lookahead:
+                weights = np.array([limits["communication_weight"], limits["localization_weight"]])
+                service_penalty = weights[0] * ~rate_ok + weights[1] * ~peb_ok
+                if config.joint_refinement_sweeps:
+                    reference = radio.spatial_reference_rates(offline.gains, len(config.tasks))
+                    scores = Fingerprint(config, radio, offline).normalize(reference, offline.peb_m)
+                    service_penalty = service_penalty + 1 - scores @ weights
+                service_penalty *= limits["time_service_lambda"]
+                service_penalty.setflags(write=False)
+        return cls(geometry, radio, positioning, offline, service_penalty)
+
+    def service_navigation_distances(self, goals):
+        if self.service_penalty is None:
+            raise ValueError("The world was built without service lookahead")
+        key = tuple(int(goal) for goal in goals)
+        if key not in self._service_navigation_cache:
+            self._service_navigation_cache[key] = self.geometry.navigation_distances(
+                goals, voxel_penalty=self.service_penalty)
+        return self._service_navigation_cache[key]
 
 
 @dataclass(frozen=True)
@@ -43,6 +66,11 @@ class Observation:
     active: np.ndarray
     terminated: bool
     arrival_spare_cycles: int = 0
+    service_navigation_m: np.ndarray | None = None
+
+    @property
+    def policy_navigation_m(self):
+        return self.navigation_m if self.service_navigation_m is None else self.service_navigation_m
 
 
 @dataclass(frozen=True)
@@ -120,6 +148,9 @@ class Environment:
                 raise ValueError("No goal voxel meets the continuous-service requirement")
             self.goal_sets.append(goals)
         self.navigation = np.stack([self.geometry.navigation_distances(goals) for goals in self.goal_sets])
+        self.service_navigation = None
+        if config.service_lookahead and candidate_fingerprint:
+            self.service_navigation = np.stack([world.service_navigation_distances(goals) for goals in self.goal_sets])
         if not np.isfinite(self.navigation[self.rows, self.starts]).all():
             raise ValueError("At least one task goal is unreachable from its start voxel")
         self.safety.apply(self.starts, np.zeros(self.agent_count, dtype=int))
@@ -218,7 +249,11 @@ class Environment:
                                 np.broadcast_to(remaining, (self.agent_count, len(remaining)))),
                                axis=1).astype(np.float32)
         spare = 0 if state.arrival is None else state.arrival.remaining - len(state.arrival.actions)
-        return Observation(local, critic, feasible, distance, active, state.terminated, spare)
+        service_navigation = None
+        if self.service_navigation is not None and spare > 0:
+            candidate_costs = self.service_navigation[self.rows[:, None], np.maximum(destinations, 0)]
+            service_navigation = np.where(feasible, candidate_costs, np.inf)
+        return Observation(local, critic, feasible, distance, active, state.terminated, spare, service_navigation)
 
     def _timed_observation(self):
         started = perf_counter()
@@ -243,6 +278,19 @@ class Environment:
             return costs
         excess = (peb > peb_trigger) + np.maximum(0, peb / peb_trigger - 1)
         return costs + self.weights[1] * np.where(active, excess, 0).mean(axis=-1)
+
+    def joint_quality_cost(self, voxels, active):
+        """Score timed joint routes using realized load and continuous service margins."""
+        offline = self.world.offline
+        peb = offline.peb_m[voxels]
+        rates = self.radio.service(offline.gains[voxels], active).rate_bps
+        limits = self.config["fingerprint"]
+        ceiling = self.radio.data_fraction * self.radio.bandwidth * self.radio.max_data_spectral_efficiency
+        communication = 1 - rates / ceiling
+        positioning = np.minimum(peb / (2 * limits["required_peb_m"]), 1)
+        outage = (rates < limits["required_rate_bps"]) | (peb > limits["required_peb_m"])
+        risk = self.weights[0] * communication + self.weights[1] * positioning + outage
+        return np.mean(np.where(active, 1 + self.service_weight * risk, 0), axis=-1)
 
     def _resolve_motion(self, state, candidates, action_mask):
         if state.terminated:

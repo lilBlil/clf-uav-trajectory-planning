@@ -1,6 +1,8 @@
 """计算逐站链路增益、基站关联、跨站干扰和等时 TDMA 速率。"""
 
 from dataclasses import dataclass
+from itertools import combinations_with_replacement
+from math import factorial, prod
 
 import numpy as np
 
@@ -133,6 +135,31 @@ class Radio:
             rate = self._tdma_rate(sinr, users)
             bound = np.minimum(bound, rate)
         return np.where(associations >= 0, bound, 0)
+
+    def spatial_reference_rates(self, gains, agent_count):
+        """Estimate candidate rates using the serving-cell frequencies of feasible voxels."""
+        serving = self.associate(gains)
+        idle = self.station_count
+        counts = np.bincount(np.where(serving >= 0, serving, idle), minlength=idle + 1)
+        frequencies = counts / counts.sum()
+        possible = np.flatnonzero(counts)
+        peer_count = agent_count - 1
+        received = self.tx_w * gains
+        desired = received[np.arange(len(serving)), np.maximum(serving, 0)]
+        rate = np.zeros(len(serving))
+        for cells in combinations_with_replacement(possible, peer_count):
+            unique, occupancy = np.unique(np.asarray(cells, dtype=int), return_counts=True)
+            probability = prod(frequencies[cell] for cell in cells)
+            probability *= factorial(peer_count) / prod(factorial(int(n)) for n in occupancy)
+            users = np.ones(len(serving), dtype=int)
+            interference = np.zeros(len(serving))
+            for cell, count in zip(unique, occupancy, strict=True):
+                if cell < idle:
+                    own_cell = serving == cell
+                    users += count * own_cell
+                    interference += np.where(own_cell, 0, received[:, cell])
+            rate += probability * self._tdma_rate(desired / (self.data_noise_w + interference), users)
+        return np.where(serving >= 0, rate, 0)
 
     def preview(self, gains, own_association, reference_load):
         associations = self.associate(gains)

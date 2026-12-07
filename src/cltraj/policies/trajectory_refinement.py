@@ -7,13 +7,16 @@ import numpy as np
 
 
 class TrajectoryRefinement:
-    def __init__(self, environment, actor, sweeps, *, peb_tail=None):
+    def __init__(self, environment, actor, sweeps, *, peb_tail=None, joint_quality=False):
         if sweeps < 1 or environment.arrival_guard is None:
             raise ValueError("Trajectory refinement needs a positive sweep budget and the shared arrival guard")
+        if joint_quality and (peb_tail is not None or not environment.candidate_fingerprint):
+            raise ValueError("Joint quality refinement requires a fingerprint and its own service objective")
         self.environment = environment
         self.actor = actor
         self.sweeps = sweeps
         self.peb_tail = peb_tail
+        self.joint_quality = joint_quality
         self.individual_slack_cycles = 2
         self.positions = None
         self.index = 0
@@ -70,8 +73,13 @@ class TrajectoryRefinement:
         env = self.environment
         return env.navigation[env.rows, positions[:-1]] > 0
 
+    def _planning_cost(self, positions, active, peb_trigger):
+        if self.joint_quality:
+            return self.environment.joint_quality_cost(positions, active)
+        return self.environment.planning_cost(positions, active, peb_trigger)
+
     def _team_cost(self, positions, peb_trigger=None):
-        costs = self.environment.planning_cost(positions[1:], self._active(positions), peb_trigger)
+        costs = self._planning_cost(positions[1:], self._active(positions), peb_trigger)
         return float(costs.sum())
 
     def _best_response(self, agent, positions, active, hops, deadline, peb_trigger):
@@ -82,7 +90,7 @@ class TrajectoryRefinement:
         peers = points[positions[:, peer_indices]]
         peer_active = active.copy()
         peer_active[:, agent] = False
-        peer_cost = env.planning_cost(positions[1:], peer_active, peb_trigger)
+        peer_cost = self._planning_cost(positions[1:], peer_active, peb_trigger)
         joint_active = peer_active.copy()
         joint_active[:deadline, agent] = True
         goals = env.goal_sets[agent]
@@ -114,7 +122,7 @@ class TrajectoryRefinement:
 
             endpoint = np.broadcast_to(positions[step], (len(successors), env.agent_count)).copy()
             endpoint[:, agent] = successors
-            joint_cost = env.planning_cost(endpoint, joint_active[step - 1], peb_trigger)
+            joint_cost = self._planning_cost(endpoint, joint_active[step - 1], peb_trigger)
             # Until arrival the agent is active on every branch, including its last move.
             edge_cost = joint_cost - peer_cost[step - 1]
             path_cost = costs[source] + edge_cost[inverse]
@@ -223,10 +231,15 @@ class TrajectoryRefinement:
         self.statistics["initial_actor_cost"] = self._team_cost(seed)
         self.statistics["initial_actor_cycles"] = len(seed) - 1
         hops = np.stack([self._remaining_hops(goals) for goals in env.goal_sets])
+        shortest_seed = self._actor_rollout(initial, hops, len(seed) - 1) if self.joint_quality else None
         self.statistics["refinement_actor_seeds"] = 1
         self.statistics["refinement_selected_seed"] = "navigation_distance"
+        if self.joint_quality and shortest_seed is not None and len(seed) - 1 > 2 * (len(shortest_seed) - 1):
+            seed = shortest_seed
+            self.statistics["refinement_selected_seed"] = "remaining_hops"
         positions, cost = self._refine(initial, seed, hops)
-        shortest_seed = self._actor_rollout(initial, hops, len(seed) - 1)
+        if not self.joint_quality:
+            shortest_seed = self._actor_rollout(initial, hops, len(seed) - 1)
         if shortest_seed is not None and not np.array_equal(shortest_seed, seed):
             self.statistics["refinement_actor_seeds"] += 1
             alternative, alternative_cost = self._refine(initial, shortest_seed, hops)

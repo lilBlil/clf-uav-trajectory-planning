@@ -1,0 +1,36 @@
+{
+  "joint_training_steps": 4096,
+  "joint_steps_per_update": 1024,
+  "original_holdout_tasks": [
+    "test-map-1-service-task-1",
+    "test-map-1-service-task-2",
+    "test-map-2-service-task-1",
+    "test-map-3-service-task-1",
+    "test-map-3-service-task-2"
+  ],
+  "crossing_tasks": [
+    "test-map-1-cross-service-ablation",
+    "test-map-1-cross-service-ablation-alternate"
+  ],
+  "crossing_deadline_cycles": 120,
+  "training_from_scratch": true,
+  "evaluation_stage": "frozen_checkpoint_replay",
+  "seeds": [
+    0,
+    1
+  ],
+  "trajectory_figure_seed": 0,
+  "training_trajectory_refinement": false,
+  "evaluation_joint_refinement_sweeps": {
+    "without_candidate_fingerprint": 0,
+    "full_fingerprint": 2
+  },
+  "groups": [
+    "without_candidate_fingerprint",
+    "full_fingerprint"
+  ],
+  "primary_trajectory_task": "test-map-1-cross-service-ablation",
+  "layout_aggregation": "equal_layout_weight_after_task_and_seed_means",
+  "mean_peb_scope": "finite_active_uav_periods",
+  "screened_crossing_tasks": true
+}

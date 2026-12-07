@@ -30,6 +30,8 @@
     "map_ablation": {
       "algorithm": "counterfactual_mappo",
       "continuous_service": false,
+      "service_lookahead": true,
+      "joint_refinement_sweeps": 2,
       "candidate_mask": "geometry_feasibility",
       "groups": [
         {

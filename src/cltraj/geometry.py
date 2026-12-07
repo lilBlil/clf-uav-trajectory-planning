@@ -134,11 +134,12 @@ class Geometry:
                     observable[candidates[blocked]] = False
         return clear
 
-    def navigation_distances(self, goals):
-        """Shortest physical distance to any goal voxel on the symmetric feasible graph."""
+    def navigation_distances(self, goals, *, voxel_penalty=None):
+        """Shortest distance or distance weighted by the mean endpoint penalty."""
         goals = tuple(int(goal) for goal in np.unique(goals))
-        if goals in self._navigation_cache:
+        if voxel_penalty is None and goals in self._navigation_cache:
             return self._navigation_cache[goals]
+        half_penalties = (0.5 * voxel_penalty).tolist() if voxel_penalty is not None else None
         distances = np.full(len(self.positions), np.inf)
         distances[list(goals)] = 0
         queue = [(0.0, int(goal)) for goal in goals]
@@ -148,12 +149,15 @@ class Geometry:
             distance, voxel = heappop(queue)
             if distance > distances[voxel]:
                 continue
+            penalty_here = half_penalties[voxel] if half_penalties is not None else 0.0
             for action, dest in enumerate(neighbors[voxel]):
                 if action == 0 or dest < 0:
                     continue
-                candidate = distance + action_lengths[action]
+                multiplier = 1.0 + penalty_here + half_penalties[dest] if half_penalties is not None else 1.0
+                candidate = distance + action_lengths[action] * multiplier
                 if candidate < distances[dest]:
                     distances[dest] = candidate
                     heappush(queue, (candidate, dest))
-        self._navigation_cache[goals] = distances
+        if half_penalties is None:
+            self._navigation_cache[goals] = distances
         return distances
