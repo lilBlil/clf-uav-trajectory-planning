@@ -1,0 +1,112 @@
+{
+  "all_arrived": true,
+  "truncated": false,
+  "task_completion_rate": 1.0,
+  "mission_time_s": 255.0,
+  "observed_time_s": 255.0,
+  "uav_completion_time_s": [
+    168.0,
+    159.0,
+    255.0
+  ],
+  "uav_path_length_m": [
+    316.45899891012465,
+    285.85421958697395,
+    486.31181265251024
+  ],
+  "mean_uav_path_length_m": 362.875010383203,
+  "joint_steps": 85,
+  "active_uav_steps": 194,
+  "uav_active_cycles": [
+    56,
+    53,
+    85
+  ],
+  "uav_rate_pass_cycles": [
+    56,
+    53,
+    85
+  ],
+  "uav_finite_peb_cycles": [
+    56,
+    53,
+    85
+  ],
+  "uav_peb_pass_cycles": [
+    56,
+    53,
+    85
+  ],
+  "uav_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_peb_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_peb_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "worst_uav_rate_outage_s": 0.0,
+  "worst_uav_peb_outage_s": 0.0,
+  "longest_rate_outage_s": 0.0,
+  "longest_peb_outage_s": 0.0,
+  "uav_co_served_cycles": [
+    19,
+    5,
+    24
+  ],
+  "uav_serving_station_switches": [
+    6,
+    7,
+    14
+  ],
+  "uav_data_airtime_s": [
+    40.91999999999996,
+    44.44000000000003,
+    64.24000000000007
+  ],
+  "uav_finite_peb_prs_window_s": [
+    1.12,
+    1.06,
+    1.7
+  ],
+  "objective_cost_observed": 79.5821305425914,
+  "mean_rate_mbps": 6.2267918291731705,
+  "min_rate_mbps": 1.1991691509580833,
+  "rate_p05_mbps": 2.072992889144197,
+  "rate_saturation_fraction": 0.4793814432989691,
+  "localization_availability": 1.0,
+  "mean_finite_peb_m": 19.742928313116877,
+  "median_finite_peb_m": 18.1001971678255,
+  "peb_p95_m": 35.538188739867984,
+  "finite_peb_samples": 194,
+  "localization_unavailable_rate": 0.0,
+  "rate_service_pass_rate": 1.0,
+  "peb_service_pass_rate": 1.0,
+  "joint_service_pass_rate": 1.0,
+  "safety_intervention_rate": 0.0,
+  "navigation_fallback_steps": 0,
+  "navigation_fallback_rate": 0.0,
+  "min_separation_m": 14.142135623730951,
+  "mean_decision_seconds": 0.00014556235674878255,
+  "p95_decision_seconds": 0.00017724001081660388,
+  "decision_budget_exceeded_rate": 0.0,
+  "evaluation_wall_seconds": 0.0330070000491105,
+  "safety_violation_cycles": 0,
+  "same_station_share_rate": 0.24742268041237114,
+  "uav_count": 3,
+  "layout": "test-map-5",
+  "task": "test-map-5-service-task-1",
+  "method": "geodesic"
+}

@@ -1,0 +1,45 @@
+{
+  "counts": [
+    2,
+    3,
+    4
+  ],
+  "station_count": 12,
+  "methods": [
+    "counterfactual_mappo",
+    "murm_astar",
+    "geodesic"
+  ],
+  "layouts": [
+    "test-map-2",
+    "test-map-5"
+  ],
+  "tasks_per_layout": 2,
+  "source_config_sha256": "d19f5c2b1ef90997b80fad623e22c783e392a9d5b687b946330ff3009707aedc",
+  "checkpoint": "../city-crossing/seed-0-update-15.pt",
+  "checkpoint_sha256": "a8995704d99a13c89a8e7082e0217bc63d457d10112cd643315df0a0fef55f2a",
+  "seed": 0,
+  "checkpoint_update": 15,
+  "training": false,
+  "fixed_graph": "same 3-UAV nominal service-screened graph for all counts; services recomputed per actual fleet",
+  "site_protocol": "actual joint TDMA/SINR and TDOA thresholds; no task selection by compared method outcomes",
+  "mission_pairing": "first two UAV IDs; all three original UAVs; one deterministic fourth UAV added",
+  "extra_uav_seed": 1146138,
+  "extra_uav_horizontal_od_m": 250.0,
+  "extra_uav_endpoint_gap_m": 25.0,
+  "relative_direct_route_nearness_m": 80.0,
+  "actor_input_dim": 138,
+  "neighbor_slots": 2,
+  "map_build_seconds": {
+    "test-map-2": 2.411374999966938,
+    "test-map-5": 2.4056955000269227
+  },
+  "map_timing": "cold, no cache; shared across fleet sizes",
+  "runtime": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "python": "3.12.0",
+    "torch": "2.15.0+cpu",
+    "threads": 1
+  }
+}

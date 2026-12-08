@@ -188,8 +188,11 @@ class TrajectoryRefinement:
         env = self.environment
         active = self._active(positions)
         service, peb, _, cost = env.evaluate_endpoints(positions[1:], active)
+        observed_peb = peb[active]
+        last_sample = int(np.ceil(0.95 * (observed_peb.size - 1)))
+        tail = np.quantile(observed_peb, 0.95) if np.count_nonzero(np.isfinite(observed_peb)) > last_sample else np.inf
         distances = np.linalg.norm(np.diff(env.geometry.positions[positions], axis=0), axis=-1).sum(axis=0)
-        return float(np.quantile(peb[active], 0.95)), float(service.rate_bps[active].mean()), distances, float(cost.sum())
+        return float(tail), float(service.rate_bps[active].mean()), distances, float(cost.sum())
 
     def _repair_peb_tail(self, initial, positions, hops):
         # Drop terminal padding so a candidate cannot extend the original team's completion time.
@@ -211,7 +214,8 @@ class TrajectoryRefinement:
             within_budget = (rate >= reference_rate * settings["min_mean_rate_ratio"]
                              and np.all(distances <= reference_distances * settings["max_uav_distance_ratio"])
                              and cost <= reference_cost * settings["max_team_cost_ratio"])
-            trials.append({"trigger_m": trigger, "peb_p95_m": peb, "within_budget": bool(within_budget)})
+            trials.append({"trigger_m": trigger, "peb_p95_m": peb if np.isfinite(peb) else None,
+                           "within_budget": bool(within_budget)})
             if within_budget and peb < best_peb:
                 best, best_peb = candidate, peb
         self.statistics.update(pre_tail_peb_p95_m=reference_peb, post_tail_peb_p95_m=best_peb,

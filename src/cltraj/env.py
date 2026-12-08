@@ -276,7 +276,10 @@ class Environment:
         _, peb, _, costs = self.evaluate_endpoints(voxels, active)
         if peb_trigger is None:
             return costs
-        excess = (peb > peb_trigger) + np.maximum(0, peb / peb_trigger - 1)
+        # The refinement compares joint and peer-only costs, which must stay finite during outages.
+        penalty_limit = 2 * self.config["fingerprint"]["required_peb_m"]
+        bounded_peb = np.minimum(peb, penalty_limit)
+        excess = (peb > peb_trigger) + np.maximum(0, bounded_peb / peb_trigger - 1)
         return costs + self.weights[1] * np.where(active, excess, 0).mean(axis=-1)
 
     def joint_quality_cost(self, voxels, active):

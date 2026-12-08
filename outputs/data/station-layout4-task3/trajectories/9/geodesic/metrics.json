@@ -1,0 +1,109 @@
+{
+  "all_arrived": true,
+  "truncated": false,
+  "task_completion_rate": 1.0,
+  "mission_time_s": 339.0,
+  "observed_time_s": 339.0,
+  "uav_completion_time_s": [
+    339.0,
+    282.0,
+    264.0
+  ],
+  "uav_path_length_m": [
+    650.6827448090096,
+    567.3401871576773,
+    461.33610117286054
+  ],
+  "mean_uav_path_length_m": 559.7863443798491,
+  "joint_steps": 113,
+  "active_uav_steps": 295,
+  "uav_active_cycles": [
+    113,
+    94,
+    88
+  ],
+  "uav_rate_pass_cycles": [
+    113,
+    93,
+    88
+  ],
+  "uav_finite_peb_cycles": [
+    2,
+    12,
+    7
+  ],
+  "uav_peb_pass_cycles": [
+    1,
+    10,
+    7
+  ],
+  "uav_rate_outage_s": [
+    0.0,
+    3.0,
+    0.0
+  ],
+  "uav_peb_outage_s": [
+    336.0,
+    252.0,
+    243.0
+  ],
+  "uav_longest_rate_outage_s": [
+    0.0,
+    3.0,
+    0.0
+  ],
+  "uav_longest_peb_outage_s": [
+    333.0,
+    225.0,
+    231.0
+  ],
+  "worst_uav_rate_outage_s": 3.0,
+  "worst_uav_peb_outage_s": 336.0,
+  "longest_rate_outage_s": 3.0,
+  "longest_peb_outage_s": 333.0,
+  "uav_co_served_cycles": [
+    9,
+    16,
+    9
+  ],
+  "uav_serving_station_switches": [
+    23,
+    11,
+    19
+  ],
+  "uav_data_airtime_s": [
+    95.47999999999992,
+    75.67999999999999,
+    73.48
+  ],
+  "uav_finite_peb_prs_window_s": [
+    0.04,
+    0.24,
+    0.14
+  ],
+  "objective_cost_observed": 156.46976549915425,
+  "mean_rate_mbps": 6.9911543521995325,
+  "min_rate_mbps": 0.9890516639468976,
+  "rate_p05_mbps": 2.0070764025824457,
+  "rate_saturation_fraction": 0.4406779661016949,
+  "localization_availability": 0.0711864406779661,
+  "mean_finite_peb_m": 39.30607250131267,
+  "median_finite_peb_m": 27.92509426359243,
+  "peb_p95_m": 139.66569341213952,
+  "finite_peb_samples": 21,
+  "localization_unavailable_rate": 0.9288135593220339,
+  "rate_service_pass_rate": 0.9966101694915255,
+  "peb_service_pass_rate": 0.061016949152542375,
+  "joint_service_pass_rate": 0.061016949152542375,
+  "safety_intervention_rate": 0.0,
+  "navigation_fallback_steps": 0,
+  "navigation_fallback_rate": 0.0,
+  "min_separation_m": 45.552167895721496,
+  "mean_decision_seconds": 0.00014758937934463003,
+  "p95_decision_seconds": 0.00019526004325598473,
+  "decision_budget_exceeded_rate": 0.0,
+  "station_count": 9,
+  "layout": "test-map-4",
+  "task": "test-map-4-service-task-3",
+  "method": "geodesic"
+}

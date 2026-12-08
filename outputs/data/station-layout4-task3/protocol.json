@@ -1,0 +1,35 @@
+{
+  "task": "test-map-4-service-task-3",
+  "layout": "test-map-4",
+  "uav_count": 3,
+  "seed": 0,
+  "training_joint_steps_per_count": 8192,
+  "training_task_suite": "training_tasks.json",
+  "checkpoint_paths": {
+    "9": "checkpoints/9/final.pt",
+    "12": "checkpoints/12/final.pt",
+    "16": "checkpoints/16/final.pt"
+  },
+  "station_counts": [
+    9,
+    12,
+    16
+  ],
+  "methods": [
+    "counterfactual_mappo",
+    "murm_astar",
+    "geodesic"
+  ],
+  "checkpoint_sha256": {
+    "9": "ab8d94711b801defc85491100e1c5eb27209710fd696471d5886c1a2b598c575",
+    "12": "395ad82194a41646a820cb3e6f2c280b841685b5442cb52b3bebfe61585c4948",
+    "16": "4f4b50cd078d60fb0c5ac377bcad377b51996703d65ccaeed3f2a01fdc61df0e"
+  },
+  "source_suite_sha256": "f1841125bb846cf6bc1779448fc53dd53a24b7830a78c9b3faaf93cbc72138e6",
+  "reused_9_station_methods": [
+    "counterfactual_mappo",
+    "murm_astar"
+  ],
+  "task_selection": "illustrative case selected after reviewing exploratory replays",
+  "evaluation": "three methods on the same fixed task and geometry-only graph at each station count"
+}

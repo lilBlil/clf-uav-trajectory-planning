@@ -1,0 +1,117 @@
+{
+  "all_arrived": true,
+  "truncated": false,
+  "task_completion_rate": 1.0,
+  "mission_time_s": 339.0,
+  "observed_time_s": 339.0,
+  "uav_completion_time_s": [
+    339.0,
+    282.0,
+    264.0
+  ],
+  "uav_path_length_m": [
+    823.8732464087184,
+    716.9287211234114,
+    650.6132636816055
+  ],
+  "mean_uav_path_length_m": 730.4717437379118,
+  "joint_steps": 113,
+  "active_uav_steps": 295,
+  "uav_active_cycles": [
+    113,
+    94,
+    88
+  ],
+  "uav_rate_pass_cycles": [
+    113,
+    94,
+    88
+  ],
+  "uav_finite_peb_cycles": [
+    83,
+    68,
+    88
+  ],
+  "uav_peb_pass_cycles": [
+    83,
+    65,
+    88
+  ],
+  "uav_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_peb_outage_s": [
+    90.0,
+    87.0,
+    0.0
+  ],
+  "uav_longest_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_peb_outage_s": [
+    81.0,
+    54.0,
+    0.0
+  ],
+  "worst_uav_rate_outage_s": 0.0,
+  "worst_uav_peb_outage_s": 90.0,
+  "longest_rate_outage_s": 0.0,
+  "longest_peb_outage_s": 81.0,
+  "uav_co_served_cycles": [
+    7,
+    5,
+    10
+  ],
+  "uav_serving_station_switches": [
+    26,
+    16,
+    20
+  ],
+  "uav_data_airtime_s": [
+    96.3599999999999,
+    80.51999999999998,
+    73.04000000000002
+  ],
+  "uav_finite_peb_prs_window_s": [
+    1.6600000000000001,
+    1.36,
+    1.76
+  ],
+  "objective_cost_observed": 120.12202251300519,
+  "mean_rate_mbps": 8.996832556106503,
+  "min_rate_mbps": 1.6922054307658285,
+  "rate_p05_mbps": 4.986666666666667,
+  "rate_saturation_fraction": 0.8033898305084746,
+  "localization_availability": 0.8101694915254237,
+  "mean_finite_peb_m": 20.244722477661217,
+  "median_finite_peb_m": 17.287210082444965,
+  "peb_p95_m": 36.69145274149149,
+  "finite_peb_samples": 239,
+  "localization_unavailable_rate": 0.18983050847457628,
+  "rate_service_pass_rate": 1.0,
+  "peb_service_pass_rate": 0.8,
+  "joint_service_pass_rate": 0.8,
+  "safety_intervention_rate": 0.0,
+  "navigation_fallback_steps": 0,
+  "navigation_fallback_rate": 0.0,
+  "min_separation_m": 40.620192023179804,
+  "mean_decision_seconds": 0.0001591221291357569,
+  "p95_decision_seconds": 0.00017307997914031147,
+  "decision_budget_exceeded_rate": 0.0,
+  "initial_search_success": true,
+  "initial_search_seconds": 30.676889800000936,
+  "search_seconds": 30.676889800000936,
+  "replans": 0,
+  "expanded_nodes": 139347,
+  "search_failures": [],
+  "search_fallback_steps": 0,
+  "registered_arrival_routes": 1,
+  "station_count": 12,
+  "layout": "test-map-4",
+  "task": "test-map-4-service-task-3",
+  "method": "murm_astar"
+}

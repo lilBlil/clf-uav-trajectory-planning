@@ -22,6 +22,19 @@ def test_current_load_is_exact_if_peer_association_unchanged(small_config, world
     assert steady["online_rate_mae_mbps"] == 0
 
 
+def test_planning_tail_cost_is_finite_when_peers_cannot_localize(small_config, world, monkeypatch):
+    environment = Environment(small_config, world)
+    pebs = np.array([[np.inf, 25.0], [np.inf, 75.0]])
+    costs = np.array([2.0, 3.0])
+    monkeypatch.setattr(environment, "evaluate_endpoints", lambda *_: (None, pebs, None, costs))
+
+    both = environment.planning_cost(None, [True, True], peb_trigger=50.0)
+    peers = environment.planning_cost(None, [True, False], peb_trigger=50.0)
+
+    np.testing.assert_allclose(peers, costs + environment.weights[1])
+    np.testing.assert_allclose(both - peers, environment.weights[1] * np.array([0.0, 0.75]))
+
+
 def test_resolution_scores_keep_missing_voxels_in_the_reference_denominator():
     reference = np.array([[1e6, 50], [2e6, 40], [2e6, np.inf], [2e6, 40]])
     lookup = np.array([[1e6, 50], [np.nan, np.nan], [2e6, 40], [0, 40]])

@@ -49,6 +49,18 @@ uv run --with matplotlib python -m cltraj.plot_ablation outputs/data/map-ablatio
 uv run --extra training python -m cltraj.ablation outputs/data/map-ablation --seed 0 --task test-map-1-cross-service-ablation --output runs/map-ablation-replay
 ```
 
+## 规模测试归档
+
+- [基站数对比图](outputs/figure/station_count_layout4_task3.pdf)与[逐档数据](outputs/data/station-layout4-task3/per_station.csv)。固定布局 4、任务 3 和三架无人机，对比 9、12、16 站。归档保存各档检查点、任务配置、轨迹和[筛选规则](outputs/data/station-layout4-task3/comparison.md)。
+- [无人机数对比图](outputs/figure/fleet_size_comparison.pdf)与[逐任务数据](outputs/data/fleet-scale/per_task.csv)。固定 12 站，在两张布局的四组配对任务中对比 2、3、4 架无人机。[实验协议与指标](outputs/data/fleet-scale/fleet_comparison.md)
+
+在项目根目录从归档回放重绘两张图。
+
+```powershell
+uv run --with matplotlib python outputs/data/station-layout4-task3/run_case.py report
+uv run --with matplotlib python outputs/data/fleet-scale/report_fleet_scale.py
+```
+
 ## 正式试验入口
 
 在项目根目录使用 Python 3.12 和 uv。预检和指纹质量检验依赖 NumPy，反事实 MAPPO 训练和策略评估额外依赖 PyTorch。正式主对比使用单独的训练、验证和留出任务清单，开跑前按当前物理参数重新验收起终点、连续服务和联合可达性。

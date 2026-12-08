@@ -1,0 +1,20 @@
+{
+  "joint_steps": 8192,
+  "updates": 2,
+  "counterfactual_branches": 512282,
+  "counterfactual_seconds": 226.49020390107762,
+  "wall_seconds": 244.59073420002824,
+  "seed": 0,
+  "method": "counterfactual_mappo",
+  "station_count": 9,
+  "candidate_fingerprint": true,
+  "training_task_episodes": {
+    "service-map-1-task-1": 18,
+    "service-map-1-task-2": 18,
+    "service-map-2-task-1": 19,
+    "service-map-2-task-2": 19,
+    "service-map-3-task-1": 19,
+    "service-map-3-task-2": 19
+  },
+  "checkpoint_sha256": "ab8d94711b801defc85491100e1c5eb27209710fd696471d5886c1a2b598c575"
+}

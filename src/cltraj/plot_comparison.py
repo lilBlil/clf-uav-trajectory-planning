@@ -13,8 +13,9 @@ from matplotlib.lines import Line2D
 import numpy as np
 
 
+MAP_POLICY_LABEL = "Map-CF-MAPPO"
 METHODS = (
-    ("counterfactual_mappo", "反事实指纹 MAPPO", "#174fba", "-"),
+    ("counterfactual_mappo", MAP_POLICY_LABEL, "#174fba", "-"),
     ("murm_astar", "MURM-A*（通定代价适配）", "#a34513", (0, (5, 2))),
     ("geodesic", "几何贪心", "#557561", ":"),
 )

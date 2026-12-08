@@ -1,0 +1,68 @@
+{
+  "map_layouts": {
+    "test-map-4": {
+      "footprint_seed": 184949,
+      "height_seed": 82024,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [
+          225,
+          195
+        ],
+        [
+          395,
+          365
+        ]
+      ],
+      "highrise_height_scale_m": 50
+    }
+  },
+  "test": [
+    {
+      "map": "test-map-4",
+      "id": "test-map-4-service-task-3",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            112.5,
+            12.5,
+            107.5
+          ],
+          "goal_m": [
+            292.5,
+            577.5,
+            72.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            557.5,
+            382.5,
+            102.5
+          ],
+          "goal_m": [
+            87.5,
+            147.5,
+            102.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            282.5,
+            152.5,
+            117.5
+          ],
+          "goal_m": [
+            317.5,
+            592.5,
+            107.5
+          ]
+        }
+      ]
+    }
+  ],
+  "representative_test_id": "test-map-4-service-task-3"
+}

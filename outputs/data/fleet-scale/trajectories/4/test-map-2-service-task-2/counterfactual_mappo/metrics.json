@@ -1,0 +1,157 @@
+{
+  "all_arrived": true,
+  "truncated": false,
+  "task_completion_rate": 1.0,
+  "mission_time_s": 474.0,
+  "observed_time_s": 474.0,
+  "uav_completion_time_s": [
+    438.0,
+    474.0,
+    387.0,
+    297.0
+  ],
+  "uav_path_length_m": [
+    1092.3241226401356,
+    1193.889020345765,
+    983.2915306012032,
+    740.0011947798653
+  ],
+  "mean_uav_path_length_m": 1002.3764670917423,
+  "joint_steps": 158,
+  "active_uav_steps": 532,
+  "uav_active_cycles": [
+    146,
+    158,
+    129,
+    99
+  ],
+  "uav_rate_pass_cycles": [
+    146,
+    158,
+    129,
+    99
+  ],
+  "uav_finite_peb_cycles": [
+    146,
+    158,
+    129,
+    99
+  ],
+  "uav_peb_pass_cycles": [
+    146,
+    158,
+    129,
+    99
+  ],
+  "uav_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_peb_outage_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_peb_outage_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "worst_uav_rate_outage_s": 0.0,
+  "worst_uav_peb_outage_s": 0.0,
+  "longest_rate_outage_s": 0.0,
+  "longest_peb_outage_s": 0.0,
+  "uav_co_served_cycles": [
+    42,
+    19,
+    62,
+    36
+  ],
+  "uav_serving_station_switches": [
+    34,
+    43,
+    32,
+    22
+  ],
+  "uav_data_airtime_s": [
+    109.0466666666665,
+    129.7266666666664,
+    85.57999999999993,
+    70.76666666666668
+  ],
+  "uav_finite_peb_prs_window_s": [
+    2.92,
+    3.16,
+    2.58,
+    1.98
+  ],
+  "objective_cost_observed": 162.48244227049153,
+  "mean_rate_mbps": 7.4640536718589585,
+  "min_rate_mbps": 1.6661721480556966,
+  "rate_p05_mbps": 3.288242721661388,
+  "rate_saturation_fraction": 0.6372180451127819,
+  "localization_availability": 1.0,
+  "mean_finite_peb_m": 23.51301879598928,
+  "median_finite_peb_m": 22.812566025991856,
+  "peb_p95_m": 34.693960900599656,
+  "finite_peb_samples": 532,
+  "localization_unavailable_rate": 0.0,
+  "rate_service_pass_rate": 1.0,
+  "peb_service_pass_rate": 1.0,
+  "joint_service_pass_rate": 1.0,
+  "safety_intervention_rate": 0.0,
+  "navigation_fallback_steps": 0,
+  "navigation_fallback_rate": 0.0,
+  "min_separation_m": 10.246950765959598,
+  "mean_decision_seconds": 0.0004600936689125256,
+  "p95_decision_seconds": 0.0006528449390316383,
+  "decision_budget_exceeded_rate": 0.0,
+  "refinement_seconds": 4.294020599976648,
+  "refinement_sweeps": 10,
+  "refinement_accepted_routes": 37,
+  "refinement_transition_edges": 8723320,
+  "refinement_actor_fallback_steps": 0,
+  "refinement_actor_seeds": 2,
+  "refinement_selected_seed": "remaining_hops",
+  "refinement_individual_slack_cycles": 2,
+  "registered_arrival_routes": 1,
+  "initial_actor_cost": 178.16773706212268,
+  "initial_actor_cycles": 165,
+  "refined_plan_cost": 162.48244227049165,
+  "pre_tail_peb_p95_m": 35.93516572467067,
+  "post_tail_peb_p95_m": 34.693960900599656,
+  "peb_tail_trials": [
+    {
+      "trigger_m": 30.544890865970068,
+      "peb_p95_m": 34.693960900599656,
+      "within_budget": true
+    },
+    {
+      "trigger_m": 34.138407438437135,
+      "peb_p95_m": 34.693960900599656,
+      "within_budget": true
+    },
+    {
+      "trigger_m": 35.93516572467067,
+      "peb_p95_m": 34.76235954340676,
+      "within_budget": true
+    }
+  ],
+  "evaluation_wall_seconds": 4.407418499991763,
+  "safety_violation_cycles": 0,
+  "same_station_share_rate": 0.29887218045112784,
+  "uav_count": 4,
+  "layout": "test-map-2",
+  "task": "test-map-2-service-task-2",
+  "method": "counterfactual_mappo"
+}

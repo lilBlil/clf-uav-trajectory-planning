@@ -11,15 +11,16 @@ import numpy as np
 
 from .ablation import _verify_trace
 from .config import Config
+from .plot_comparison import MAP_POLICY_LABEL
 from .plot_paper import FlightTrace, _paper_axis, _save, plt, trajectory_figure
 from .study import summarize
 from .tasks import task_splits
 
 
-STYLES = (("counterfactual_mappo", "LCF MAPPO", "#1b57a0", "-"),
+STYLES = (("counterfactual_mappo", MAP_POLICY_LABEL, "#1b57a0", "-"),
           ("murm_astar", "MURM", "#a84b19", "--"),
           ("geodesic", "Geometric greedy", "#576b57", ":"))
-LABELS = {"counterfactual_mappo": "LCF MAPPO", "murm_astar": "MURM", "geodesic": "几何贪心"}
+LABELS = {"counterfactual_mappo": MAP_POLICY_LABEL, "murm_astar": "MURM", "geodesic": "几何贪心"}
 FIELDS = ("mean_rate_mbps", "peb_p95_m", "joint_service_pass_rate", "mean_uav_path_length_m")
 CSV_FIELDS = ("all_arrived", "joint_steps", "mean_rate_mbps", "rate_p05_mbps", "peb_p95_m", "joint_service_pass_rate",
               "mean_uav_path_length_m", "min_separation_m", "p95_decision_seconds", "initial_search_success",

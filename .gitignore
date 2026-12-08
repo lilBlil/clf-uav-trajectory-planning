@@ -25,6 +25,8 @@ dist/
 !/outputs/data/city-crossing/
 !/outputs/data/map-ablation/
 !/outputs/data/generalization/
+!/outputs/data/fleet-scale/
+!/outputs/data/station-layout4-task3/
 !/outputs/data/跨城交叉仿真基准.zip
 /outputs/data/city-crossing/paper-figures/
 /tmp/

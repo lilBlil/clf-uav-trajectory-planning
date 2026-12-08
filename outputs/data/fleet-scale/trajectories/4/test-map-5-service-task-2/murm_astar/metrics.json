@@ -1,0 +1,134 @@
+{
+  "all_arrived": true,
+  "truncated": false,
+  "task_completion_rate": 1.0,
+  "mission_time_s": 225.0,
+  "observed_time_s": 225.0,
+  "uav_completion_time_s": [
+    138.0,
+    147.0,
+    183.0,
+    225.0
+  ],
+  "uav_path_length_m": [
+    369.2844520873347,
+    373.642030091369,
+    462.9240623941239,
+    564.1336210404254
+  ],
+  "mean_uav_path_length_m": 442.49604140331326,
+  "joint_steps": 75,
+  "active_uav_steps": 231,
+  "uav_active_cycles": [
+    46,
+    49,
+    61,
+    75
+  ],
+  "uav_rate_pass_cycles": [
+    46,
+    49,
+    61,
+    75
+  ],
+  "uav_finite_peb_cycles": [
+    46,
+    49,
+    61,
+    75
+  ],
+  "uav_peb_pass_cycles": [
+    46,
+    49,
+    61,
+    75
+  ],
+  "uav_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_peb_outage_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_peb_outage_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "worst_uav_rate_outage_s": 0.0,
+  "worst_uav_peb_outage_s": 0.0,
+  "longest_rate_outage_s": 0.0,
+  "longest_peb_outage_s": 0.0,
+  "uav_co_served_cycles": [
+    15,
+    6,
+    16,
+    15
+  ],
+  "uav_serving_station_switches": [
+    10,
+    12,
+    13,
+    16
+  ],
+  "uav_data_airtime_s": [
+    33.73333333333334,
+    40.18666666666668,
+    46.493333333333375,
+    59.10666666666674
+  ],
+  "uav_finite_peb_prs_window_s": [
+    0.92,
+    0.98,
+    1.22,
+    1.5
+  ],
+  "objective_cost_observed": 70.04416744372033,
+  "mean_rate_mbps": 7.063053280060265,
+  "min_rate_mbps": 1.873336003368495,
+  "rate_p05_mbps": 2.544639776902072,
+  "rate_saturation_fraction": 0.4935064935064935,
+  "localization_availability": 1.0,
+  "mean_finite_peb_m": 21.355025782940736,
+  "median_finite_peb_m": 19.71783763976383,
+  "peb_p95_m": 35.333600550899234,
+  "finite_peb_samples": 231,
+  "localization_unavailable_rate": 0.0,
+  "rate_service_pass_rate": 1.0,
+  "peb_service_pass_rate": 1.0,
+  "joint_service_pass_rate": 1.0,
+  "safety_intervention_rate": 0.0,
+  "navigation_fallback_steps": 0,
+  "navigation_fallback_rate": 0.0,
+  "min_separation_m": 44.721359549995796,
+  "mean_decision_seconds": 0.00017222267109900713,
+  "p95_decision_seconds": 0.00022131999721750615,
+  "decision_budget_exceeded_rate": 0.0,
+  "initial_search_success": true,
+  "initial_search_seconds": 7.95931299997028,
+  "search_seconds": 7.95931299997028,
+  "replans": 0,
+  "expanded_nodes": 45836,
+  "search_failures": [],
+  "search_fallback_steps": 0,
+  "registered_arrival_routes": 1,
+  "evaluation_wall_seconds": 7.993395299999975,
+  "safety_violation_cycles": 0,
+  "same_station_share_rate": 0.22510822510822512,
+  "uav_count": 4,
+  "layout": "test-map-5",
+  "task": "test-map-5-service-task-2",
+  "method": "murm_astar"
+}
