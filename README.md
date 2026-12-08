@@ -2,7 +2,7 @@
 
 本项目按体素组织城市场景和通信定位服务。离线保存逐站链路增益和定位误差下界（PEB），在线结合站点负载生成候选通定指纹。
 
-当前结果基准为 600×600 m 跨城交叉任务。LCF MAPPO、MURM-A* 和几何贪心共享任务、连续通定可行图、安全条件及服务结算。三种方法均在 133 个周期内完成任务。当前记录来自种子 0 的冻结检查点回放。正式多种子试验和地图消融的执行规则见 [CL 仿真设计](paper/CL仿真设计.md)。
+当前三方法结果涵盖 600×600 m 跨城交叉代表任务和 6 张留出城市布局。LCF MAPPO、MURM 和几何贪心共享任务、连续通定可行图、安全条件及服务结算。主对比当前采用种子 0 的冻结检查点。正式多种子试验和地图消融的执行规则见 [CL 仿真设计](paper/CL仿真设计.md)。
 
 ## 当前基准
 
@@ -17,6 +17,20 @@
 uv run --with matplotlib python -m cltraj.plot_paper outputs/data/city-crossing --output outputs/figure
 uv run --extra training python -m cltraj.cli experiment city-crossing --checkpoint outputs/data/city-crossing/seed-0-update-15.pt --output runs/city-crossing-replay
 uv run --with matplotlib python -m cltraj.plot_comparison runs/city-crossing-replay
+```
+
+## 跨布局三方法归档
+
+轻量组包含 3 张布局、6 项任务，扩展组包含 6 张布局、24 项任务。两组各保存 18 和 72 条逐周期记录，其中 18 条为共用任务的相同回放。归档保留冻结任务、预检、生效配置、轨迹和逐任务指标，并引用 [跨城基准的同一检查点](outputs/data/city-crossing/seed-0-update-15.pt)。扩展组单独报告新增 3 张布局。
+
+- [3 图轻量结果](outputs/data/generalization/3x2/layout_comparison.md) · [6 图扩展结果](outputs/data/generalization/6x4/layout_comparison.md) · [24 项任务指标 CSV](outputs/data/generalization/6x4/per_task.csv)
+- [6 图性能对比](outputs/figure/generalization_6x4_layout_performance.pdf) · [新布局轨迹与高度](outputs/figure/generalization_6x4_trajectories.pdf)
+- [实验协议与检查点校验](outputs/data/generalization/protocol.json) · [归档校验清单](outputs/data/generalization/sha256.json)
+
+下列命令从归档轨迹核对指标、重算逐布局汇总，并重新生成两个阶段的表格与 PDF、PNG 图件。6 图归档的生效配置和轨迹可用于固定轨迹的同步残差对照。
+
+```powershell
+uv run --with matplotlib python -m cltraj.plot_generalization outputs/data/generalization --output outputs/figure
 ```
 
 ## 指纹地图消融归档
@@ -66,6 +80,7 @@ uv run --with matplotlib python -m cltraj.plot_comparison runs/cl-fingerprint-re
 |---|---|
 | [CL 整体理论架构](paper/CL整体理论架构.md) | 模型、目标、执行时序及反事实更新 |
 | [CL 仿真设计](paper/CL仿真设计.md) | 实验分组、指标、参数及执行顺序 |
+| [CL 代码调试推进表](paper/CL代码调试推进表.md) | 已验收结果、后续试验和各阶段验收产物 |
 | [公共参数](configs/baseline.json) | 无线、定位、几何和训练取值 |
 | [CL 实验协议](configs/experiments/counterfactual_mappo.json) | 主对比、地图消融、质量检验、压力及敏感性设置 |
 | [正式试验任务](configs/experiments/counterfactual_mappo_tasks.json) | 分地图准备的训练、验证和测试任务，按当前参数预检后冻结 |

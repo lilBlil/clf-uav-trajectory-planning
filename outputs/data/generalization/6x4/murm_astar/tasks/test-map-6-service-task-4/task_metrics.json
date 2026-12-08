@@ -1,0 +1,113 @@
+{
+  "all_arrived": true,
+  "truncated": false,
+  "task_completion_rate": 1.0,
+  "mission_time_s": 291.0,
+  "observed_time_s": 291.0,
+  "uav_completion_time_s": [
+    228.0,
+    291.0,
+    153.0
+  ],
+  "uav_path_length_m": [
+    538.8878255658972,
+    705.6302626233658,
+    399.3903508828388
+  ],
+  "mean_uav_path_length_m": 547.9694796907006,
+  "joint_steps": 97,
+  "active_uav_steps": 224,
+  "uav_active_cycles": [
+    76,
+    97,
+    51
+  ],
+  "uav_rate_pass_cycles": [
+    76,
+    97,
+    51
+  ],
+  "uav_finite_peb_cycles": [
+    76,
+    97,
+    51
+  ],
+  "uav_peb_pass_cycles": [
+    76,
+    97,
+    51
+  ],
+  "uav_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_peb_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_peb_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "worst_uav_rate_outage_s": 0.0,
+  "worst_uav_peb_outage_s": 0.0,
+  "longest_rate_outage_s": 0.0,
+  "longest_peb_outage_s": 0.0,
+  "uav_co_served_cycles": [
+    12,
+    19,
+    7
+  ],
+  "uav_serving_station_switches": [
+    14,
+    23,
+    10
+  ],
+  "uav_data_airtime_s": [
+    61.60000000000009,
+    77.00000000000004,
+    41.80000000000001
+  ],
+  "uav_finite_peb_prs_window_s": [
+    1.52,
+    1.94,
+    1.02
+  ],
+  "objective_cost_observed": 84.13620636576412,
+  "mean_rate_mbps": 8.517000743759265,
+  "min_rate_mbps": 1.686686779690012,
+  "rate_p05_mbps": 4.149265563637602,
+  "rate_saturation_fraction": 0.78125,
+  "localization_availability": 1.0,
+  "mean_finite_peb_m": 17.395709027583052,
+  "median_finite_peb_m": 16.471986323889563,
+  "peb_p95_m": 23.702279436243728,
+  "finite_peb_samples": 224,
+  "localization_unavailable_rate": 0.0,
+  "rate_service_pass_rate": 1.0,
+  "peb_service_pass_rate": 1.0,
+  "joint_service_pass_rate": 1.0,
+  "safety_intervention_rate": 0.0,
+  "navigation_fallback_steps": 0,
+  "navigation_fallback_rate": 0.0,
+  "min_separation_m": 34.35921354681384,
+  "mean_decision_seconds": 0.0001763762910994365,
+  "p95_decision_seconds": 0.00022566001862287516,
+  "decision_budget_exceeded_rate": 0.0,
+  "initial_search_success": true,
+  "initial_search_seconds": 3.3658536999719217,
+  "search_seconds": 3.3658536999719217,
+  "replans": 0,
+  "expanded_nodes": 17202,
+  "search_failures": [],
+  "search_fallback_steps": 0,
+  "registered_arrival_routes": 1
+}

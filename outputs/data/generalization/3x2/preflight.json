@@ -1,0 +1,163 @@
+{
+  "source_suite_sha256": "1a4e33e22cfe2e28702cceb41a6af29b5d298096a41b1232fa0fce3c28066780",
+  "frozen_suite_sha256": "282ef065d6cc9b19dcf11be18a37ccde121dc5aa588fd4bb747371272c967788",
+  "selection": "shared geometry, service, safety and direction only",
+  "reports": {
+    "test-map-1-service-task-1": {
+      "certified_route_cycles": 78,
+      "geometric_reference_cycles": 78,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 45.8257569495584,
+      "horizontal_od_m": [
+        401.06109260310956,
+        397.1460688462118,
+        340.14702703389895
+      ],
+      "min_start_separation_m": 70.88723439378913,
+      "min_goal_separation_m": 242.64171117101858,
+      "shortest_service_route_extra_m": [
+        37.48283490903748,
+        27.454324056201358,
+        62.09180196080246
+      ],
+      "endpoint_adjustment": {
+        "uav_id": 0,
+        "old_goal_m": [
+          312.5,
+          72.5,
+          77.5
+        ],
+        "new_goal_m": [
+          307.5,
+          72.5,
+          77.5
+        ],
+        "shift_m": 5.0
+      }
+    },
+    "test-map-1-service-task-2": {
+      "certified_route_cycles": 63,
+      "geometric_reference_cycles": 63,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 67.82329983125268,
+      "horizontal_od_m": [
+        268.79360111431225,
+        316.9384798348096,
+        248.2438317461282
+      ],
+      "min_start_separation_m": 118.00423721205946,
+      "min_goal_separation_m": 67.82329983125268,
+      "shortest_service_route_extra_m": [
+        17.83842963249174,
+        17.453675182779477,
+        46.30554833056456
+      ],
+      "endpoint_adjustment": {
+        "uav_id": 2,
+        "old_goal_m": [
+          442.5,
+          192.5,
+          117.5
+        ],
+        "new_goal_m": [
+          437.5,
+          192.5,
+          117.5
+        ],
+        "shift_m": 5.0
+      }
+    },
+    "test-map-2-service-task-1": {
+      "certified_route_cycles": 65,
+      "geometric_reference_cycles": 65,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 25.0,
+      "horizontal_od_m": [
+        245.81497106563708,
+        325.0384592629002,
+        220.90722034374522
+      ],
+      "min_start_separation_m": 73.65459931328118,
+      "min_goal_separation_m": 71.06335201775947,
+      "shortest_service_route_extra_m": [
+        14.586487320299767,
+        12.595618218182437,
+        15.778067294284313
+      ]
+    },
+    "test-map-2-service-task-2": {
+      "certified_route_cycles": 158,
+      "geometric_reference_cycles": 158,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 11.785113019775793,
+      "horizontal_od_m": [
+        520.6006146750117,
+        502.8916384272063,
+        380.0328933131973
+      ],
+      "min_start_separation_m": 133.79088160259653,
+      "min_goal_separation_m": 86.02325267042627,
+      "shortest_service_route_extra_m": [
+        329.6064684980397,
+        420.78008877621687,
+        341.1643734888633
+      ],
+      "screen_draw": 10,
+      "shortest_geometry_route_extra_m": [
+        42.54269026476322,
+        45.19959797341505,
+        5.566883744302629
+      ]
+    },
+    "test-map-3-service-task-1": {
+      "certified_route_cycles": 62,
+      "geometric_reference_cycles": 62,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 13.416407864998739,
+      "horizontal_od_m": [
+        300.1666203960727,
+        310.16124838541646,
+        292.0616373302047
+      ],
+      "min_start_separation_m": 135.83077707206124,
+      "min_goal_separation_m": 65.95452979136459,
+      "shortest_service_route_extra_m": [
+        44.26492511714656,
+        22.55143949818165,
+        40.35911511788282
+      ],
+      "endpoint_adjustment": {
+        "uav_id": 2,
+        "old_goal_m": [
+          562.5,
+          397.5,
+          92.5
+        ],
+        "new_goal_m": [
+          562.5,
+          392.5,
+          92.5
+        ],
+        "shift_m": 5.0
+      }
+    },
+    "test-map-3-service-task-2": {
+      "certified_route_cycles": 56,
+      "geometric_reference_cycles": 56,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 31.622776601683793,
+      "horizontal_od_m": [
+        207.18349355100662,
+        275.40878707840824,
+        205.0609665440988
+      ],
+      "min_start_separation_m": 88.60022573334675,
+      "min_goal_separation_m": 113.79806676741042,
+      "shortest_service_route_extra_m": [
+        13.421285772144046,
+        16.64118712296022,
+        101.32008500070444
+      ]
+    }
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "source_suite_sha256": "282ef065d6cc9b19dcf11be18a37ccde121dc5aa588fd4bb747371272c967788",
+  "frozen_suite_sha256": "f1841125bb846cf6bc1779448fc53dd53a24b7830a78c9b3faaf93cbc72138e6",
+  "new_layouts": [
+    "test-map-4",
+    "test-map-5",
+    "test-map-6"
+  ],
+  "selection": "shared geometry, service, safety and direction only",
+  "reports": {
+    "test-map-1-service-task-1": {
+      "certified_route_cycles": 78,
+      "geometric_reference_cycles": 78,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 45.8257569495584,
+      "horizontal_od_m": [
+        401.06109260310956,
+        397.1460688462118,
+        340.14702703389895
+      ],
+      "min_start_separation_m": 70.88723439378913,
+      "min_goal_separation_m": 242.64171117101858,
+      "shortest_service_route_extra_m": [
+        37.48283490903748,
+        27.454324056201358,
+        62.09180196080246
+      ],
+      "endpoint_adjustment": {
+        "uav_id": 0,
+        "old_goal_m": [
+          312.5,
+          72.5,
+          77.5
+        ],
+        "new_goal_m": [
+          307.5,
+          72.5,
+          77.5
+        ],
+        "shift_m": 5.0
+      }
+    },
+    "test-map-1-service-task-2": {
+      "certified_route_cycles": 63,
+      "geometric_reference_cycles": 63,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 67.82329983125268,
+      "horizontal_od_m": [
+        268.79360111431225,
+        316.9384798348096,
+        248.2438317461282
+      ],
+      "min_start_separation_m": 118.00423721205946,
+      "min_goal_separation_m": 67.82329983125268,
+      "shortest_service_route_extra_m": [
+        17.83842963249174,
+        17.453675182779477,
+        46.30554833056456
+      ],
+      "endpoint_adjustment": {
+        "uav_id": 2,
+        "old_goal_m": [
+          442.5,
+          192.5,
+          117.5
+        ],
+        "new_goal_m": [
+          437.5,
+          192.5,
+          117.5
+        ],
+        "shift_m": 5.0
+      }
+    },
+    "test-map-2-service-task-1": {
+      "certified_route_cycles": 65,
+      "geometric_reference_cycles": 65,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 25.0,
+      "horizontal_od_m": [
+        245.81497106563708,
+        325.0384592629002,
+        220.90722034374522
+      ],
+      "min_start_separation_m": 73.65459931328118,
+      "min_goal_separation_m": 71.06335201775947,
+      "shortest_service_route_extra_m": [
+        14.586487320299767,
+        12.595618218182437,
+        15.778067294284313
+      ]
+    },
+    "test-map-2-service-task-2": {
+      "certified_route_cycles": 158,
+      "geometric_reference_cycles": 158,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 11.785113019775793,
+      "horizontal_od_m": [
+        520.6006146750117,
+        502.8916384272063,
+        380.0328933131973
+      ],
+      "min_start_separation_m": 133.79088160259653,
+      "min_goal_separation_m": 86.02325267042627,
+      "shortest_service_route_extra_m": [
+        329.6064684980397,
+        420.78008877621687,
+        341.1643734888633
+      ],
+      "screen_draw": 10,
+      "shortest_geometry_route_extra_m": [
+        42.54269026476322,
+        45.19959797341505,
+        5.566883744302629
+      ]
+    },
+    "test-map-3-service-task-1": {
+      "certified_route_cycles": 62,
+      "geometric_reference_cycles": 62,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 13.416407864998739,
+      "horizontal_od_m": [
+        300.1666203960727,
+        310.16124838541646,
+        292.0616373302047
+      ],
+      "min_start_separation_m": 135.83077707206124,
+      "min_goal_separation_m": 65.95452979136459,
+      "shortest_service_route_extra_m": [
+        44.26492511714656,
+        22.55143949818165,
+        40.35911511788282
+      ],
+      "endpoint_adjustment": {
+        "uav_id": 2,
+        "old_goal_m": [
+          562.5,
+          397.5,
+          92.5
+        ],
+        "new_goal_m": [
+          562.5,
+          392.5,
+          92.5
+        ],
+        "shift_m": 5.0
+      }
+    },
+    "test-map-3-service-task-2": {
+      "certified_route_cycles": 56,
+      "geometric_reference_cycles": 56,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 31.622776601683793,
+      "horizontal_od_m": [
+        207.18349355100662,
+        275.40878707840824,
+        205.0609665440988
+      ],
+      "min_start_separation_m": 88.60022573334675,
+      "min_goal_separation_m": 113.79806676741042,
+      "shortest_service_route_extra_m": [
+        13.421285772144046,
+        16.64118712296022,
+        101.32008500070444
+      ]
+    },
+    "test-map-1-service-task-3": {
+      "certified_route_cycles": 152,
+      "geometric_reference_cycles": 152,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 116.67857082124759,
+      "horizontal_od_m": [
+        685.0182479321263,
+        360.5551275463989,
+        256.12496949731394
+      ],
+      "min_start_separation_m": 288.1839690197912,
+      "min_goal_separation_m": 230.75961518428653,
+      "shortest_service_route_extra_m": [
+        169.16296200036982,
+        47.99410574564456,
+        14.867959508641945
+      ],
+      "direction": "southwest-northeast",
+      "screen_draw": 1,
+      "shortest_geometry_route_extra_m": [
+        33.451319232648075,
+        26.743259637233052,
+        11.68958705668416
+      ]
+    },
+    "test-map-1-service-task-4": {
+      "certified_route_cycles": 100,
+      "geometric_reference_cycles": 100,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 41.53311931459037,
+      "horizontal_od_m": [
+        297.6995129320839,
+        506.3595560468865,
+        265.37709019431196
+      ],
+      "min_start_separation_m": 259.8557292037257,
+      "min_goal_separation_m": 75.82875444051551,
+      "shortest_service_route_extra_m": [
+        135.78394604518974,
+        35.66253783054731,
+        16.457056273375088
+      ],
+      "direction": "northwest-southeast",
+      "screen_draw": 1,
+      "shortest_geometry_route_extra_m": [
+        18.2589299570829,
+        28.34202975485846,
+        7.17137918132488
+      ]
+    },
+    "test-map-2-service-task-3": {
+      "certified_route_cycles": 153,
+      "geometric_reference_cycles": 153,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 11.180339887498949,
+      "horizontal_od_m": [
+        353.62409420173844,
+        412.09828924663105,
+        394.4616584663204
+      ],
+      "min_start_separation_m": 70.35623639735144,
+      "min_goal_separation_m": 120.5197079319395,
+      "shortest_service_route_extra_m": [
+        485.2428444924073,
+        171.9105049762382,
+        292.62095725487706
+      ],
+      "direction": "southwest-northeast",
+      "screen_draw": 169,
+      "shortest_geometry_route_extra_m": [
+        5.895236207191488,
+        28.184674955933417,
+        37.95565258314872
+      ]
+    },
+    "test-map-2-service-task-4": {
+      "certified_route_cycles": 148,
+      "geometric_reference_cycles": 148,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 82.00609733428362,
+      "horizontal_od_m": [
+        426.64387959983674,
+        536.1436374704077,
+        499.6498774141749
+      ],
+      "min_start_separation_m": 195.8315602756614,
+      "min_goal_separation_m": 110.90536506409417,
+      "shortest_service_route_extra_m": [
+        357.2059587890589,
+        305.42661897095945,
+        132.15330569312852
+      ],
+      "direction": "northwest-southeast",
+      "screen_draw": 6,
+      "shortest_geometry_route_extra_m": [
+        27.483332362527108,
+        16.438959183431734,
+        49.453170037761936
+      ]
+    },
+    "test-map-3-service-task-3": {
+      "certified_route_cycles": 124,
+      "geometric_reference_cycles": 124,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 11.180339887498949,
+      "horizontal_od_m": [
+        537.5872022286245,
+        408.4421623681865,
+        582.494635168428
+      ],
+      "min_start_separation_m": 392.3327669211431,
+      "min_goal_separation_m": 314.36443819236297,
+      "shortest_service_route_extra_m": [
+        153.87494517847358,
+        119.58587876048006,
+        124.62929431016642
+      ],
+      "direction": "east-west",
+      "screen_draw": 2,
+      "shortest_geometry_route_extra_m": [
+        13.036759884193089,
+        17.30933828713006,
+        35.76356761083696
+      ]
+    },
+    "test-map-3-service-task-4": {
+      "certified_route_cycles": 78,
+      "geometric_reference_cycles": 78,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 65.19202405202648,
+      "horizontal_od_m": [
+        473.12788968734446,
+        314.8412298286233,
+        391.1521443121589
+      ],
+      "min_start_separation_m": 112.80514172678478,
+      "min_goal_separation_m": 170.07351351694948,
+      "shortest_service_route_extra_m": [
+        42.35241063283138,
+        59.237100051349785,
+        65.71549315252793
+      ],
+      "direction": "southwest-northeast",
+      "screen_draw": 3,
+      "shortest_geometry_route_extra_m": [
+        33.066733540781286,
+        7.234288362173231,
+        12.83149321579873
+      ]
+    },
+    "test-map-4-service-task-1": {
+      "certified_route_cycles": 106,
+      "geometric_reference_cycles": 106,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 10.606601717798213,
+      "horizontal_od_m": [
+        250.59928172283335,
+        428.981351576033,
+        325.61480310329875
+      ],
+      "min_start_separation_m": 90.27735042633894,
+      "min_goal_separation_m": 103.19883720275146,
+      "shortest_service_route_extra_m": [
+        34.416830325333024,
+        146.12726081414218,
+        22.98777892033513
+      ],
+      "direction": "east-west",
+      "screen_draw": 2,
+      "shortest_geometry_route_extra_m": [
+        24.666270589156284,
+        38.28358369045657,
+        18.363761710717597
+      ]
+    },
+    "test-map-4-service-task-2": {
+      "certified_route_cycles": 114,
+      "geometric_reference_cycles": 114,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 13.416407864998739,
+      "horizontal_od_m": [
+        276.08875384557047,
+        358.4689665786984,
+        570.0219294027204
+      ],
+      "min_start_separation_m": 145.8595214581482,
+      "min_goal_separation_m": 244.59149617270018,
+      "shortest_service_route_extra_m": [
+        101.17361014212673,
+        131.67692711973967,
+        25.368598218186207
+      ],
+      "direction": "north-south",
+      "screen_draw": 4,
+      "shortest_geometry_route_extra_m": [
+        18.182746760826888,
+        31.88872471074785,
+        9.281937309148816
+      ]
+    },
+    "test-map-4-service-task-3": {
+      "certified_route_cycles": 137,
+      "geometric_reference_cycles": 137,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 15.165750888103101,
+      "horizontal_od_m": [
+        592.9797635670209,
+        525.4759747124506,
+        441.3898503590675
+      ],
+      "min_start_separation_m": 220.45407685048602,
+      "min_goal_separation_m": 45.552167895721496,
+      "shortest_service_route_extra_m": [
+        155.47840070957966,
+        135.83583794005995,
+        30.082427064882324
+      ],
+      "direction": "southwest-northeast",
+      "screen_draw": 7,
+      "shortest_geometry_route_extra_m": [
+        56.670960414120486,
+        41.86421244522671,
+        16.17273276321464
+      ]
+    },
+    "test-map-4-service-task-4": {
+      "certified_route_cycles": 107,
+      "geometric_reference_cycles": 107,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 54.04473455696987,
+      "horizontal_od_m": [
+        215.23243250030885,
+        318.0015723231569,
+        535.0934497823721
+      ],
+      "min_start_separation_m": 329.2795165205391,
+      "min_goal_separation_m": 113.24751652906124,
+      "shortest_service_route_extra_m": [
+        35.343899321865706,
+        90.38307192907098,
+        31.53132955529736
+      ],
+      "direction": "northwest-southeast",
+      "screen_draw": 33,
+      "shortest_geometry_route_extra_m": [
+        23.62817056932755,
+        20.11298793419263,
+        9.087923742344174
+      ]
+    },
+    "test-map-5-service-task-1": {
+      "certified_route_cycles": 85,
+      "geometric_reference_cycles": 85,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 14.142135623730951,
+      "horizontal_od_m": [
+        285.3506614676055,
+        266.6927070618917,
+        435.4882317583335
+      ],
+      "min_start_separation_m": 126.98425099200294,
+      "min_goal_separation_m": 185.87630295441105,
+      "shortest_service_route_extra_m": [
+        20.434287677093323,
+        15.079757765267914,
+        39.728020246487176
+      ],
+      "direction": "east-west",
+      "screen_draw": 1,
+      "shortest_geometry_route_extra_m": [
+        20.434287677093323,
+        15.079757765267914,
+        31.9256305849118
+      ]
+    },
+    "test-map-5-service-task-2": {
+      "certified_route_cycles": 61,
+      "geometric_reference_cycles": 61,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 58.52349955359813,
+      "horizontal_od_m": [
+        283.0635970943632,
+        295.3811097548386,
+        293.47061181658376
+      ],
+      "min_start_separation_m": 154.27248620541513,
+      "min_goal_separation_m": 196.468827043885,
+      "shortest_service_route_extra_m": [
+        26.029700866040514,
+        24.32087294063774,
+        75.67257867613318
+      ],
+      "direction": "north-south",
+      "screen_draw": 10,
+      "shortest_geometry_route_extra_m": [
+        26.029700866040514,
+        17.964128036722116,
+        10.487749745703752
+      ]
+    },
+    "test-map-5-service-task-3": {
+      "certified_route_cycles": 87,
+      "geometric_reference_cycles": 87,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 36.742346141747674,
+      "horizontal_od_m": [
+        431.4220671222092,
+        355.8440669731617,
+        393.9543120718442
+      ],
+      "min_start_separation_m": 100.12492197250393,
+      "min_goal_separation_m": 55.90169943749474,
+      "shortest_service_route_extra_m": [
+        58.925982358527904,
+        40.04461413234492,
+        43.615482471806786
+      ],
+      "direction": "southwest-northeast",
+      "screen_draw": 3,
+      "shortest_geometry_route_extra_m": [
+        13.0754075608491,
+        40.04461413234492,
+        39.473346848075835
+      ]
+    },
+    "test-map-5-service-task-4": {
+      "certified_route_cycles": 90,
+      "geometric_reference_cycles": 90,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 22.360679774997898,
+      "horizontal_od_m": [
+        403.8873605350878,
+        459.91847103590004,
+        447.8001786511479
+      ],
+      "min_start_separation_m": 90.69178573608527,
+      "min_goal_separation_m": 112.80514172678478,
+      "shortest_service_route_extra_m": [
+        53.86921668711892,
+        37.18066302416389,
+        36.100126628653754
+      ],
+      "direction": "northwest-southeast",
+      "screen_draw": 6,
+      "shortest_geometry_route_extra_m": [
+        36.29926834760681,
+        36.69878143827731,
+        20.977228891389586
+      ]
+    },
+    "test-map-6-service-task-1": {
+      "certified_route_cycles": 94,
+      "geometric_reference_cycles": 94,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 58.73670062235365,
+      "horizontal_od_m": [
+        446.59825346725216,
+        355.59808773389096,
+        389.6472763923803
+      ],
+      "min_start_separation_m": 169.85287751463028,
+      "min_goal_separation_m": 61.032778078668514,
+      "shortest_service_route_extra_m": [
+        86.6726835805348,
+        43.48143298367461,
+        35.31187642330025
+      ],
+      "direction": "east-west",
+      "screen_draw": 4,
+      "shortest_geometry_route_extra_m": [
+        39.81341335967744,
+        30.78494211760335,
+        32.902468493867275
+      ]
+    },
+    "test-map-6-service-task-2": {
+      "certified_route_cycles": 103,
+      "geometric_reference_cycles": 103,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 22.360679774997898,
+      "horizontal_od_m": [
+        456.4263357870578,
+        512.6646077115134,
+        279.5084971874737
+      ],
+      "min_start_separation_m": 326.3050719801946,
+      "min_goal_separation_m": 110.67971810589327,
+      "shortest_service_route_extra_m": [
+        99.90248583253066,
+        96.54322808734025,
+        47.2404792685096
+      ],
+      "direction": "north-south",
+      "screen_draw": 9,
+      "shortest_geometry_route_extra_m": [
+        40.34307995630701,
+        4.53312681957334,
+        5.736548106979683
+      ]
+    },
+    "test-map-6-service-task-3": {
+      "certified_route_cycles": 104,
+      "geometric_reference_cycles": 104,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 60.207972893961475,
+      "horizontal_od_m": [
+        364.3144246389374,
+        520.3844732503075,
+        352.4556709715422
+      ],
+      "min_start_separation_m": 61.032778078668514,
+      "min_goal_separation_m": 61.237243569579455,
+      "shortest_service_route_extra_m": [
+        47.02341491069194,
+        24.011710523359056,
+        69.08858300303137
+      ],
+      "direction": "southwest-northeast",
+      "screen_draw": 8,
+      "shortest_geometry_route_extra_m": [
+        8.697856201119805,
+        15.727439275897154,
+        24.173838067480403
+      ]
+    },
+    "test-map-6-service-task-4": {
+      "certified_route_cycles": 97,
+      "geometric_reference_cycles": 97,
+      "joint_service_pass_rate": 1.0,
+      "min_continuous_separation_m": 31.304951684997057,
+      "horizontal_od_m": [
+        373.9652390263031,
+        524.6189093046495,
+        242.0743687382041
+      ],
+      "min_start_separation_m": 180.0,
+      "min_goal_separation_m": 249.499498997493,
+      "shortest_service_route_extra_m": [
+        70.45667820254454,
+        57.79396322441073,
+        61.22385133135526
+      ],
+      "direction": "northwest-southeast",
+      "screen_draw": 3,
+      "shortest_geometry_route_extra_m": [
+        32.1311194929724,
+        47.776964282650624,
+        14.360936321202928
+      ]
+    }
+  }
+}

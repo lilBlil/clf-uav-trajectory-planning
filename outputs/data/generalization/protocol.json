@@ -1,0 +1,34 @@
+{
+  "source_commit": "4f737de",
+  "methods": [
+    "counterfactual_mappo",
+    "murm_astar",
+    "geodesic"
+  ],
+  "checkpoint": {
+    "path": "../city-crossing/seed-0-update-15.pt",
+    "sha256": "a8995704d99a13c89a8e7082e0217bc63d457d10112cd643315df0a0fef55f2a",
+    "seed": 0,
+    "update": 15
+  },
+  "training_during_evaluation": false,
+  "evaluation": "frozen checkpoint on the common continuous-service graph",
+  "stages": {
+    "3x2": {
+      "layouts": 3,
+      "tasks_per_layout": 2
+    },
+    "6x4": {
+      "layouts": 6,
+      "tasks_per_layout": 4
+    }
+  },
+  "overlap": "The 6 pilot tasks were reused for all three methods in the expanded evaluation.",
+  "new_layouts": [
+    "test-map-4",
+    "test-map-5",
+    "test-map-6"
+  ],
+  "murm_variant": "common communication/localization cost and ascending UAV priority",
+  "mappo_refinement": "two sweeps with the configured PEB tail search"
+}

@@ -24,6 +24,7 @@ dist/
 /outputs/data/*
 !/outputs/data/city-crossing/
 !/outputs/data/map-ablation/
+!/outputs/data/generalization/
 !/outputs/data/跨城交叉仿真基准.zip
 /outputs/data/city-crossing/paper-figures/
 /tmp/
