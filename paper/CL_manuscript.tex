@@ -1,0 +1,363 @@
+% !TeX program = pdflatex
+\documentclass[10pt,journal,letterpaper]{IEEEtran}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \defaultfontfeatures{Ligatures=TeX}
+  \setmainfont[
+    UprightFont = *-regular.otf,
+    BoldFont = *-bold.otf,
+    ItalicFont = *-italic.otf,
+    BoldItalicFont = *-bolditalic.otf
+  ]{texgyretermes}
+  \setsansfont[
+    UprightFont = *-regular.otf,
+    BoldFont = *-bold.otf,
+    ItalicFont = *-italic.otf,
+    BoldItalicFont = *-bolditalic.otf
+  ]{texgyreheros}
+  \setmonofont[
+    UprightFont = *-regular.otf,
+    BoldFont = *-bold.otf,
+    ItalicFont = *-italic.otf,
+    BoldItalicFont = *-bolditalic.otf
+  ]{texgyrecursor}
+\fi
+\usepackage{amsmath,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{orcidlink}
+\hypersetup{hidelinks}
+\graphicspath{{../outputs/figure/}{outputs/figure/}{./}}
+% Place each optional diagram beside the source to replace its placeholder.
+\newcommand{\draftpanel}[3]{\IfFileExists{#1}{\includegraphics[width=\linewidth]{#1}}{%
+\fbox{\parbox[c][#2][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\footnotesize
+\textsc{Figure placeholder}\par\medskip #3}}}}
+
+% Compact float/display spacing while preserving the normal text line spacing.
+\setlength{\textfloatsep}{6pt plus 1pt minus 2pt}
+\setlength{\floatsep}{6pt plus 1pt minus 2pt}
+\setlength{\intextsep}{6pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}%
+  \setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
+}
+
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore} 
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\usepackage{balance}
+
+\begin{document}
+
+\title{Communication and Localization Map-Aided Multi-UAV Trajectory Planning\\in Urban Environments}
+
+\author{Hongbo Zhao\,\orcidlink{0000-0002-1196-4089},~\IEEEmembership{Senior Member,~IEEE},
+Zelong Wu, Chen Zhuang\,\orcidlink{0000-0001-5707-6805}, and Zeqi Yin
+\thanks{Zelong Wu is with the National College for Excellent Engineers,
+Beihang University, Beijing 100191, China (e-mail: wuzhelong@outlook.com).}
+\thanks{Hongbo Zhao, Chen Zhuang and Zeqi Yin are with the School
+of Electronic and Information Engineering, Beihang University, Beijing
+100191, China (e-mail: bhzhb@buaa.edu.cn; zhuangchen0214@buaa.edu.cn;
+qiqiyin@buaa.edu.cn).}}
+
+\markboth{IEEE Communications Letters,~Vol.~XX, No.~XX, 2026}%
+{Zhao: Map-Aided Multi-UAV Trajectory Planning in Urban Environments}
+
+\maketitle
+
+\begin{abstract}
+Urban blockage changes the geometry of visible ground stations, while shared downlink resources make the rate at a waypoint depend on other unmanned aerial vehicles (UAVs). We propose map-aided counterfactual multi-agent proximal policy optimization for joint trajectory planning. A voxel map stores link gains and positioning error bounds. Recomputing station loads for alternative actions lets the planner estimate each UAV's contribution to team performance. Across 24 missions in six unseen layouts, the planner improves mean downlink rate by 6.22\% and reduces the mean three-dimensional position error bound by 2.56\% over a radio-map search baseline, with 0.16\% longer paths.
+\end{abstract}
+\begin{IEEEkeywords}
+Cellular-connected UAVs, multi-UAV trajectory planning, communication and localization service maps, multi-agent reinforcement learning, counterfactual credit assignment.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{C}{ellular}-connected unmanned aerial vehicles (UAVs) rely on ground infrastructure for data delivery and navigation support during urban inspection~\cite{zeng}. A strong link to one station can sustain a downlink even when buildings obscure the other stations needed for localization. Conversely, several visible stations may offer favorable ranging geometry at a waypoint where many UAVs compete for airtime.
+
+Three-dimensional (3D) building maps have enabled trajectory design that accounts for obstruction in aerial localization~\cite{esra}. Chai \emph{et al.} combined radio maps and graph search in MURM-A* to plan connected routes for multiple UAVs~\cite{chai}. When service depends on simultaneous moves, reinforcement learning can use repeated interactions to learn how a local routing choice affects later team performance. GeoAgg-HSAC jointly optimizes trajectories and resources for communication and localization in mountainous terrain~\cite{xie}. Gao \emph{et al.} applied multi-agent reinforcement learning (MARL) to trajectory and beamforming optimization for integrated sensing and communication~\cite{gao}.
+
+However, a team reward alone does not identify which move caused a service loss. For example, a UAV switching to a stronger station may halve the airtime of a teammate that has stayed in place. A location-indexed rate recorded under one association pattern would miss this effect.
+
+Radio-map planning~\cite{zhang} suggests storing the propagation quantities that remain valid across association patterns. Counterfactual credit assignment~\cite{coma} then suggests a way to exploit this separation. Holding the other proposals fixed, we can change one proposal and recompute the resulting team service without repeating ray obstruction tests or inverting localization information matrices.
+
+We develop map-aided counterfactual multi-agent proximal policy optimization (Map-CF-MAPPO). The same map supplies candidate service estimates to the policy and supports load updates in counterfactual evaluations. In simulated urban missions, the planner improves rate and localization quality at nearly unchanged path length relative to a service-aware search baseline. Separate outage experiments evaluate the contribution of map assistance.
+
+\section{System Model and Problem Formulation}
+\subsection{Urban Environment and UAV Mobility Model}
+As illustrated in Fig.~\ref{fig:city}, $U$ UAVs fly between prescribed endpoint pairs in a city served by $M$ ground stations at $\mathbf b_m$. Building coverage, number density, and height scale characterize the layout~\cite{urban}. Let $\mathcal F$ denote the flight volume after enforcing altitude limits and excluding buildings with clearance. For cubic voxels of side $\Delta r$ and centers $\mathbf c_v$, define
+\begin{equation}
+ \mathcal V=\{v:\mathbf c_v\in\mathcal F\},\qquad
+ \mathbf q_n(t)=\mathbf c_{v_n(t)},\quad v_n(t)\in\mathcal V .
+ \label{eq:vox}
+\end{equation}
+\begin{figure}[t]
+\centering
+\draftpanel{urban_timeline.pdf}{26mm}{(a) Urban inspection routes, stations and feasible voxels\\[5pt](b) Control, motion, positioning and downlink intervals}
+\caption{System model and operational timeline of the multi-UAV network.}
+\label{fig:city}
+\end{figure}
+Each cycle lasts $\Delta t=\tau_{\rm ctrl}+\tau_{\rm mov}+\tau_{\rm loc}+\tau_{\rm com}$. A reliable control link carries proposals and coordination messages. UAVs move, receive sequential positioning reference signals (PRSs), and then receive downlink data at their new positions. The planner knows the voxel positions. Localization accuracy measures service quality and does not perturb the simulated flight state.
+
+A UAV hovers or moves to one of 26 neighbors. Writing $\Delta\mathbf q_n=\mathbf q_n(t+1)-\mathbf q_n(t)$, we require
+\begin{equation}
+ \Delta\mathbf q_n\in\Delta r\{-1,0,1\}^3,\qquad
+ \|\Delta\mathbf q_n\|_2\le v_{\max}\tau_{\rm mov}.
+ \label{eq:move}
+\end{equation}
+For synchronized linear motion, let $\mathbf p_n(\xi)=\mathbf q_n(t)+\xi\Delta\mathbf q_n$. Throughout $0\le\xi\le1$, including between voxel centers, we impose
+\begin{equation}
+ \mathbf p_n(\xi)\in\mathcal F,\qquad
+ \|\mathbf p_n(\xi)-\mathbf p_j(\xi)\|_2\ge d_{\min},\quad j\ne n .
+ \label{eq:safe}
+\end{equation}
+The last move incurs one service cycle. Arrived UAVs hold their positions and remain subject to~\eqref{eq:safe} but release their airtime.
+
+\subsection{Communication and Localization Service Map}
+For each voxel, we precompute the linear link gains $G_m(v)$ and nominal 3D position error bound (PEB) $L(v)$ in meters:
+\begin{equation}
+ \mathcal M(v)=\big(G_1(v),\ldots,G_M(v),L(v)\big).
+ \label{eq:map}
+\end{equation}
+Segment--building intersections determine the line-of-sight (LoS) state. We use the corresponding urban microcell aerial-vehicle loss from~\cite[Table B-2]{av} with antenna gains. Data links retain non-LoS power. The nominal model excludes random shadowing and fast fading.
+
+\begin{figure}[t]
+\centering
+\draftpanel{service_map.pdf}{24mm}{Offline: per-station gain and PEB slices at a common height\\[5pt]Online: candidate association, load update and service scores}
+\caption{Construction and use of the communication and localization service map.}
+\label{fig:map}
+\end{figure}
+For the active set $\mathcal U_t$, abbreviate $v_n(t+1)$ as $v_n^+$. At power $P$, station $m$ is eligible at $v$ if $PG_m(v)\ge P_{\rm acc}$. With eligible set $\mathcal A(v)$, association and load are
+\begin{equation}
+ m_n=\arg\max_{m\in\mathcal A(v_n^+)}G_m(v_n^+),\quad
+ N_m=\sum_{n\in\mathcal U_t}\mathbf1\{m_n=m\}.
+ \label{eq:load}
+\end{equation}
+An empty set gives a null association and zero rate. Occupied stations reuse the band, each dividing its data interval equally among associated UAVs. Thus
+\begin{equation}
+\begin{aligned}
+ \Gamma_n&=\frac{PG_{m_n}(v_n^+)}
+ {N_0F_dB_d+\sum_{j\ne m_n:N_j>0}PG_j(v_n^+)},\\
+ R_n(t)&=\frac{\tau_{\rm com}}{\Delta t}\frac{B_d}{N_{m_n}}\eta_d(\Gamma_n).
+\end{aligned}\label{eq:rate}
+\end{equation}
+Here $N_0$, $F_d$, and $B_d$ are the noise spectral density, linear noise factor, and bandwidth. Following~\cite[Annex A.4]{rf}, $\eta_d$ is zero below $-4.5$ dB and otherwise follows $\min\{0.6\log_2(1+\Gamma),3.4\}$ in bit/s/Hz for linear $\Gamma$.
+
+Stations broadcast in disjoint PRS intervals independent of data load. For each LoS station meeting $P_{\rm acc}$ we model the ranging variance using the inverse signal-to-noise dependence of timing bounds~\cite{prs} and independent station synchronization errors:
+\begin{equation}
+ \rho_m^{\rm p}=\frac{PG_m(v)}{N_0F_{\rm p}B_{\rm p}},\qquad
+ \sigma_m^2=\frac{\kappa_{\rm PRS}}{\rho_m^{\rm p}}+c^2s_m^2 .
+ \label{eq:ranging}
+\end{equation}
+$F_{\rm p}$ and $B_{\rm p}$ are the PRS noise factor and bandwidth, $c$ is light speed, and $s_m$ is the residual timing standard deviation. The fixed waveform and processing gain determine the equivalent unit-SNR range variance $\kappa_{\rm PRS}$.
+
+We subtract scheduled transmit times before forming time differences of arrival relative to the first usable station. With $\mathbf u_m=(\mathbf c_v-\mathbf b_m)/\|\mathbf c_v-\mathbf b_m\|_2$, the range-difference Jacobian $\mathbf D$, covariance $\mathbf C$, and PEB satisfy
+\begin{equation}
+\begin{aligned}
+ \mathbf D_{i,:}&=(\mathbf u_{i+1}-\mathbf u_1)^{\mathsf T},\quad
+ C_{ij}=\sigma_1^2+\delta_{ij}\sigma_{i+1}^2,\\
+ L(v)&=\sqrt{\operatorname{tr}[(\mathbf D^{\mathsf T}\mathbf C^{-1}\mathbf D)^{-1}]} .
+\end{aligned}\label{eq:peb}
+\end{equation}
+The common reference contributes $\sigma_1^2$ to every entry, and $\delta_{ij}$ is the Kronecker delta. Fewer than four usable stations or deficient rank gives $L(v)=\infty$. We set $L_n(t)=L(v_n^+)$.
+
+Figure~\ref{fig:map} distinguishes the stored quantities from the service predicted for a candidate $v$. Given present loads $N_m^0$, current association $m_n^0$, and candidate station $m(v)$, we use
+\begin{equation}
+ \widehat N_m=N_m^0-\mathbf1\{m_n^0=m\}+\mathbf1\{m(v)=m\}.
+ \label{eq:preview}
+\end{equation}
+Substituting these loads into~\eqref{eq:rate} gives $\widehat R_n(v)$. For $S(z)=(1+e^{-z})^{-1}$, the two candidate features are
+\begin{equation}
+\begin{aligned}
+ \Phi(x;b,a)&=\frac{S(a(x-b))-S(-ab)}{1-S(-ab)},\\
+ f_C(R)&=\Phi(R;R_{\rm req},a_C),\\
+ f_L(L)&=\Phi(1/L;1/L_{\rm req},a_L).
+\end{aligned}\label{eq:score}
+\end{equation}
+The requirements set the transition points and $a_C,a_L>0$ set the slopes. Missing service scores zero. Once all moves are known, we recompute the loads jointly for the team reward.
+
+\subsection{Multi-UAV Planning Problem}
+Let $T_n$ be the first arrival cycle and $T_{\max}$ the deadline. For admissible voxels $\mathcal V_{\rm adm}\subseteq\mathcal V$, we minimize mean accumulated flight and service cost over joint routes $\mathbf q$:
+\begin{equation}
+\begin{aligned}
+ \min_{\mathbf q}\quad J&=\frac1U\sum_{n=1}^U\sum_{t=0}^{T_n-1}
+ [1+\lambda(1-s_n(t))]\\
+ \mathrm{s.t.}\quad
+ \mathbf q_n(0)&=\mathbf q_n^{\rm start},\quad T_n\le T_{\max},\\
+ \mathbf q_n(t)&=\mathbf q_n^{\rm goal}\quad(t\ge T_n),\\
+ v_n(t)&\in\mathcal V_{\rm adm},\quad \eqref{eq:move},\ \eqref{eq:safe}\quad\forall n,t .
+\end{aligned}\label{eq:problem}
+\end{equation}
+Following the weighted tradeoff in joint service design~\cite{jing}, we define
+\begin{equation}
+\begin{aligned}
+ s_n(t)&=w_C f_C(R_n(t))+w_L f_L(L_n(t)),\\
+ w_C,w_L&\ge0,\qquad w_C+w_L=1 .
+\end{aligned}\label{eq:weight}
+\end{equation}
+The coefficient $\lambda\ge0$ sets how much extra flight time an improvement in service can justify. For continuous-service tasks, we screen voxels against the PEB limit and the minimum rate over all feasible counts of co-served UAVs and sets of interfering stations. Service is tested at the endpoints of moves, whereas separation is checked along the entire segment. For outage tests we retain the entire geometric graph. Even on a fixed graph, a move changes both the feasible moves of nearby UAVs and the airtime of distant teammates. This coupling motivates joint evaluation of local decisions.
+
+\section{Proposed Map-CF-MAPPO Framework}
+We cast~\eqref{eq:problem} as a decentralized partially observable Markov decision process and use centralized training with a shared actor~\cite{yu}. The state $x_t$ contains all positions, goals, activity indicators, the remaining horizon $H_t$, and a reserved collision-free continuation to the goals. The local observation is
+\begin{equation}
+ o_n(t)=(\mathbf q_n(t),\mathbf q_n^{\rm goal},\chi_n(t),
+ \mathcal C_n(t),\mathcal N_n(t),\mathbf N_t^0,H_t).
+ \label{eq:obs}
+\end{equation}
+Here $\chi_n(t)=\mathbf1\{t<T_n\}$, $\mathcal N_n(t)$ summarizes nearby UAVs, and $\mathbf N_t^0$ lists station loads. Each entry of $\mathcal C_n(t)$ gives a feasibility flag, normalized remaining graph distance to the goal, and the two scores in~\eqref{eq:score} for a candidate move.
+
+\begin{figure}[t]
+\centering
+\draftpanel{counterfactual_training.pdf}{26mm}{Shared actor and joint safety check\\[4pt]Observed return and alternative one-step transitions\\[4pt]Map lookup, centralized critic and per-UAV advantages}
+\caption{Map-aided counterfactual credit assignment in MAPPO.}
+\label{fig:cf}
+\end{figure}
+The actor masks infeasible moves and downweights detours that exceed the allowance determined by slack $S_t$, the time left after reserving the continuation. A coordinator checks the joint proposals against~\eqref{eq:safe} and deadline feasibility before execution. If no admissible replacement preserves a safe continuation, the UAVs take the next reserved step. The executed endpoints determine the next state and the shared reward
+\begin{equation}
+ r_t=-\frac1U\sum_{n=1}^U\chi_n(t)[1+\lambda(1-s_n(t))].
+ \label{eq:reward}
+\end{equation}
+With unit discount, summing~\eqref{eq:reward} gives $-J$. The buffer retains sampled proposals and their probabilities even if coordination changes the executed move.
+
+Figure~\ref{fig:cf} shows why the map is useful beyond action selection. To evaluate a move $b$ for UAV $n$, we restore $x_t$, replace only its proposal, and run the same coordinator with the other proposals fixed. We retrieve the gains and PEBs at the resulting endpoints, recompute all loads, and obtain reward $r_t^{n,b}$ and state $x_{t+1}^{n,b}$. This captures losses imposed on teammates even when their own paths remain unchanged.
+
+Inspired by counterfactual policy gradients~\cite{coma}, we combine each modeled one-step reward with the old centralized critic $V_{\phi^-}$, taking zero terminal value. For admissible proposals $\mathcal B_n(x_t)$ and sampling policy $\pi^-$, we use
+\begin{equation}
+\begin{aligned}
+ \widetilde Q_{n,t}(b)&=r_t^{n,b}+\gamma V_{\phi^-}(x_{t+1}^{n,b}),\\
+ B_{n,t}&=\sum_{b\in\mathcal B_n(x_t)}
+ \pi^-(b\mid o_n(t),S_t)\widetilde Q_{n,t}(b),\\
+ \widehat A_{n,t}^{\rm CF}&=\widehat G_t-B_{n,t}.
+\end{aligned}\label{eq:cf}
+\end{equation}
+The target $\widehat G_t$ comes from generalized advantage estimation on the observed rollout. Conditional on the state and teammates' proposals, $B_{n,t}$ is independent of the sampled proposal of UAV $n$. Hence its expected contribution to the unclipped score-function gradient is zero. Reusing the observed branch requires at most $1+26U$ joint transitions per decision. Only training evaluates these alternatives.
+
+\begin{algorithm}[t]
+\caption{Map-CF-MAPPO training}\label{alg:cf}
+\footnotesize
+\begin{algorithmic}[1]
+\REQUIRE Service map, admissible graph, missions, training budget.
+\ENSURE Shared proposal policy $\pi_\theta$.
+\STATE Initialize actor $\theta$ and centralized critic $\phi$.
+\REPEAT
+\STATE Save $\pi^-,V_{\phi^-}$ and start a rollout buffer.
+\FOR{each decision in the rollout}
+\STATE Query~\eqref{eq:preview}--\eqref{eq:score} and sample masked proposals from $\pi^-$.
+\STATE Coordinate moves and record proposals, probabilities, reward~\eqref{eq:reward} and transition.
+\STATE Replay unilateral alternatives from $x_t$ to compute $B_{n,t}$.
+\STATE Reset completed missions as needed.
+\ENDFOR
+\STATE Compute $\widehat G_t$ and per-UAV advantages via~\eqref{eq:cf}.
+\STATE Update $\theta$ by clipped PPO and fit $V_\phi$ to $\widehat G_t$.
+\UNTIL{the training budget is exhausted}
+\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:cf} uses the per-UAV advantages in the clipped policy update~\cite{yu}. A pairwise ranking term encourages the actor to prefer higher-valued alternatives. At planning time, the shared actor proposes moves from local observations and the coordinator enforces joint feasibility.
+
+\section{Simulation Results}
+We generate 108 rectangular buildings in a $600\times600$~m urban area with 50\% coverage and Rayleigh height scales of 20~m and 50~m in ordinary and high-rise districts, respectively~\cite{urban}. Three UAVs fly at 60--120~m on a 5~m grid with $v_{\max}=5$~m/s and $d_{\min}=10$~m. The four intervals last 0.1, 2, 0.02, and 0.88~s. Twelve stations transmit at 41~dBm on a 2~GHz carrier with 10~MHz bandwidth. We use a 9~dB noise figure, $P_{\rm acc}=-90$~dBm, $\kappa_{\rm PRS}=0.03146$~m$^2$, and $s_m=20$~ns~\cite{sync}. For rates in Mbit/s, $a_C=0.3882$ and $a_L=59.09$~m. Joint compliance requires both $R_n\ge1$~Mbit/s and $L_n\le50$~m in the same active UAV-cycle. Unless varied, $w_C=w_L=0.5$ and $\lambda=1$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.445\textwidth]{fig1_trajectories.pdf}\hfill
+\includegraphics[width=.548\textwidth]{fig2_along_route_service.pdf}
+\caption{Urban crossing mission. Left, joint trajectories and altitude profiles. Right, per-UAV downlink rate and 3D PEB over mission time. Dashed horizontal lines indicate service requirements.}
+\label{fig:main}
+\end{figure*}
+The actor and critic each use two 64-unit ReLU layers and Adam with learning rate $5\times10^{-4}$. We use a trace parameter of 0.95, a clipping ratio of 0.2, and a ranking weight of 0.5. The main policy uses seed 0 and 15 updates (61,440 joint steps). Reported routes include preflight refinement of one UAV at a time with teammates' routes fixed. At each proposed revision, we recompute station associations and interference along the joint route. A final pass accepts a reduction in the 95th percentile of finite PEB subject to at most 5\% extra distance per UAV, 2\% rate loss, and 2\% extra cost at fixed makespan.
+
+Geometric greedy selects the shortest remaining route. We adapt MURM-A*~\cite{chai}, denoted MURM, to use~\eqref{eq:weight} in prioritized space--time search. MURM reserves the vertices and edges of previously planned routes and treats unplanned UAVs as hovering when estimating service. For the crossing case, we also rerun MURM with a penalty on large PEBs and retain the best admissible candidate under the same relative budgets. All planners share endpoints, the screened graph, and safety constraints. In Fig.~\ref{fig:main}, all three complete the crossing in 133 cycles with full compliance. For UAV~2 near 200--250~s, the proposed route avoids several rate dips and PEB peaks seen on the MURM route. In the order greedy, MURM, and Map-CF-MAPPO, mean rates are 6.09, 7.48, and 8.08~Mbit/s, and mean PEBs are 22.27, 21.42, and 21.09~m. The respective path lengths of 693.3, 864.4, and 877.6~m per UAV show the distance cost of pursuing better service.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ablation_service_metrics.pdf}
+\caption{Map assistance on the unscreened graph. Mean PEB excludes unavailable fixes, which count as failures for joint compliance.}
+\label{fig:ablate}
+\end{figure}
+We remove service screening for both groups to expose weak-coverage regions. Figure~\ref{fig:ablate} compares two paired training seeds on five held-out missions in three layouts and separately shows two crossing missions. Both groups train from scratch with the same geometric action masks, team reward, and counterfactual updates. The control sets candidate service features to zero and executes the coordinated actor routes directly. The full planner uses the candidate scores and two rounds of preflight refinement. This comparison measures the combined effect of service previews and route refinement. On the five missions, joint compliance rises from 79.65\% to 98.37\%, unavailable localization samples fall from 18.25\% to 0.94\%, and the mean longest localization outage falls from 66 to 6.5~s. These availability measures account for missing fixes excluded from finite mean PEB.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.94\linewidth]{marl_training_service_calibrated.pdf}
+\caption{Training returns of four map-aided MARL configurations. The inset shows the final 80 episodes.}
+\label{fig:learn}
+\end{figure}
+Figure~\ref{fig:learn} compares Map-CF-MAPPO, centralized-critic MAPPO, monotonic value factorization (QMIX)~\cite{qmix}, and independent PPO (IPPO) with local critics. Each uses the map, six training missions, 640 episodes, seed 0, and $\lambda=3$ without service screening or navigation bias. The proposed configuration also uses trajectory demonstrations and a sampling temperature schedule. Mean raw returns over the last 80 episodes are $-89.84$, $-90.66$, $-93.11$, and $-98.64$, respectively. The trailing 80-episode mean first reaches $-100$ at episode 304 for our configuration and 416 for MAPPO. This single run indicates earlier attainment of a common return level. The small final gap and different training aids limit attribution to counterfactual credit alone.
+
+\begin{table}[t]
+\caption{Performance on 24 Missions in Six Unseen Layouts}
+\label{tab:transfer}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\hline
+Metric & Greedy & MURM & Map-CF-MAPPO\\\hline
+Mean downlink rate (Mbit/s) & 6.56 & 8.05 & 8.55\\
+Mean 3D PEB (m) & 21.60 & 19.88 & 19.37\\
+Mean team cost $J$ & 102.13 & 96.20 & 94.65\\
+Mean path per UAV (m) & 484.87 & 611.12 & 612.11\\
+Minimum separation (m) & 10.61 & 10.25 & 10.25\\
+Joint compliance (\%) & 100 & 100 & 100\\
+Completed missions & 24/24 & 24/24 & 24/24\\\hline
+\end{tabular*}
+\end{table}
+For layout transfer, we fix the main policy and rebuild the map and planning graph for each unseen city. Table~\ref{tab:transfer} covers four missions per layout. We average service over active UAV-cycles within a mission, then weight missions and layouts equally. The separation row gives the minimum over all flight segments. All planners complete every mission with full compliance on the screened graph. Relative to MURM, Map-CF-MAPPO increases mean rate by 6.22\%, reduces mean PEB by 2.56\%, and lowers cost by 1.62\% with a 0.16\% increase in distance. It achieves higher rate on all 24 missions and lower mean PEB on 23. The paired results describe variation across missions with a fixed training seed.
+
+% Vector panels from archived plots. Trim order: left bottom right top (bp).
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.50\textwidth,trim=124 266 124 0,clip]{fleet_size_comparison.pdf}\par
+\begin{tabular}{@{}cc@{}}
+\includegraphics[height=36mm,trim=10 30 184 3,clip]{service_weight_sensitivity.pdf}&
+\includegraphics[height=36mm,trim=197 30 185 28,clip]{sync_residual_sensitivity.pdf}\\
+\footnotesize (a) Communication weight $w_C$ &\footnotesize (b) Synchronization residual RMS (ns)\\[5pt]
+\includegraphics[height=36mm,trim=30 6 256 147,clip]{fleet_size_comparison.pdf}&
+\includegraphics[height=36mm,trim=265 9 4 155,clip]{station_count_layout4_task3.pdf}
+\end{tabular}
+\caption{Sensitivity and scalability. (a) Rate and mean PEB of Map-CF-MAPPO on six missions. (b) Positioning compliance on 24 fixed-route missions. (c) Planning time on four missions. (d) Joint compliance in one deployment case. The legend applies to (b)--(d).}
+\label{fig:scale}
+\end{figure*}
+Figure~\ref{fig:scale}(a) varies $w_C$ from 0 to 1 in steps of 0.25, retraining for 8,192 joint steps per setting. On six missions across three layouts, rate rises from 5.23 to 8.53~Mbit/s while PEB increases from 16.53 to 21.63~m. The endpoints retain both map features and the same screening rules. Increasing $w_C$ from 0.75 to 1 gains only 0.27~Mbit/s at a 3.56~m PEB penalty.
+
+In Fig.~\ref{fig:scale}(b), we reevaluate the 24 fixed routes per method with larger timing residuals. At 50~ns, positioning compliance falls from 100\% to 67.23\%, 64.38\%, and 56.10\% for Map-CF-MAPPO, MURM, and greedy, respectively. At 100~ns all three fall below 0.1\%. The synchronization term in~\eqref{eq:ranging} persists even at high received power.
+
+We reuse the three-UAV policy on four missions in two layouts. Mean preflight planning time rises from 0.91 to 3.42~s as the fleet grows from two to four UAVs, compared with 2.86 to 8.65~s for MURM [Fig.~\ref{fig:scale}(c)]. Minimum separation remains at least 10.25~m for the proposed planner. Figure~\ref{fig:scale}(d) examines a selected deployment case (layout 4, mission 3) with separate training and local waypoint refinement at each station count. Joint compliance reaches 44.75\%, 85.76\%, and 89.83\% with 9, 12, and 16 stations, respectively. The smaller gain beyond 12 stations is specific to this geometry.
+
+\section{Conclusion}
+Map-CF-MAPPO separates spatial propagation information from the load induced by joint UAV motion. The map supports both candidate evaluation and counterfactual estimates of how one move affects team service. Across six unseen layouts, the full planner improves rate and mean 3D PEB over MURM at nearly equal path length. On unscreened missions, map assistance also shortens localization outages. The fixed-route tests identify station synchronization as a limiting factor even when nominal coverage is adequate.
+
+\balance
+\begin{thebibliography}{15}
+\bibitem{zeng} Y. Zeng, J. Lyu, and R. Zhang, ``Cellular-connected UAV: Potential, challenges, and promising technologies,'' \emph{IEEE Wireless Commun.}, vol. 26, no. 1, pp. 120--127, Feb. 2019.
+\bibitem{esra} O. Esrafilian \emph{et al.}, ``Three-dimensional-map-based trajectory design in UAV-aided wireless localization systems,'' \emph{IEEE Internet Things J.}, 2021, doi: 10.1109/JIOT.2020.3021611.
+\bibitem{chai} Y. Chai \emph{et al.}, ``MURM-A*: An improved A* within comprehensive path-planning scheme for cellular-connected multi-UAVs based on radio map and complex network,'' \emph{Sensors}, vol. 26, no. 3, Art. no. 965, 2026.
+\bibitem{xie} Y. Xie, L. Wang, Z. Chang, L. Xu, S. Bi, and Z. Han, ``GeoAgg-HSAC: An RL-based framework for trajectory and resource optimization in mountainous UAV integrated localization and communication networks,'' \emph{IEEE Trans. Wireless Commun.}, vol. 25, pp. 6507--6520, 2026.
+\bibitem{gao} Q. Gao \emph{et al.}, ``MARL-based UAV trajectory and beamforming optimization for ISAC system,'' \emph{IEEE Internet Things J.}, 2024, doi: 10.1109/JIOT.2024.3453195.
+\bibitem{zhang} S. Zhang and R. Zhang, ``Radio map-based 3D path planning for cellular-connected UAV,'' \emph{IEEE Trans. Wireless Commun.}, 2021, doi: 10.1109/TWC.2020.3037916.
+\bibitem{coma} J. Foerster \emph{et al.}, ``Counterfactual multi-agent policy gradients,'' in \emph{Proc. AAAI Conf. Artif. Intell.}, 2018, pp. 2974--2982.
+\bibitem{urban} A. Al-Hourani, S. Kandeepan, and A. Jamalipour, ``Modeling air-to-ground path loss for low altitude platforms in urban environments,'' in \emph{Proc. IEEE GLOBECOM}, 2014, pp. 2898--2904.
+\bibitem{av} 3GPP, ``Study on enhanced LTE support for aerial vehicles,'' TR 36.777, V15.0.0, Dec. 2017.
+\bibitem{rf} 3GPP, ``E-UTRA radio frequency (RF) system scenarios,'' TR 36.942, V18.0.0, 2024.
+\bibitem{prs} J. A. del Peral-Rosado \emph{et al.}, ``Achievable localization accuracy of the positioning reference signal of 3GPP LTE,'' in \emph{Proc. Int. Conf. Localization GNSS}, 2012, pp. 1--6.
+\bibitem{jing} X. Jing \emph{et al.}, ``ISAC from the sky: UAV trajectory design for joint communication and target localization,'' \emph{IEEE Trans. Wireless Commun.}, vol. 23, no. 10, pp. 12857--12872, Oct. 2024.
+\bibitem{yu} C. Yu \emph{et al.}, ``The surprising effectiveness of PPO in cooperative multi-agent games,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 35, 2022, pp. 24611--24624.
+\bibitem{sync} 5G Americas, ``Cellular communications in a 5G era: Appendix,'' Jan. 2022, Sec. 12.4, Fig. 46.
+\bibitem{qmix} T. Rashid \emph{et al.}, ``QMIX: Monotonic value function factorisation for deep multi-agent reinforcement learning,'' in \emph{Proc. Int. Conf. Mach. Learn.}, vol. 80, 2018, pp. 4295--4304.
+\end{thebibliography}
+\end{document}
