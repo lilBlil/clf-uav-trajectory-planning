@@ -1,8 +1,8 @@
 # 多无人机通信定位轨迹规划
 
-本项目按体素组织城市场景和通信定位服务。离线保存逐站链路增益和定位误差下界（PEB），在线结合站点负载生成候选通定指纹。
+本项目以体素为索引建立通信定位服务地图。地图离线存储逐站链路增益和名义定位误差下界（PEB），在线结合基站关联与负载生成候选通定服务特征。
 
-当前三方法结果涵盖 600×600 m 跨城交叉代表任务和 6 张留出城市布局。LCF MAPPO、MURM 和几何贪心共享任务、连续通定可行图、安全条件及服务结算。主对比当前采用种子 0 的冻结检查点。正式多种子试验和地图消融的执行规则见 [CL 仿真设计](paper/CL仿真设计.md)。
+当前三方法结果涵盖 600×600 m 跨城交叉代表任务和 6 张留出城市布局。通定地图辅助反事实 MAPPO（Map-Aided Counterfactual MAPPO，图表简称 Map-CF-MAPPO）、MURM 和几何贪心共享任务、连续通定可行图、安全条件及服务结算。主对比当前采用种子 0 的冻结检查点。正式多种子试验和地图消融的执行规则见 [CL 仿真设计](paper/CL仿真设计.md)。
 
 ## 当前基准
 
@@ -33,7 +33,7 @@ uv run --with matplotlib python -m cltraj.plot_comparison runs/city-crossing-rep
 uv run --with matplotlib python -m cltraj.plot_generalization outputs/data/generalization --output outputs/figure
 ```
 
-## 指纹地图消融归档
+## 通定服务地图消融归档
 
 多布局测试集包含 3 张留出布局的 5 项任务，按布局等权汇总。交叉任务 A、B 共用布局 1，分别包含东西向和南北向贯穿航线，单列结果。性能表使用种子 0、1 的配对回放，轨迹图展示种子 0。
 
@@ -63,7 +63,7 @@ uv run --with matplotlib python outputs/data/fleet-scale/report_fleet_scale.py
 
 ## 正式试验入口
 
-在项目根目录使用 Python 3.12 和 uv。预检和指纹质量检验依赖 NumPy，反事实 MAPPO 训练和策略评估额外依赖 PyTorch。正式主对比使用单独的训练、验证和留出任务清单，开跑前按当前物理参数重新验收起终点、连续服务和联合可达性。
+在项目根目录使用 Python 3.12 和 uv。预检和地图表征检验依赖 NumPy，反事实 MAPPO 训练和策略评估额外依赖 PyTorch。正式主对比使用单独的训练、验证和留出任务清单，开跑前按当前物理参数重新验收起终点、连续服务和联合可达性。
 
 ```powershell
 uv sync --locked --extra training
@@ -92,7 +92,7 @@ uv run --with matplotlib python -m cltraj.plot_comparison runs/cl-fingerprint-re
 |---|---|
 | [CL 整体理论架构](paper/CL整体理论架构.md) | 模型、目标、执行时序及反事实更新 |
 | [CL 仿真设计](paper/CL仿真设计.md) | 实验分组、指标、参数及执行顺序 |
-| [CL 代码调试推进表](paper/CL代码调试推进表.md) | 已验收结果、后续试验和各阶段验收产物 |
+| [CL 审稿意见回应推进](paper/CL审稿意见回应推进.md) | 逐条回复口径、已有证据及待补实验的阶段安排 |
 | [公共参数](configs/baseline.json) | 无线、定位、几何和训练取值 |
 | [CL 实验协议](configs/experiments/counterfactual_mappo.json) | 主对比、地图消融、质量检验、压力及敏感性设置 |
 | [正式试验任务](configs/experiments/counterfactual_mappo_tasks.json) | 分地图准备的训练、验证和测试任务，按当前参数预检后冻结 |
@@ -109,4 +109,4 @@ uv run --with matplotlib python -m cltraj.plot_comparison runs/cl-fingerprint-re
 | [murm_astar.py](src/cltraj/policies/murm_astar.py) | 通定代价下的时空优先级搜索 |
 | [trajectory_refinement.py](src/cltraj/policies/trajectory_refinement.py) | 时空航迹细化及高 PEB 路段优化 |
 | [study.py](src/cltraj/study.py) | 正式实验流程与配对统计 |
-| [evaluation.py](src/cltraj/evaluation.py) | 轨迹指标和指纹质量检验 |
+| [evaluation.py](src/cltraj/evaluation.py) | 轨迹指标、地图表征和服务预览检验 |

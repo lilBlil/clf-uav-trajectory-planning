@@ -8,13 +8,13 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 import numpy as np
 
-from .plot_comparison import _draw_city, plt, read_comparison
+from .plot_comparison import MAP_POLICY_LABEL, _draw_city, plt, read_comparison
 
 
 METHODS = (
     ("geodesic", "Geometric greedy", "#576b57", ":"),
     ("murm_astar", "MURM-A*", "#a84b19", "--"),
-    ("counterfactual_mappo", "LCF MAPPO", "#1b57a0", "-"),
+    ("counterfactual_mappo", MAP_POLICY_LABEL, "#1b57a0", "-"),
 )
 UAV_STYLES = (("#1b57a0", "-"), ("#a84b19", "--"), ("#087963", "-."))
 LIMIT = "#687680"

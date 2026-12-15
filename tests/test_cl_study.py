@@ -45,6 +45,24 @@ def test_snapshot_counterfactual_and_execution_match(formal_config, world):
     assert before.arrival.remaining == formal_config["training"]["episode_step_cap"]
 
 
+def test_batched_counterfactual_outcomes_match_safety_and_arrival_checks(formal_config, world):
+    env = Environment(formal_config, world)
+    observation = env.reset()
+    while not observation.terminated:
+        state = env.snapshot()
+        alternatives = np.array([(a, b) for a in np.flatnonzero(observation.action_mask[0])
+                                for b in np.flatnonzero(observation.action_mask[1])])
+        rewards, nonterminal, features = env.counterfactual_outcomes(state, alternatives)
+        branches = [env.simulate(state, actions, action_mask=observation.action_mask) for actions in alternatives]
+        expected_rows = np.flatnonzero([not branch.state.terminated for branch in branches])
+        np.testing.assert_array_equal(nonterminal, expected_rows)
+        np.testing.assert_allclose(rewards, [branch.reward for branch in branches], rtol=0, atol=1e-15)
+        if len(expected_rows):
+            np.testing.assert_array_equal(features, [env.critic_features(branches[index].state)
+                                                     for index in expected_rows])
+        observation = env.step([0, 0]).observation
+
+
 def test_complete_route_certificate_checks_arrival_horizon_and_motion(formal_config, world):
     env = Environment(formal_config, world)
     observation = env.reset()

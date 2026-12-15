@@ -1,4 +1,4 @@
-"""Render the city paths, service histories or fingerprint quality of a CL experiment."""
+"""Render city paths, service histories or map quality from a CL experiment."""
 
 import argparse
 import gzip
@@ -404,23 +404,26 @@ def metrics_plot(summary, output):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="Output directory of a CL experiment")
+    parser.add_argument("--output", type=Path, help="Optional directory for the generated figures")
     args = parser.parse_args(argv)
     _font()
     report = json.loads((args.run / "summary.json").read_text(encoding="utf-8"))
+    output = args.output or args.run
+    output.mkdir(parents=True, exist_ok=True)
     if report.get("phase") == "fingerprint-quality":
-        quality_plot(report["maps"], args.run / "fingerprint-quality.png")
+        quality_plot(report["maps"], output / "fingerprint-quality.png")
         return
     if report.get("phase") == "fingerprint-resolution":
-        resolution_plot(report, args.run / "fingerprint-resolution.png")
+        resolution_plot(report, output / "fingerprint-resolution.png")
         return
     parameters, summary, logs = read_comparison(args.run)
-    trajectory_plot(parameters, summary, logs, args.run / "trajectory-comparison-3d.png")
-    trajectory_detail(parameters, logs, args.run / "trajectory-detail.png",
+    trajectory_plot(parameters, summary, logs, output / "trajectory-comparison-3d.png")
+    trajectory_detail(parameters, logs, output / "trajectory-detail.png",
                       refined_murm=summary.get("murm_tail_selected", False))
-    service_plot(parameters, summary, logs, args.run / "service-comparison.png")
-    paper_comparison(parameters, summary, logs, args.run / "paper-comparison.png")
+    service_plot(parameters, summary, logs, output / "service-comparison.png")
+    paper_comparison(parameters, summary, logs, output / "paper-comparison.png")
     if report.get("phase") == "city-crossing":
-        metrics_plot(summary, args.run / "metrics-comparison.png")
+        metrics_plot(summary, output / "metrics-comparison.png")
 
 
 if __name__ == "__main__":

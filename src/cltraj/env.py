@@ -212,6 +212,30 @@ class Environment:
         remaining = [] if state.arrival is None else [state.arrival.remaining / self.arrival_guard.horizon]
         return np.concatenate((coords.ravel(), goals.ravel(), state.active, remaining)).astype(np.float32)
 
+    def counterfactual_outcomes(self, state, candidates):
+        """Evaluate rewards and successor Critic inputs for legal alternative actions."""
+        destinations = self._counterfactual_destinations(state, candidates)
+        return self._counterfactual_outcomes_at(state, destinations)
+
+    def _counterfactual_destinations(self, state, candidates):
+        branches = self.safety.apply_batch(state.voxels, candidates)
+        if state.arrival is None:
+            return np.stack([branch.destinations for branch in branches])
+        return self.arrival_guard.counterfactual_destinations(state.voxels, branches, state.arrival)
+
+    def _counterfactual_outcomes_at(self, state, destinations):
+        _, _, _, costs = self.evaluate_endpoints(destinations, np.broadcast_to(state.active, destinations.shape))
+        active = state.active & (self.navigation[self.rows, destinations] > 0)
+        nonterminal = np.flatnonzero(active.any(axis=-1))
+        coords = (self.geometry.positions[destinations[nonterminal]] - self.geometry.origin) / self.geometry.extent
+        goals = (self.goals - self.geometry.origin) / self.geometry.extent
+        features = [coords.reshape(len(nonterminal), self.agent_count * 3),
+                    np.broadcast_to(goals.ravel(), (len(nonterminal), goals.size)), active[nonterminal]]
+        if state.arrival is not None:
+            remaining = (state.arrival.remaining - 1) / self.arrival_guard.horizon
+            features.append(np.full((len(nonterminal), 1), remaining))
+        return -costs, nonterminal, np.concatenate(features, axis=1).astype(np.float32)
+
     def _observe(self, state):
         positions = self.geometry.positions[state.voxels]
         destinations, feasible, distance = self._action_options(state)

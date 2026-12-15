@@ -1,0 +1,20 @@
+{
+  "joint_steps": 325012,
+  "updates": 500,
+  "counterfactual_branches": 0,
+  "counterfactual_seconds": 0.0,
+  "episodes": 4000,
+  "method": "ippo",
+  "seed": 0,
+  "training_wall_seconds": 651.5716499000009,
+  "round_count": 500,
+  "training_task_episodes": {
+    "service-map-1-task-1": 667,
+    "service-map-1-task-2": 667,
+    "service-map-2-task-1": 667,
+    "service-map-2-task-2": 666,
+    "service-map-3-task-1": 667,
+    "service-map-3-task-2": 666
+  },
+  "checkpoint_sha256": "2f003a390f47605f402dbb67cfaa77c6183267114c8c33d2f0a7e5f4ef9e923c"
+}

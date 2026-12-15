@@ -1,0 +1,807 @@
+{
+  "shared_initial_route_fallback_tasks": [
+    "test-map-6-service-task-4"
+  ],
+  "methods": {
+    "counterfactual": {
+      "tasks": {
+        "test-map-1-service-task-1": {
+          "reward": -135.07571934091868,
+          "cycles": 78,
+          "rate_mbps": 4.931738752066971,
+          "finite_peb_m": 20.728638817132275,
+          "joint_service_pass_rate": 0.8715596330275229,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-2": {
+          "reward": -92.54487280313303,
+          "cycles": 63,
+          "rate_mbps": 5.575654411615877,
+          "finite_peb_m": 16.752597534149753,
+          "joint_service_pass_rate": 0.9526627218934911,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-3": {
+          "reward": -134.0729543785511,
+          "cycles": 113,
+          "rate_mbps": 7.116374106667028,
+          "finite_peb_m": 44.531259738824055,
+          "joint_service_pass_rate": 0.8401826484018264,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-4": {
+          "reward": -109.87980143035095,
+          "cycles": 100,
+          "rate_mbps": 7.830001356573116,
+          "finite_peb_m": 24.922226150423366,
+          "joint_service_pass_rate": 0.9292929292929293,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-1": {
+          "reward": -87.38322566222453,
+          "cycles": 65,
+          "rate_mbps": 5.930700330752195,
+          "finite_peb_m": 17.855856425024335,
+          "joint_service_pass_rate": 0.9811320754716981,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-2": {
+          "reward": -206.10001134163846,
+          "cycles": 102,
+          "rate_mbps": 6.180355677747517,
+          "finite_peb_m": 26.591591093673433,
+          "joint_service_pass_rate": 0.6482758620689655,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-3": {
+          "reward": -135.23616848835252,
+          "cycles": 74,
+          "rate_mbps": 7.050610410652477,
+          "finite_peb_m": 124.94811321922208,
+          "joint_service_pass_rate": 0.6528497409326425,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-4": {
+          "reward": -412.69220841218134,
+          "cycles": 256,
+          "rate_mbps": 8.179502480519067,
+          "finite_peb_m": 21.167073623647248,
+          "joint_service_pass_rate": 0.8969616908850726,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-1": {
+          "reward": -104.59806582737183,
+          "cycles": 62,
+          "rate_mbps": 4.405798439292759,
+          "finite_peb_m": 19.798190474441785,
+          "joint_service_pass_rate": 0.9375,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-2": {
+          "reward": -90.42710917120225,
+          "cycles": 55,
+          "rate_mbps": 6.003043068204458,
+          "finite_peb_m": 17.51381845076812,
+          "joint_service_pass_rate": 0.7536231884057971,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-3": {
+          "reward": -245.38780768541463,
+          "cycles": 256,
+          "rate_mbps": 8.277501435301561,
+          "finite_peb_m": 26.347615287069416,
+          "joint_service_pass_rate": 0.8078817733990148,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-4": {
+          "reward": -307.51451215736313,
+          "cycles": 256,
+          "rate_mbps": 6.815667943883637,
+          "finite_peb_m": 20.301558715235203,
+          "joint_service_pass_rate": 0.8884826325411335,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-1": {
+          "reward": -121.53723864857147,
+          "cycles": 86,
+          "rate_mbps": 7.257856627793998,
+          "finite_peb_m": 22.76706960333173,
+          "joint_service_pass_rate": 0.8375634517766497,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-2": {
+          "reward": -131.84173735878719,
+          "cycles": 116,
+          "rate_mbps": 8.375878950186674,
+          "finite_peb_m": 20.118563684159355,
+          "joint_service_pass_rate": 0.7410714285714286,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-3": {
+          "reward": -192.5164810794547,
+          "cycles": 115,
+          "rate_mbps": 6.9616435355234145,
+          "finite_peb_m": 20.07950839404745,
+          "joint_service_pass_rate": 0.7357859531772575,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-4": {
+          "reward": -112.09987323014781,
+          "cycles": 107,
+          "rate_mbps": 8.791798994186976,
+          "finite_peb_m": 22.525844448186113,
+          "joint_service_pass_rate": 0.7810945273631841,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-1": {
+          "reward": -112.05988944716165,
+          "cycles": 85,
+          "rate_mbps": 7.15381666183449,
+          "finite_peb_m": 22.888472762847353,
+          "joint_service_pass_rate": 0.8969072164948454,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-2": {
+          "reward": -90.78100694441704,
+          "cycles": 49,
+          "rate_mbps": 5.857802012972298,
+          "finite_peb_m": 24.005871088321186,
+          "joint_service_pass_rate": 0.8029197080291971,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-3": {
+          "reward": -144.04339449814563,
+          "cycles": 86,
+          "rate_mbps": 5.985220027851231,
+          "finite_peb_m": 22.10012410099063,
+          "joint_service_pass_rate": 0.8810572687224669,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-4": {
+          "reward": -162.17360387963927,
+          "cycles": 90,
+          "rate_mbps": 6.0206771689150544,
+          "finite_peb_m": 23.730646249475395,
+          "joint_service_pass_rate": 0.889763779527559,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-1": {
+          "reward": -144.09564057412874,
+          "cycles": 89,
+          "rate_mbps": 6.074616667902998,
+          "finite_peb_m": 25.121125819975592,
+          "joint_service_pass_rate": 0.9396551724137931,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-2": {
+          "reward": -131.61627934969326,
+          "cycles": 83,
+          "rate_mbps": 6.900688772881446,
+          "finite_peb_m": 58.43608450433402,
+          "joint_service_pass_rate": 0.7365853658536585,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-3": {
+          "reward": -131.42714775469508,
+          "cycles": 104,
+          "rate_mbps": 7.048765252115475,
+          "finite_peb_m": 42.427512288237665,
+          "joint_service_pass_rate": 0.8623853211009175,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-4": {
+          "reward": -125.78591874507919,
+          "cycles": 97,
+          "rate_mbps": 7.69230333149366,
+          "finite_peb_m": 27.29715173706587,
+          "joint_service_pass_rate": 0.7294685990338164,
+          "all_arrived": true
+        }
+      },
+      "mean_reward": -152.5371111753593,
+      "mean_cycles": 107.79166666666667,
+      "mean_joint_service_pass_rate": 0.8331109453493695,
+      "all_arrived_tasks": 24
+    },
+    "mappo": {
+      "tasks": {
+        "test-map-1-service-task-1": {
+          "reward": -133.04387235824933,
+          "cycles": 78,
+          "rate_mbps": 4.801335579510506,
+          "finite_peb_m": 20.42790223453402,
+          "joint_service_pass_rate": 0.8672985781990521,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-2": {
+          "reward": -84.86611466294879,
+          "cycles": 63,
+          "rate_mbps": 5.836485454600304,
+          "finite_peb_m": 16.744611778013823,
+          "joint_service_pass_rate": 0.9490445859872612,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-3": {
+          "reward": -136.3400456472863,
+          "cycles": 109,
+          "rate_mbps": 5.9864158478101555,
+          "finite_peb_m": 75.17086062879719,
+          "joint_service_pass_rate": 0.8181818181818182,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-4": {
+          "reward": -108.9919539912153,
+          "cycles": 100,
+          "rate_mbps": 7.500522213228413,
+          "finite_peb_m": 23.105578716675122,
+          "joint_service_pass_rate": 0.9494949494949495,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-1": {
+          "reward": -91.54895142537325,
+          "cycles": 65,
+          "rate_mbps": 5.3712276223401405,
+          "finite_peb_m": 18.09047170568943,
+          "joint_service_pass_rate": 0.9810126582278481,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-2": {
+          "reward": -198.2192049567276,
+          "cycles": 100,
+          "rate_mbps": 6.079084450830126,
+          "finite_peb_m": 24.97923129344638,
+          "joint_service_pass_rate": 0.6066176470588235,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-3": {
+          "reward": -136.77069756794705,
+          "cycles": 68,
+          "rate_mbps": 6.708183459474734,
+          "finite_peb_m": 22.995979158834682,
+          "joint_service_pass_rate": 0.5752688172043011,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-4": {
+          "reward": -218.47549400689255,
+          "cycles": 107,
+          "rate_mbps": 6.9771479067019095,
+          "finite_peb_m": 24.14898084655889,
+          "joint_service_pass_rate": 0.458041958041958,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-1": {
+          "reward": -103.42830198413564,
+          "cycles": 62,
+          "rate_mbps": 4.196822162837053,
+          "finite_peb_m": 18.888248084724427,
+          "joint_service_pass_rate": 0.95625,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-2": {
+          "reward": -90.63583160492232,
+          "cycles": 55,
+          "rate_mbps": 5.4290711513766325,
+          "finite_peb_m": 15.675093973190567,
+          "joint_service_pass_rate": 0.7372262773722628,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-3": {
+          "reward": -161.0102250421041,
+          "cycles": 96,
+          "rate_mbps": 7.07306180551027,
+          "finite_peb_m": 22.251025400160646,
+          "joint_service_pass_rate": 0.6624472573839663,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-4": {
+          "reward": -130.90385183788342,
+          "cycles": 78,
+          "rate_mbps": 7.226091338800986,
+          "finite_peb_m": 27.020203443378026,
+          "joint_service_pass_rate": 0.6965174129353234,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-1": {
+          "reward": -126.2201090491263,
+          "cycles": 80,
+          "rate_mbps": 7.131505674067139,
+          "finite_peb_m": 22.8868752109448,
+          "joint_service_pass_rate": 0.7,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-2": {
+          "reward": -136.35493441217244,
+          "cycles": 114,
+          "rate_mbps": 8.107958679867322,
+          "finite_peb_m": 22.424617182232698,
+          "joint_service_pass_rate": 0.7387387387387387,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-3": {
+          "reward": -202.5327573748983,
+          "cycles": 113,
+          "rate_mbps": 7.432013888394986,
+          "finite_peb_m": 40.73858088624566,
+          "joint_service_pass_rate": 0.5694915254237288,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-4": {
+          "reward": -109.0746467287675,
+          "cycles": 107,
+          "rate_mbps": 8.66236660720342,
+          "finite_peb_m": 20.95859557417321,
+          "joint_service_pass_rate": 0.8153846153846154,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-1": {
+          "reward": -114.65618968365843,
+          "cycles": 85,
+          "rate_mbps": 6.77050921154976,
+          "finite_peb_m": 22.260556513308845,
+          "joint_service_pass_rate": 0.8917525773195877,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-2": {
+          "reward": -91.36459368151685,
+          "cycles": 52,
+          "rate_mbps": 5.773124635100052,
+          "finite_peb_m": 24.91327512355148,
+          "joint_service_pass_rate": 0.8741258741258742,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-3": {
+          "reward": -149.35636982081104,
+          "cycles": 86,
+          "rate_mbps": 5.720459449621288,
+          "finite_peb_m": 21.862557453629336,
+          "joint_service_pass_rate": 0.8502202643171806,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-4": {
+          "reward": -158.8674951241923,
+          "cycles": 90,
+          "rate_mbps": 5.8808478047960095,
+          "finite_peb_m": 23.041602625990173,
+          "joint_service_pass_rate": 0.9251968503937008,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-1": {
+          "reward": -141.36893373271784,
+          "cycles": 83,
+          "rate_mbps": 6.139596065680691,
+          "finite_peb_m": 734.2952730949593,
+          "joint_service_pass_rate": 0.9013452914798207,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-2": {
+          "reward": -141.6294657741218,
+          "cycles": 83,
+          "rate_mbps": 6.611414252375387,
+          "finite_peb_m": 102.3773965909567,
+          "joint_service_pass_rate": 0.5634517766497462,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-3": {
+          "reward": -127.69559406308932,
+          "cycles": 105,
+          "rate_mbps": 7.234423951707602,
+          "finite_peb_m": 44.52359675895041,
+          "joint_service_pass_rate": 0.8669724770642202,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-4": {
+          "reward": -123.700149897552,
+          "cycles": 97,
+          "rate_mbps": 7.850705429854149,
+          "finite_peb_m": 39.418507609337375,
+          "joint_service_pass_rate": 0.7,
+          "all_arrived": true
+        }
+      },
+      "mean_reward": -134.04399101784625,
+      "mean_cycles": 86.5,
+      "mean_joint_service_pass_rate": 0.7772534146243657,
+      "all_arrived_tasks": 24
+    },
+    "qmix": {
+      "tasks": {
+        "test-map-1-service-task-1": {
+          "reward": -199.0999084720234,
+          "cycles": 198,
+          "rate_mbps": 7.476589487271615,
+          "finite_peb_m": 16.535507092802185,
+          "joint_service_pass_rate": 0.9138381201044387,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-2": {
+          "reward": -95.38069090981745,
+          "cycles": 63,
+          "rate_mbps": 5.351260740026308,
+          "finite_peb_m": 16.287766276072492,
+          "joint_service_pass_rate": 0.9710982658959537,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-3": {
+          "reward": -273.3287525432336,
+          "cycles": 256,
+          "rate_mbps": 8.03896199442539,
+          "finite_peb_m": 28.77929776546882,
+          "joint_service_pass_rate": 0.7043879907621247,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-4": {
+          "reward": -197.48791925880073,
+          "cycles": 256,
+          "rate_mbps": 8.28375128595718,
+          "finite_peb_m": 22.49982416142869,
+          "joint_service_pass_rate": 0.9237057220708447,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-1": {
+          "reward": -91.55156066298427,
+          "cycles": 65,
+          "rate_mbps": 5.531164349865258,
+          "finite_peb_m": 18.4446352642305,
+          "joint_service_pass_rate": 0.9873417721518988,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-2": {
+          "reward": -278.79545092575427,
+          "cycles": 255,
+          "rate_mbps": 7.704551744107471,
+          "finite_peb_m": 54.99953862893284,
+          "joint_service_pass_rate": 0.7258426966292135,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-3": {
+          "reward": -201.8561225994412,
+          "cycles": 95,
+          "rate_mbps": 6.543425108475208,
+          "finite_peb_m": 21.717014871779604,
+          "joint_service_pass_rate": 0.579136690647482,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-4": {
+          "reward": -248.9213584832005,
+          "cycles": 198,
+          "rate_mbps": 8.637831962833856,
+          "finite_peb_m": 25.667459778242865,
+          "joint_service_pass_rate": 0.6411609498680739,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-1": {
+          "reward": -112.4506393477123,
+          "cycles": 64,
+          "rate_mbps": 4.656566143848249,
+          "finite_peb_m": 18.316726556952013,
+          "joint_service_pass_rate": 0.863905325443787,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-2": {
+          "reward": -105.16725590377423,
+          "cycles": 85,
+          "rate_mbps": 7.354969669981345,
+          "finite_peb_m": 17.93197730713394,
+          "joint_service_pass_rate": 0.9807692307692307,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-3": {
+          "reward": -280.48380277383194,
+          "cycles": 256,
+          "rate_mbps": 7.409684212016812,
+          "finite_peb_m": 23.693305550780956,
+          "joint_service_pass_rate": 0.8013392857142857,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-4": {
+          "reward": -255.27483578094927,
+          "cycles": 256,
+          "rate_mbps": 7.552298912671714,
+          "finite_peb_m": 19.810822576722156,
+          "joint_service_pass_rate": 0.8004587155963303,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-1": {
+          "reward": -219.41197638789694,
+          "cycles": 256,
+          "rate_mbps": 7.720520900383638,
+          "finite_peb_m": 21.145727704328227,
+          "joint_service_pass_rate": 0.8350515463917526,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-2": {
+          "reward": -211.58793891295937,
+          "cycles": 256,
+          "rate_mbps": 9.167778752553811,
+          "finite_peb_m": 19.011537683689006,
+          "joint_service_pass_rate": 0.8061224489795918,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-3": {
+          "reward": -348.29868271994974,
+          "cycles": 256,
+          "rate_mbps": 8.32005919142097,
+          "finite_peb_m": 19.041036816389248,
+          "joint_service_pass_rate": 0.7970540098199672,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-4": {
+          "reward": -235.10173166082546,
+          "cycles": 256,
+          "rate_mbps": 9.892033415240732,
+          "finite_peb_m": 18.120345344611007,
+          "joint_service_pass_rate": 0.9385796545105566,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-1": {
+          "reward": -265.41441386852017,
+          "cycles": 256,
+          "rate_mbps": 6.765165000599356,
+          "finite_peb_m": 22.392235555127773,
+          "joint_service_pass_rate": 0.9568965517241379,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-2": {
+          "reward": -181.6616682427723,
+          "cycles": 236,
+          "rate_mbps": 8.812161512128133,
+          "finite_peb_m": 21.947264599995457,
+          "joint_service_pass_rate": 1.0,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-3": {
+          "reward": -238.4750465486187,
+          "cycles": 255,
+          "rate_mbps": 7.317414114190363,
+          "finite_peb_m": 20.57355086666452,
+          "joint_service_pass_rate": 0.9578454332552693,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-4": {
+          "reward": -304.16866942116616,
+          "cycles": 256,
+          "rate_mbps": 7.6817784283361625,
+          "finite_peb_m": 21.512515632005034,
+          "joint_service_pass_rate": 0.9154676258992805,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-1": {
+          "reward": -248.4847590207973,
+          "cycles": 256,
+          "rate_mbps": 7.529911757412562,
+          "finite_peb_m": 22.386518711970975,
+          "joint_service_pass_rate": 0.9554140127388535,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-2": {
+          "reward": -305.18565235866265,
+          "cycles": 256,
+          "rate_mbps": 8.293919685908731,
+          "finite_peb_m": 18.976929018253458,
+          "joint_service_pass_rate": 0.853309481216458,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-3": {
+          "reward": -359.7495488407873,
+          "cycles": 256,
+          "rate_mbps": 6.876981173177401,
+          "finite_peb_m": 23.041465680246397,
+          "joint_service_pass_rate": 0.9722222222222222,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-4": {
+          "reward": -335.09489960277614,
+          "cycles": 256,
+          "rate_mbps": 7.582580732221407,
+          "finite_peb_m": 52.851364393751055,
+          "joint_service_pass_rate": 0.8413547237076648,
+          "all_arrived": true
+        }
+      },
+      "mean_reward": -233.01805355196896,
+      "mean_cycles": 212.41666666666666,
+      "mean_joint_service_pass_rate": 0.863429269838309,
+      "all_arrived_tasks": 24
+    },
+    "ippo": {
+      "tasks": {
+        "test-map-1-service-task-1": {
+          "reward": -133.78010209224814,
+          "cycles": 78,
+          "rate_mbps": 4.864295632412868,
+          "finite_peb_m": 20.844125266564124,
+          "joint_service_pass_rate": 0.8720379146919431,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-2": {
+          "reward": -85.80677431805407,
+          "cycles": 63,
+          "rate_mbps": 5.673277310733254,
+          "finite_peb_m": 16.652959026470587,
+          "joint_service_pass_rate": 0.9490445859872612,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-3": {
+          "reward": -132.2456239903009,
+          "cycles": 109,
+          "rate_mbps": 6.510148766479907,
+          "finite_peb_m": 35.04378700354964,
+          "joint_service_pass_rate": 0.8038277511961722,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-4": {
+          "reward": -115.80371636971907,
+          "cycles": 100,
+          "rate_mbps": 7.734231204831314,
+          "finite_peb_m": 21.367559113875412,
+          "joint_service_pass_rate": 0.7878787878787878,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-1": {
+          "reward": -98.74565311238402,
+          "cycles": 65,
+          "rate_mbps": 5.236649981408548,
+          "finite_peb_m": 19.816396139763526,
+          "joint_service_pass_rate": 0.9367088607594937,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-2": {
+          "reward": -198.99040729363782,
+          "cycles": 100,
+          "rate_mbps": 6.678706078605494,
+          "finite_peb_m": 29.5587714134947,
+          "joint_service_pass_rate": 0.5404411764705882,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-3": {
+          "reward": -133.25813296949005,
+          "cycles": 68,
+          "rate_mbps": 6.851578295811562,
+          "finite_peb_m": 25.088620758657346,
+          "joint_service_pass_rate": 0.6290322580645161,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-4": {
+          "reward": -228.22785856407185,
+          "cycles": 107,
+          "rate_mbps": 6.5770562663570304,
+          "finite_peb_m": 26.71810507747516,
+          "joint_service_pass_rate": 0.40559440559440557,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-1": {
+          "reward": -107.2290433795345,
+          "cycles": 62,
+          "rate_mbps": 4.225107009542586,
+          "finite_peb_m": 20.430380335683243,
+          "joint_service_pass_rate": 0.88125,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-2": {
+          "reward": -92.41800131818484,
+          "cycles": 55,
+          "rate_mbps": 5.294387346606499,
+          "finite_peb_m": 16.081856692441512,
+          "joint_service_pass_rate": 0.7445255474452555,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-3": {
+          "reward": -172.68234002478422,
+          "cycles": 96,
+          "rate_mbps": 6.694292107795364,
+          "finite_peb_m": 30.617272937434212,
+          "joint_service_pass_rate": 0.6218487394957983,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-4": {
+          "reward": -133.8014653851476,
+          "cycles": 78,
+          "rate_mbps": 6.863667408550754,
+          "finite_peb_m": 27.442519323951476,
+          "joint_service_pass_rate": 0.6766169154228856,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-1": {
+          "reward": -129.4113456210652,
+          "cycles": 80,
+          "rate_mbps": 6.742656560140057,
+          "finite_peb_m": 24.106282658516868,
+          "joint_service_pass_rate": 0.6825396825396826,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-2": {
+          "reward": -140.5089282531539,
+          "cycles": 114,
+          "rate_mbps": 8.268922358862211,
+          "finite_peb_m": 21.224679534493248,
+          "joint_service_pass_rate": 0.6334841628959276,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-3": {
+          "reward": -202.73963959397187,
+          "cycles": 113,
+          "rate_mbps": 7.64848988757103,
+          "finite_peb_m": 21.671235432583178,
+          "joint_service_pass_rate": 0.5491525423728814,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-4": {
+          "reward": -119.12051070043009,
+          "cycles": 107,
+          "rate_mbps": 8.717606791300073,
+          "finite_peb_m": 22.41617827684076,
+          "joint_service_pass_rate": 0.676923076923077,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-1": {
+          "reward": -117.13241783333198,
+          "cycles": 85,
+          "rate_mbps": 6.623763071398366,
+          "finite_peb_m": 31.057918569901975,
+          "joint_service_pass_rate": 0.8762886597938144,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-2": {
+          "reward": -89.84840496330575,
+          "cycles": 49,
+          "rate_mbps": 5.51912112202069,
+          "finite_peb_m": 24.283264300920763,
+          "joint_service_pass_rate": 0.8686131386861314,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-3": {
+          "reward": -148.14085192953732,
+          "cycles": 86,
+          "rate_mbps": 5.041535527656857,
+          "finite_peb_m": 20.558631376692546,
+          "joint_service_pass_rate": 0.8761061946902655,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-4": {
+          "reward": -158.17137297997536,
+          "cycles": 90,
+          "rate_mbps": 5.8152135084218175,
+          "finite_peb_m": 25.22565303291084,
+          "joint_service_pass_rate": 0.9251968503937008,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-1": {
+          "reward": -148.67859565994132,
+          "cycles": 83,
+          "rate_mbps": 5.9367917520687294,
+          "finite_peb_m": 769.4834121439509,
+          "joint_service_pass_rate": 0.8609865470852018,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-2": {
+          "reward": -141.23011808994232,
+          "cycles": 83,
+          "rate_mbps": 6.654933204388168,
+          "finite_peb_m": 103.00942544603322,
+          "joint_service_pass_rate": 0.5532994923857868,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-3": {
+          "reward": -131.61945370024517,
+          "cycles": 104,
+          "rate_mbps": 7.1935857109834345,
+          "finite_peb_m": 44.436537747232094,
+          "joint_service_pass_rate": 0.8387096774193549,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-4": {
+          "reward": -131.6083923029789,
+          "cycles": 97,
+          "rate_mbps": 7.241433229769455,
+          "finite_peb_m": 125.48338140776085,
+          "joint_service_pass_rate": 0.66,
+          "all_arrived": true
+        }
+      },
+      "mean_reward": -137.13329793522652,
+      "mean_cycles": 86.33333333333333,
+      "mean_joint_service_pass_rate": 0.7437544570080388,
+      "all_arrived_tasks": 24
+    }
+  }
+}

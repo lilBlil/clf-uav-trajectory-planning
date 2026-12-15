@@ -1,0 +1,548 @@
+{
+  "20": {
+    "counterfactual_mappo": {
+      "by_layout": {
+        "test-map-1": {
+          "peb_p95_m": 27.719882580229914,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 843
+        },
+        "test-map-2": {
+          "peb_p95_m": 29.51093523670748,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 1374
+        },
+        "test-map-3": {
+          "peb_p95_m": 30.74207719450195,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 870
+        },
+        "test-map-4": {
+          "peb_p95_m": 37.43443733973642,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 1047
+        },
+        "test-map-5": {
+          "peb_p95_m": 32.983680183716785,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 830
+        },
+        "test-map-6": {
+          "peb_p95_m": 31.553233156281273,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 960
+        }
+      },
+      "equal_layout_mean": {
+        "peb_p95_m": 31.657374281862303,
+        "peb_service_pass_rate": 1.0,
+        "joint_service_pass_rate": 1.0,
+        "longest_peb_outage_s": 0.0,
+        "worst_peb_outage_s": 0.0,
+        "samples": 5924
+      }
+    },
+    "murm_astar": {
+      "by_layout": {
+        "test-map-1": {
+          "peb_p95_m": 29.412907757561804,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 842
+        },
+        "test-map-2": {
+          "peb_p95_m": 32.28735677011531,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 1373
+        },
+        "test-map-3": {
+          "peb_p95_m": 33.488532859410746,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 869
+        },
+        "test-map-4": {
+          "peb_p95_m": 38.25060675394853,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 1046
+        },
+        "test-map-5": {
+          "peb_p95_m": 33.82557147318733,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 830
+        },
+        "test-map-6": {
+          "peb_p95_m": 34.96410250547355,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 957
+        }
+      },
+      "equal_layout_mean": {
+        "peb_p95_m": 33.704846353282875,
+        "peb_service_pass_rate": 1.0,
+        "joint_service_pass_rate": 1.0,
+        "longest_peb_outage_s": 0.0,
+        "worst_peb_outage_s": 0.0,
+        "samples": 5917
+      }
+    },
+    "geodesic": {
+      "by_layout": {
+        "test-map-1": {
+          "peb_p95_m": 33.23100078847307,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 843
+        },
+        "test-map-2": {
+          "peb_p95_m": 41.67894727012644,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 1374
+        },
+        "test-map-3": {
+          "peb_p95_m": 36.19167791894173,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 877
+        },
+        "test-map-4": {
+          "peb_p95_m": 39.735153459228286,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 1049
+        },
+        "test-map-5": {
+          "peb_p95_m": 39.77087120114675,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 831
+        },
+        "test-map-6": {
+          "peb_p95_m": 39.22510852989258,
+          "peb_service_pass_rate": 1.0,
+          "joint_service_pass_rate": 1.0,
+          "longest_peb_outage_s": 0.0,
+          "worst_peb_outage_s": 0.0,
+          "samples": 959
+        }
+      },
+      "equal_layout_mean": {
+        "peb_p95_m": 38.30545986130147,
+        "peb_service_pass_rate": 1.0,
+        "joint_service_pass_rate": 1.0,
+        "longest_peb_outage_s": 0.0,
+        "worst_peb_outage_s": 0.0,
+        "samples": 5933
+      }
+    }
+  },
+  "50": {
+    "counterfactual_mappo": {
+      "by_layout": {
+        "test-map-1": {
+          "peb_p95_m": 69.29946736426498,
+          "peb_service_pass_rate": 0.7860264060372041,
+          "joint_service_pass_rate": 0.7860264060372041,
+          "longest_peb_outage_s": 58.5,
+          "worst_peb_outage_s": 90.0,
+          "samples": 843
+        },
+        "test-map-2": {
+          "peb_p95_m": 73.77631598689051,
+          "peb_service_pass_rate": 0.5441311577184704,
+          "joint_service_pass_rate": 0.5441311577184704,
+          "longest_peb_outage_s": 93.0,
+          "worst_peb_outage_s": 123.0,
+          "samples": 1374
+        },
+        "test-map-3": {
+          "peb_p95_m": 76.85484169694925,
+          "peb_service_pass_rate": 0.6815923943230193,
+          "joint_service_pass_rate": 0.6815923943230193,
+          "longest_peb_outage_s": 67.5,
+          "worst_peb_outage_s": 105.0,
+          "samples": 870
+        },
+        "test-map-4": {
+          "peb_p95_m": 93.58550860932138,
+          "peb_service_pass_rate": 0.6578967675555174,
+          "joint_service_pass_rate": 0.6578967675555174,
+          "longest_peb_outage_s": 66.0,
+          "worst_peb_outage_s": 72.0,
+          "samples": 1047
+        },
+        "test-map-5": {
+          "peb_p95_m": 82.45831549974892,
+          "peb_service_pass_rate": 0.6229341447320348,
+          "joint_service_pass_rate": 0.6229341447320348,
+          "longest_peb_outage_s": 84.75,
+          "worst_peb_outage_s": 105.0,
+          "samples": 830
+        },
+        "test-map-6": {
+          "peb_p95_m": 78.88295258934144,
+          "peb_service_pass_rate": 0.7409813380003494,
+          "joint_service_pass_rate": 0.7409813380003494,
+          "longest_peb_outage_s": 48.75,
+          "worst_peb_outage_s": 75.0,
+          "samples": 960
+        }
+      },
+      "equal_layout_mean": {
+        "peb_p95_m": 79.14290029108608,
+        "peb_service_pass_rate": 0.6722603680610992,
+        "joint_service_pass_rate": 0.6722603680610992,
+        "longest_peb_outage_s": 69.75,
+        "worst_peb_outage_s": 123.0,
+        "samples": 5924
+      }
+    },
+    "murm_astar": {
+      "by_layout": {
+        "test-map-1": {
+          "peb_p95_m": 73.53216628380105,
+          "peb_service_pass_rate": 0.744842411689778,
+          "joint_service_pass_rate": 0.744842411689778,
+          "longest_peb_outage_s": 65.25,
+          "worst_peb_outage_s": 105.0,
+          "samples": 842
+        },
+        "test-map-2": {
+          "peb_p95_m": 80.71823278021873,
+          "peb_service_pass_rate": 0.5294403835537292,
+          "joint_service_pass_rate": 0.5294403835537292,
+          "longest_peb_outage_s": 98.25,
+          "worst_peb_outage_s": 138.0,
+          "samples": 1373
+        },
+        "test-map-3": {
+          "peb_p95_m": 83.72111448929746,
+          "peb_service_pass_rate": 0.6673386084932942,
+          "joint_service_pass_rate": 0.6673386084932942,
+          "longest_peb_outage_s": 66.0,
+          "worst_peb_outage_s": 105.0,
+          "samples": 869
+        },
+        "test-map-4": {
+          "peb_p95_m": 95.625936588734,
+          "peb_service_pass_rate": 0.6486503239284933,
+          "joint_service_pass_rate": 0.6486503239284933,
+          "longest_peb_outage_s": 69.75,
+          "worst_peb_outage_s": 75.0,
+          "samples": 1046
+        },
+        "test-map-5": {
+          "peb_p95_m": 84.56300363159721,
+          "peb_service_pass_rate": 0.5827675506019699,
+          "joint_service_pass_rate": 0.5827675506019699,
+          "longest_peb_outage_s": 99.0,
+          "worst_peb_outage_s": 159.0,
+          "samples": 830
+        },
+        "test-map-6": {
+          "peb_p95_m": 87.41001214680743,
+          "peb_service_pass_rate": 0.6895922605327268,
+          "joint_service_pass_rate": 0.6895922605327268,
+          "longest_peb_outage_s": 60.0,
+          "worst_peb_outage_s": 84.0,
+          "samples": 957
+        }
+      },
+      "equal_layout_mean": {
+        "peb_p95_m": 84.26174432007598,
+        "peb_service_pass_rate": 0.6437719231333319,
+        "joint_service_pass_rate": 0.6437719231333319,
+        "longest_peb_outage_s": 76.375,
+        "worst_peb_outage_s": 159.0,
+        "samples": 5917
+      }
+    },
+    "geodesic": {
+      "by_layout": {
+        "test-map-1": {
+          "peb_p95_m": 83.0774197834715,
+          "peb_service_pass_rate": 0.6855356913161856,
+          "joint_service_pass_rate": 0.6855356913161856,
+          "longest_peb_outage_s": 68.25,
+          "worst_peb_outage_s": 102.0,
+          "samples": 843
+        },
+        "test-map-2": {
+          "peb_p95_m": 104.19661216815004,
+          "peb_service_pass_rate": 0.4324138383479027,
+          "joint_service_pass_rate": 0.4324138383479027,
+          "longest_peb_outage_s": 111.0,
+          "worst_peb_outage_s": 123.0,
+          "samples": 1374
+        },
+        "test-map-3": {
+          "peb_p95_m": 90.47911012169165,
+          "peb_service_pass_rate": 0.5551855538094947,
+          "joint_service_pass_rate": 0.5551855538094947,
+          "longest_peb_outage_s": 89.25,
+          "worst_peb_outage_s": 108.0,
+          "samples": 877
+        },
+        "test-map-4": {
+          "peb_p95_m": 99.33766176946055,
+          "peb_service_pass_rate": 0.5906342202216601,
+          "joint_service_pass_rate": 0.5906342202216601,
+          "longest_peb_outage_s": 101.25,
+          "worst_peb_outage_s": 159.0,
+          "samples": 1049
+        },
+        "test-map-5": {
+          "peb_p95_m": 99.42664142208858,
+          "peb_service_pass_rate": 0.5268952892646621,
+          "joint_service_pass_rate": 0.5268952892646621,
+          "longest_peb_outage_s": 78.75,
+          "worst_peb_outage_s": 102.0,
+          "samples": 831
+        },
+        "test-map-6": {
+          "peb_p95_m": 98.06232716973139,
+          "peb_service_pass_rate": 0.5750907546182644,
+          "joint_service_pass_rate": 0.5750907546182644,
+          "longest_peb_outage_s": 57.75,
+          "worst_peb_outage_s": 75.0,
+          "samples": 959
+        }
+      },
+      "equal_layout_mean": {
+        "peb_p95_m": 95.76329540576562,
+        "peb_service_pass_rate": 0.5609592245963616,
+        "joint_service_pass_rate": 0.5609592245963616,
+        "longest_peb_outage_s": 84.375,
+        "worst_peb_outage_s": 159.0,
+        "samples": 5933
+      }
+    }
+  },
+  "100": {
+    "counterfactual_mappo": {
+      "by_layout": {
+        "test-map-1": {
+          "peb_p95_m": 138.59886641725183,
+          "peb_service_pass_rate": 0.002403846153846154,
+          "joint_service_pass_rate": 0.002403846153846154,
+          "longest_peb_outage_s": 279.0,
+          "worst_peb_outage_s": 456.0,
+          "samples": 843
+        },
+        "test-map-2": {
+          "peb_p95_m": 147.5523399377343,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 393.0,
+          "worst_peb_outage_s": 474.0,
+          "samples": 1374
+        },
+        "test-map-3": {
+          "peb_p95_m": 153.70958302236642,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 239.25,
+          "worst_peb_outage_s": 369.0,
+          "samples": 870
+        },
+        "test-map-4": {
+          "peb_p95_m": 187.17085014634392,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 348.0,
+          "worst_peb_outage_s": 411.0,
+          "samples": 1047
+        },
+        "test-map-5": {
+          "peb_p95_m": 164.91637814818523,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 241.5,
+          "worst_peb_outage_s": 270.0,
+          "samples": 830
+        },
+        "test-map-6": {
+          "peb_p95_m": 157.76586794954977,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 298.5,
+          "worst_peb_outage_s": 312.0,
+          "samples": 960
+        }
+      },
+      "equal_layout_mean": {
+        "peb_p95_m": 158.2856476035719,
+        "peb_service_pass_rate": 0.0004006410256410257,
+        "joint_service_pass_rate": 0.0004006410256410257,
+        "longest_peb_outage_s": 299.875,
+        "worst_peb_outage_s": 474.0,
+        "samples": 5924
+      }
+    },
+    "murm_astar": {
+      "by_layout": {
+        "test-map-1": {
+          "peb_p95_m": 147.06430310741288,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 294.75,
+          "worst_peb_outage_s": 456.0,
+          "samples": 842
+        },
+        "test-map-2": {
+          "peb_p95_m": 161.43642009004216,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 393.0,
+          "worst_peb_outage_s": 474.0,
+          "samples": 1373
+        },
+        "test-map-3": {
+          "peb_p95_m": 167.4421667896331,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 239.25,
+          "worst_peb_outage_s": 369.0,
+          "samples": 869
+        },
+        "test-map-4": {
+          "peb_p95_m": 191.25170737563985,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 348.0,
+          "worst_peb_outage_s": 411.0,
+          "samples": 1046
+        },
+        "test-map-5": {
+          "peb_p95_m": 169.1257429484213,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 241.5,
+          "worst_peb_outage_s": 270.0,
+          "samples": 830
+        },
+        "test-map-6": {
+          "peb_p95_m": 174.8199545454172,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 298.5,
+          "worst_peb_outage_s": 312.0,
+          "samples": 957
+        }
+      },
+      "equal_layout_mean": {
+        "peb_p95_m": 168.5233824760944,
+        "peb_service_pass_rate": 0.0,
+        "joint_service_pass_rate": 0.0,
+        "longest_peb_outage_s": 302.5,
+        "worst_peb_outage_s": 474.0,
+        "samples": 5917
+      }
+    },
+    "geodesic": {
+      "by_layout": {
+        "test-map-1": {
+          "peb_p95_m": 166.15481608467104,
+          "peb_service_pass_rate": 0.001201923076923077,
+          "joint_service_pass_rate": 0.001201923076923077,
+          "longest_peb_outage_s": 280.5,
+          "worst_peb_outage_s": 456.0,
+          "samples": 843
+        },
+        "test-map-2": {
+          "peb_p95_m": 208.39300833109502,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 393.0,
+          "worst_peb_outage_s": 474.0,
+          "samples": 1374
+        },
+        "test-map-3": {
+          "peb_p95_m": 180.95819605026148,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 240.0,
+          "worst_peb_outage_s": 372.0,
+          "samples": 877
+        },
+        "test-map-4": {
+          "peb_p95_m": 198.67526014462126,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 348.0,
+          "worst_peb_outage_s": 411.0,
+          "samples": 1049
+        },
+        "test-map-5": {
+          "peb_p95_m": 198.85312953410892,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 242.25,
+          "worst_peb_outage_s": 270.0,
+          "samples": 831
+        },
+        "test-map-6": {
+          "peb_p95_m": 196.12452743649692,
+          "peb_service_pass_rate": 0.0,
+          "joint_service_pass_rate": 0.0,
+          "longest_peb_outage_s": 298.5,
+          "worst_peb_outage_s": 312.0,
+          "samples": 959
+        }
+      },
+      "equal_layout_mean": {
+        "peb_p95_m": 191.52648959687576,
+        "peb_service_pass_rate": 0.00020032051282051284,
+        "joint_service_pass_rate": 0.00020032051282051284,
+        "longest_peb_outage_s": 300.375,
+        "worst_peb_outage_s": 474.0,
+        "samples": 5933
+      }
+    }
+  }
+}

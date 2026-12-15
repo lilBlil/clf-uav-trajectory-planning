@@ -1,0 +1,258 @@
+{
+  "method": "counterfactual",
+  "actor": "map-target",
+  "scenario": "service",
+  "seed": 0,
+  "episodes": 640,
+  "progress_weight": 1.0,
+  "navigation_logit_weight": 0.0,
+  "training": {
+    "joint_steps": 58881,
+    "updates": 80,
+    "counterfactual_branches": 3176245,
+    "counterfactual_seconds": 253.83230100006767,
+    "episodes": 640
+  },
+  "validation": [
+    {
+      "baseline": "geometric",
+      "reward": -114.88533938628859,
+      "cycles": 59.5,
+      "arrived": 2,
+      "tasks": {
+        "validation-map-1-service-task-1": {
+          "reward": -106.20391794231134,
+          "cycles": 58,
+          "rate": 7.115230481543843,
+          "peb": 29.020441614954407,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        },
+        "validation-map-1-service-task-2": {
+          "reward": -123.56676083026584,
+          "cycles": 61,
+          "rate": 6.281934497863225,
+          "peb": 18.64171725151082,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        }
+      }
+    },
+    {
+      "episodes": 0,
+      "reward": -585.0432349912624,
+      "cycles": 256,
+      "arrived": 2,
+      "tasks": {
+        "validation-map-1-service-task-1": {
+          "reward": -561.2769024054086,
+          "cycles": 256,
+          "rate": 6.3615726888270325,
+          "peb": 84.8714789351627,
+          "all_arrived": true,
+          "guard_fallbacks": 107
+        },
+        "validation-map-1-service-task-2": {
+          "reward": -608.8095675771162,
+          "cycles": 256,
+          "rate": 8.75211043920278,
+          "peb": 130.20170772618818,
+          "all_arrived": true,
+          "guard_fallbacks": 52
+        }
+      }
+    },
+    {
+      "episodes": 80,
+      "reward": -107.03333589853587,
+      "cycles": 59.5,
+      "arrived": 2,
+      "tasks": {
+        "validation-map-1-service-task-1": {
+          "reward": -99.2193861008518,
+          "cycles": 58,
+          "rate": 6.569674206981338,
+          "peb": 46.01652866966925,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        },
+        "validation-map-1-service-task-2": {
+          "reward": -114.84728569621993,
+          "cycles": 61,
+          "rate": 5.507621235992792,
+          "peb": 26.83402340939329,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        }
+      }
+    },
+    {
+      "episodes": 160,
+      "reward": -106.54343341007937,
+      "cycles": 59.5,
+      "arrived": 2,
+      "tasks": {
+        "validation-map-1-service-task-1": {
+          "reward": -96.0948637914455,
+          "cycles": 58,
+          "rate": 6.752335792028942,
+          "peb": 19.296377407719245,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        },
+        "validation-map-1-service-task-2": {
+          "reward": -116.99200302871324,
+          "cycles": 61,
+          "rate": 6.227718439942956,
+          "peb": 165.04086000775195,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        }
+      }
+    },
+    {
+      "episodes": 240,
+      "reward": -104.64687822990086,
+      "cycles": 61.5,
+      "arrived": 2,
+      "tasks": {
+        "validation-map-1-service-task-1": {
+          "reward": -92.68329407709437,
+          "cycles": 59,
+          "rate": 6.74689236008944,
+          "peb": 37.67391503887993,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        },
+        "validation-map-1-service-task-2": {
+          "reward": -116.61046238270735,
+          "cycles": 64,
+          "rate": 5.666702106220811,
+          "peb": 27.164670282144957,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        }
+      }
+    },
+    {
+      "episodes": 320,
+      "reward": -103.92841674486056,
+      "cycles": 60,
+      "arrived": 2,
+      "tasks": {
+        "validation-map-1-service-task-1": {
+          "reward": -93.13625023890069,
+          "cycles": 59,
+          "rate": 6.579352490691941,
+          "peb": 37.55132414197159,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        },
+        "validation-map-1-service-task-2": {
+          "reward": -114.72058325082044,
+          "cycles": 61,
+          "rate": 5.451009414214513,
+          "peb": 27.15265070077207,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        }
+      }
+    },
+    {
+      "episodes": 400,
+      "reward": -104.86700867418786,
+      "cycles": 60,
+      "arrived": 2,
+      "tasks": {
+        "validation-map-1-service-task-1": {
+          "reward": -93.68687823717504,
+          "cycles": 58,
+          "rate": 6.410726869068194,
+          "peb": 38.15813588771558,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        },
+        "validation-map-1-service-task-2": {
+          "reward": -116.04713911120068,
+          "cycles": 62,
+          "rate": 5.350944407013359,
+          "peb": 26.522927973286542,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        }
+      }
+    },
+    {
+      "episodes": 480,
+      "reward": -103.26272569454633,
+      "cycles": 59.5,
+      "arrived": 2,
+      "tasks": {
+        "validation-map-1-service-task-1": {
+          "reward": -93.48083311713725,
+          "cycles": 58,
+          "rate": 6.369923187593459,
+          "peb": 37.81513007046181,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        },
+        "validation-map-1-service-task-2": {
+          "reward": -113.04461827195543,
+          "cycles": 61,
+          "rate": 5.6066716424813965,
+          "peb": 26.392415749216802,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        }
+      }
+    },
+    {
+      "episodes": 560,
+      "reward": -102.5687791087974,
+      "cycles": 59.5,
+      "arrived": 2,
+      "tasks": {
+        "validation-map-1-service-task-1": {
+          "reward": -93.51946682963076,
+          "cycles": 58,
+          "rate": 6.563331985769018,
+          "peb": 44.80374247528078,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        },
+        "validation-map-1-service-task-2": {
+          "reward": -111.61809138796404,
+          "cycles": 61,
+          "rate": 6.351792067528466,
+          "peb": 27.26021980652906,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        }
+      }
+    },
+    {
+      "episodes": 640,
+      "reward": -103.25928739109355,
+      "cycles": 60,
+      "arrived": 2,
+      "tasks": {
+        "validation-map-1-service-task-1": {
+          "reward": -92.58311354872816,
+          "cycles": 59,
+          "rate": 6.785933033693564,
+          "peb": 36.44413230174098,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        },
+        "validation-map-1-service-task-2": {
+          "reward": -113.93546123345895,
+          "cycles": 61,
+          "rate": 6.148625664498338,
+          "peb": 27.95300011710214,
+          "all_arrived": true,
+          "guard_fallbacks": 0
+        }
+      }
+    }
+  ]
+}

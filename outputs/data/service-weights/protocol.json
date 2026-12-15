@@ -1,0 +1,32 @@
+{
+  "seed": 0,
+  "joint_training_steps": 8192,
+  "training_from_scratch": true,
+  "mode": "lightweight_weight_sweep",
+  "test_archive": "outputs/data/generalization/3x2",
+  "trained_method": "Map-CF-MAPPO",
+  "test_layouts": 3,
+  "test_tasks": 6,
+  "weights": [
+    [
+      0.25,
+      0.75
+    ],
+    [
+      0.5,
+      0.5
+    ],
+    [
+      0.75,
+      0.25
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ]
+}

@@ -1,5 +1,6 @@
 """Maintain a continuously safe route to all goals for the shared arrival guard."""
 
+from collections import OrderedDict
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -21,8 +22,13 @@ class ArrivalGuard:
         self.navigation = navigation
         self.agents = np.arange(len(navigation))
         self.horizon = horizon
-        self._track = lru_cache(maxsize=2048)(self._individual_track)
+        self._track = lru_cache(maxsize=8192)(self._individual_track)
+        self._greedy_action = lru_cache(maxsize=16384)(self._individual_action)
         self._plan = lru_cache(maxsize=1024)(self._completion_plan)
+        self._pair_safe = lru_cache(maxsize=65536)(self._greedy_pair_safe)
+        self._agent_pairs = tuple(zip(map(int, safety.left), map(int, safety.right), strict=True))
+        self._branch_lengths = OrderedDict()
+        self._shielded_lengths = OrderedDict()
 
     def initial_plan(self, initial):
         actions = self._plan(tuple(initial))
@@ -55,14 +61,17 @@ class ArrivalGuard:
         distance = self.navigation[self.agents[:, None], np.maximum(destinations, 0)]
         return np.where(destinations >= 0, distance, np.inf).argmin(axis=1)
 
+    def _individual_action(self, agent, voxel):
+        destinations = self.geometry.adjacent[voxel]
+        distances = self.navigation[agent, np.maximum(destinations, 0)]
+        return np.where(destinations >= 0, distances, np.inf).argmin()
+
     def _individual_track(self, agent, start):
         actions, points = [], [start]
         while self.navigation[agent, points[-1]] > 0 and len(actions) < self.horizon:
-            destinations = self.geometry.adjacent[points[-1]]
-            distances = self.navigation[agent, np.maximum(destinations, 0)]
-            action = np.where(destinations >= 0, distances, np.inf).argmin()
+            action = self._greedy_action(agent, points[-1])
             actions.append(action)
-            points.append(destinations[action])
+            points.append(self.geometry.adjacent[points[-1], action])
         if self.navigation[agent, points[-1]] > 0:
             return None
         return np.asarray(actions), np.asarray(points)
@@ -95,6 +104,87 @@ class ArrivalGuard:
             if not (self.navigation[self.agents, voxels] > 0).any():
                 return tuple(plan)
         return None
+
+    def _greedy_pair_safe(self, first, second, first_start, second_start):
+        first_points = self._track(first, first_start)[1]
+        second_points = self._track(second, second_start)[1]
+        time = np.arange(max(2, len(first_points), len(second_points)))
+        positions = self.geometry.positions
+        left = positions[first_points[np.minimum(time, len(first_points) - 1)]]
+        right = positions[second_points[np.minimum(time, len(second_points) - 1)]]
+        clearance = self.safety.segment_clearance(left[:-1], left[1:], right[:-1], right[1:])
+        return not np.any(clearance < self.safety.threshold)
+
+    def _batch_completion_lengths(self, starts):
+        keys = [tuple(map(int, start)) for start in starts]
+        missing = [key for key in dict.fromkeys(keys) if key not in self._branch_lengths]
+        for start in missing:
+            tracks = [self._track(agent, voxel) for agent, voxel in enumerate(start)]
+            if any(track is None for track in tracks):
+                length = -1
+            elif all(self._pair_safe(a, b, start[a], start[b]) for a, b in self._agent_pairs):
+                length = max(len(track[0]) for track in tracks)
+            else:
+                length = self._shielded_length(start)
+            self._branch_lengths[start] = length
+
+        result = np.asarray([self._branch_lengths[key] for key in keys])
+        # Cache only the length needed for branch acceptance, with bounded memory per task.
+        for _ in range(max(0, len(self._branch_lengths) - 65536)):
+            self._branch_lengths.popitem(last=False)
+        return result
+
+    def _shielded_length(self, start):
+        """Reuse suffix lengths of the deterministic safety-shielded greedy path."""
+        path = []
+        seen = set()
+        current = start
+        tail = self._shielded_lengths.get(current)
+        while tail is None and len(path) < self.horizon:
+            path.append(current)
+            seen.add(current)
+            voxels = np.asarray(current)
+            actions = np.asarray([self._greedy_action(agent, voxel) for agent, voxel in enumerate(current)])
+            following = self.safety.apply(voxels, actions).destinations
+            current = tuple(map(int, following))
+            if not (self.navigation[self.agents, following] > 0).any():
+                tail = 0
+            elif current in seen:
+                tail = -1
+            else:
+                tail = self._shielded_lengths.get(current)
+
+        if tail is None:
+            self._shielded_lengths[start] = -1
+        else:
+            for voxel_tuple in reversed(path):
+                tail = tail + 1 if 0 <= tail < self.horizon else -1
+                self._shielded_lengths[voxel_tuple] = tail
+        length = self._shielded_lengths[start]
+        for _ in range(max(0, len(self._shielded_lengths) - 65536)):
+            self._shielded_lengths.popitem(last=False)
+        return length
+
+    def counterfactual_destinations(self, voxels, proposals, plan):
+        """Apply the same completion check when only successor endpoints are needed."""
+        if not plan.actions or plan.remaining < 1:
+            raise RuntimeError("An active navigation state must have a completion plan")
+        actions = np.stack([proposal.actions for proposal in proposals])
+        destinations = np.stack([proposal.destinations for proposal in proposals])
+        planned = np.asarray(plan.actions[0])
+        remaining = plan.remaining - 1
+        moves = actions.any(axis=-1)
+        accepted = (actions == planned).all(axis=-1) | (~moves & (len(plan.actions) <= remaining))
+        unresolved = np.flatnonzero(moves & ~accepted)
+        if len(unresolved):
+            lengths = self._batch_completion_lengths(destinations[unresolved])
+            accepted[unresolved] = (lengths >= 0) & (lengths <= remaining)
+        if not accepted.all():
+            fallback = self.safety.apply(voxels, planned)
+            if fallback.intervention.any():
+                raise RuntimeError("Stored completion plan failed its safety check")
+            destinations[~accepted] = fallback.destinations
+        return destinations
 
     def simulate(self, voxels, proposal, plan):
         if not plan.actions or plan.remaining < 1:

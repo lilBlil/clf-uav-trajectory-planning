@@ -1,0 +1,8 @@
+{
+  "test_suite_source": "../generalization/3x2/task_suite.json",
+  "test_suite_source_sha256": "282ef065d6cc9b19dcf11be18a37ccde121dc5aa588fd4bb747371272c967788",
+  "task_suite_sha256": "3986136079e47138352b4d90adea5a1e06f83bf559ab248d11b8e1f663e6cd80",
+  "main_git_commit": "7110dc6",
+  "unique_trajectories": 30,
+  "checkpoints": 5
+}

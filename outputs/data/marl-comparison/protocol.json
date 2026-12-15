@@ -1,0 +1,31 @@
+{
+  "policies": [
+    "Map-QMIX",
+    "Map-CF-MAPPO"
+  ],
+  "seed": 0,
+  "training_joint_steps_each": 8192,
+  "checkpoint_selection": "last fixed-budget checkpoint",
+  "shared_map_scores": true,
+  "continuous_service_feasible_graph": true,
+  "shared_navigation_prior": true,
+  "additional_preflight_trajectory_refinement": false,
+  "heldout_layouts": 6,
+  "heldout_missions": 24,
+  "balanced_mappo_checkpoint": "../service-weights/setting-2/final.pt",
+  "balanced_mappo_sha256": "281a88371b61da73e75f013a1965758168e5fa8da0f61c9d10a4767fdf010b49",
+  "frozen_task_suite_sha256": "6bac54846d1c49fcac7c8dc98a69eaa97ea835a4c6eb33ca1f615da82ea9ed30",
+  "training_suite_source_sha256": "3986136079e47138352b4d90adea5a1e06f83bf559ab248d11b8e1f663e6cd80",
+  "test_suite_source_sha256": "f1841125bb846cf6bc1779448fc53dd53a24b7830a78c9b3faaf93cbc72138e6",
+  "qmix": {
+    "learning_rate": 0.0005,
+    "mixer_width": 32,
+    "replay_capacity": 10000,
+    "batch_size": 64,
+    "warmup_steps": 256,
+    "train_every_steps": 4,
+    "target_sync_updates": 200,
+    "exploration_steps": 4096,
+    "final_epsilon": 0.05
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "all_arrived": true,
+  "truncated": false,
+  "task_completion_rate": 1.0,
+  "mission_time_s": 189.0,
+  "observed_time_s": 189.0,
+  "uav_completion_time_s": [
+    123.0,
+    165.0,
+    189.0
+  ],
+  "uav_path_length_m": [
+    257.8839999367292,
+    373.92937338365624,
+    380.3104068079221
+  ],
+  "mean_uav_path_length_m": 337.3745933761025,
+  "joint_steps": 63,
+  "active_uav_steps": 159,
+  "uav_active_cycles": [
+    41,
+    55,
+    63
+  ],
+  "uav_rate_pass_cycles": [
+    41,
+    55,
+    63
+  ],
+  "uav_finite_peb_cycles": [
+    41,
+    55,
+    63
+  ],
+  "uav_peb_pass_cycles": [
+    41,
+    55,
+    63
+  ],
+  "uav_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_peb_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_rate_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "uav_longest_peb_outage_s": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "worst_uav_rate_outage_s": 0.0,
+  "worst_uav_peb_outage_s": 0.0,
+  "longest_rate_outage_s": 0.0,
+  "longest_peb_outage_s": 0.0,
+  "uav_co_served_cycles": [
+    14,
+    8,
+    16
+  ],
+  "uav_serving_station_switches": [
+    4,
+    15,
+    10
+  ],
+  "uav_data_airtime_s": [
+    29.920000000000005,
+    44.88000000000004,
+    48.400000000000055
+  ],
+  "uav_finite_peb_prs_window_s": [
+    0.8200000000000001,
+    1.1,
+    1.26
+  ],
+  "objective_cost_observed": 66.47703662452933,
+  "mean_rate_mbps": 6.08328811945248,
+  "min_rate_mbps": 1.0912254856881314,
+  "rate_p05_mbps": 2.088317257197986,
+  "rate_saturation_fraction": 0.4276729559748428,
+  "localization_availability": 1.0,
+  "mean_finite_peb_m": 21.83069583299775,
+  "median_finite_peb_m": 19.426193042794843,
+  "peb_p95_m": 38.57608639961088,
+  "finite_peb_samples": 159,
+  "localization_unavailable_rate": 0.0,
+  "rate_service_pass_rate": 1.0,
+  "peb_service_pass_rate": 1.0,
+  "joint_service_pass_rate": 1.0,
+  "safety_intervention_rate": 0.0,
+  "navigation_fallback_steps": 0,
+  "navigation_fallback_rate": 0.0,
+  "min_separation_m": 33.54101966249684,
+  "mean_decision_seconds": 0.0010660126985934015,
+  "p95_decision_seconds": 0.0016936900014115962,
+  "decision_budget_exceeded_rate": 0.0
+}

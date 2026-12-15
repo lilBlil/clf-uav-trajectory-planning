@@ -1,0 +1,38 @@
+{
+  "scenario": "service",
+  "variant": "map-target",
+  "methods": {
+    "Map-CF-MAPPO": {
+      "initial_validation_reward": -585.0432349912624,
+      "final_validation_reward": -103.25928739109355,
+      "tail_validation_mean": -103.03026406481243,
+      "last_80_episodes_training_reward": -110.07035488708853,
+      "joint_steps": 58881,
+      "episodes": 640
+    },
+    "Map-MAPPO": {
+      "initial_validation_reward": -585.0432349912624,
+      "final_validation_reward": -104.55771556916787,
+      "tail_validation_mean": -104.24667117196908,
+      "last_80_episodes_training_reward": -90.65505782433652,
+      "joint_steps": 65446,
+      "episodes": 640
+    },
+    "Map-QMIX": {
+      "initial_validation_reward": -585.0432349912624,
+      "final_validation_reward": -125.01476885901218,
+      "tail_validation_mean": -193.23095717885758,
+      "last_80_episodes_training_reward": -101.51467921571725,
+      "joint_steps": 62675,
+      "episodes": 640
+    },
+    "Map-IPPO": {
+      "initial_validation_reward": -585.0432349912624,
+      "final_validation_reward": -111.85253636177515,
+      "tail_validation_mean": -112.06591726217736,
+      "last_80_episodes_training_reward": -98.63680331664605,
+      "joint_steps": 61667,
+      "episodes": 640
+    }
+  }
+}

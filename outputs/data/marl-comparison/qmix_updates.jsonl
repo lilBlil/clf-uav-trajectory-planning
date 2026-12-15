@@ -1,0 +1,8 @@
+{"joint_steps":1024,"optimizer_updates":193,"epsilon":0.76273193359375,"mean_td_loss":0.7393010948142857}
+{"joint_steps":2048,"optimizer_updates":449,"epsilon":0.5252319335937501,"mean_td_loss":0.08732234103081282}
+{"joint_steps":3072,"optimizer_updates":705,"epsilon":0.28773193359375004,"mean_td_loss":0.04548540515679633}
+{"joint_steps":4096,"optimizer_updates":961,"epsilon":0.05023193359375,"mean_td_loss":0.037679681183362845}
+{"joint_steps":5120,"optimizer_updates":1217,"epsilon":0.050000000000000044,"mean_td_loss":0.04598221127889701}
+{"joint_steps":6144,"optimizer_updates":1473,"epsilon":0.050000000000000044,"mean_td_loss":0.05227664664198528}
+{"joint_steps":7168,"optimizer_updates":1729,"epsilon":0.050000000000000044,"mean_td_loss":0.06114058105958975}
+{"joint_steps":8192,"optimizer_updates":1985,"epsilon":0.050000000000000044,"mean_td_loss":0.07142136395486887}

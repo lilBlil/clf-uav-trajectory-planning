@@ -1,0 +1,6 @@
+{
+  "qmix_checkpoint_sha256": "28ade2d966b6a405b0ec0a4c5f83550b72d31f784482d72b52d58f3e021373a5",
+  "mappo_checkpoint_sha256": "281a88371b61da73e75f013a1965758168e5fa8da0f61c9d10a4767fdf010b49",
+  "effective_config_sha256": "9a0ba0c99a9a86077c97029e402f9d5e0c9acdc0e5887a3c6873c3b36eba8134",
+  "task_suite_sha256": "6bac54846d1c49fcac7c8dc98a69eaa97ea835a4c6eb33ca1f615da82ea9ed30"
+}

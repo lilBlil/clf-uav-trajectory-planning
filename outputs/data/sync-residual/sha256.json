@@ -1,0 +1,10 @@
+{
+  "effective_config.json": "e7ac5941b6f084d247e6c7d06e13f749001b3bb80221586f41818b8e4ba378e3",
+  "input_provenance.json": "8a67b492a4bf8528f651c705fad33b12927126f3d8ce0257f31855922690f3b7",
+  "layout_summary.json": "9a26b4240ef8da75a624c622d7439fb064493c820f720d82fa774bd2b49e09bb",
+  "peb_samples.jsonl.gz": "ed9d3c06aa35ad8fbe4a3947798c4e1f4f399d9e43514cab1ada7d6aedf45680",
+  "per_layout.csv": "c46d2996cc55e3e089b4305f1f273772b0f6027bf0efe69960094534c6527582",
+  "per_task.csv": "c3ffb46e3184f87768a6c7b1f33eecd7cac3671d12a8d82f85ff70aa40b8a58c",
+  "summary.json": "5650faf4d9acc59f49fe796026b4007a57179d0ef98fb9805adac1318439ae1a",
+  "sync_residual_comparison.md": "ffcc53b1c0d58a6511fa300ca58c25069599089bee6c499e984cb6c3d815431a"
+}

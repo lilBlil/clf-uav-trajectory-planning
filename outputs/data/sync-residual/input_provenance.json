@@ -1,0 +1,9 @@
+{
+  "archive": "../generalization/6x4",
+  "input_manifest": "../generalization/sha256.json",
+  "archive_summary_sha256": "b33fa154c0462226023aa35c5d4aae8aae7a3ff6a2b9ab64fa9ca7c694915c1a",
+  "seed": 0,
+  "unique_trajectories": 72,
+  "settings_per_trajectory": 3,
+  "nominal_difference_m": 0.0
+}

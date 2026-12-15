@@ -73,12 +73,12 @@ of Electronic and Information Engineering, Beihang University, Beijing
 qiqiyin@buaa.edu.cn).}}
 
 \markboth{IEEE Communications Letters,~Vol.~XX, No.~XX, 2026}%
-{Zhao: Multi-UAV Trajectory Planning in Urban Environments With LCF}
+{Zhao: Map-Aided Multi-UAV Trajectory Planning in Urban Environments}
 
 \maketitle
 
 \begin{abstract}
-In urban low-altitude environments, sudden localization failures and communication interruptions can be induced by building blockages, posing potential risks to the service continuity of uncrewed aerial vehicles (UAVs) in Integrated Localization and Communication (ILAC) systems. To address these challenges, this letter proposes a localization and communication fingerprint (LCF)-aided cooperative trajectory planning framework for multi-UAV systems. An offline LCF map is designed to provide look-ahead service-quality information over a discretized 3D airspace. Then, the planning problem is formulated as a decentralized partially observable Markov decision process (Dec-POMDP) and solved using centralized training and decentralized execution (CTDE) multi-agent reinforcement learning (MARL). Numerical results indicate that the proposed method keeps UAVs away from service-degradation regions and improves localization and communication performance.
+In urban low-altitude environments, sudden localization failures and communication interruptions can be induced by building blockages, posing potential risks to the service continuity of uncrewed aerial vehicles (UAVs) in Integrated Localization and Communication (ILAC) systems. To address these challenges, this letter proposes cooperative trajectory planning for multiple UAVs using a model-based communication and localization service map. The map provides look-ahead service information over a discretized 3D airspace. The planning problem is formulated as a decentralized partially observable Markov decision process (Dec-POMDP) and solved using multi-agent reinforcement learning (MARL) with centralized training and decentralized execution (CTDE). Numerical results characterize the communication and localization performance along the planned trajectories.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -94,7 +94,7 @@ Benefiting from the development of reinforcement learning (RL), UAVs can learn a
 
 However, many existing trajectory-planning studies mainly rely on instantaneous UAV observations or reward feedback during online execution, without considering the localization and communication quality of candidate future locations. This may limit the UAVs' ability to anticipate service-degradation regions and lead to suboptimal trajectory decisions. Offline map-aided methods, such as radio-frequency (RF) mapping and geographic-information-aided optimization~\cite{ref10,ref11}, can provide look-ahead environmental and service-quality information for trajectory planning. Such information reduces repeated per-slot computation and helps UAVs avoid potential localization and communication degradation regions.
 
-Inspired by the map-aided planning idea above, this letter develops a localization and communication fingerprint (LCF)-aided cooperative trajectory planning method for urban multi-UAV ILAC systems. An offline LCF map is constructed from Shannon capacity and a time-difference-of-arrival (TDOA)-based Cramer--Rao lower bound (CRLB) to jointly characterize communication and localization quality over the discretized 3D airspace. Each UAV then observes the LCF values of its current voxel and neighboring feasible voxels for service-aware decision making. Then the constrained planning problem is formulated as a decentralized partially observable Markov decision process (Dec-POMDP) and solved under a centralized training and decentralized execution (CTDE)-based MARL framework. Simulation results show that, compared with geometry-only and raw-metric baselines, the proposed policy further improves communication and positioning performance while preventing UAVs from entering dead zones.
+This letter develops cooperative trajectory planning for urban multi-UAV ILAC systems using a model-based communication and localization service map. Communication and time-difference-of-arrival (TDOA) localization models characterize service quality over the discretized 3D airspace. Each UAV uses map-derived service features at its current voxel and neighboring feasible voxels for decision making. The constrained planning problem is formulated as a Dec-POMDP and evaluated under a CTDE-based MARL framework. The simulations compare the communication and localization performance of map-aided planning with geometry and raw-metric baselines.
 
 \section{System Model and Problem Formulation} 
 
@@ -124,22 +124,22 @@ The UAV set is $\mathbf{U}=\{u_1,\ldots,u_{|\mathbf{U}|}\}$. UAV $u_n$ starts fr
 \begin{equation}
 \mathrm{Traj}_n=\{v_n(0),v_n(1),\ldots,v_n(T)\},
 \end{equation}
-where $v_n(0)=v_n^{\mathrm{start}}$, and UAV $u_n$ is required to reach $v_n^{\mathrm{end}}$ within the planning horizon. Fig.~\ref{fig:urban_lcf_framework} illustrates the overall framework.
+where $v_n(0)=v_n^{\mathrm{start}}$, and UAV $u_n$ is required to reach $v_n^{\mathrm{end}}$ within the planning horizon. Fig.~\ref{fig:urban_service_map_framework} illustrates the overall framework.
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.86\columnwidth]{outputs/image.png}
-\caption{Urban LCF-aided multi-UAV trajectory planning framework.}
-\label{fig:urban_lcf_framework}
+\caption{Cooperative multi-UAV trajectory planning using an urban communication and localization service map.}
+\label{fig:urban_service_map_framework}
 \end{figure}
 
-\subsection{LCF Map Construction}
+\subsection{Communication and Localization Service Map}
 
-To jointly characterize spatial localization and communication performance, we define the LCF of each feasible voxel $v_i\in\mathbf{V}_{\mathrm{feas}}$ as
+To jointly characterize spatial communication and localization performance, we associate each feasible voxel $v_i\in\mathbf{V}_{\mathrm{feas}}$ with the following pair of map-derived service features:
 \begin{equation}
 F(v_i)=\{f_{\mathrm{comm}}(v_i),f_{\mathrm{loc}}(v_i)\},
 \end{equation}
-where $f_{\mathrm{comm}}(v_i)$ and $f_{\mathrm{loc}}(v_i)$ denote the communication and localization components of the LCF.
+where $f_{\mathrm{comm}}(v_i)$ and $f_{\mathrm{loc}}(v_i)$ denote the normalized communication and localization service scores.
 
 A LoS link between $v_i$ and $m_k$ is assumed available when the corresponding link is free of blockage and lies within the maximum communication range. Let $\mathbf{M}_i$ denote the set of LoS-accessible BSs for voxel $v_i$.
 
@@ -161,12 +161,12 @@ For positioning reference signal (PRS)-based TDOA ranging, the time-of-arrival (
 where $\mathbf{D}_i$ is the Jacobian matrix whose $(k-1)$-th row is $[(\mathbf{c}_i^v-\mathbf{p}_1^m)/d_{i,1}-(\mathbf{c}_i^v-\mathbf{p}_k^m)/d_{i,k}]^{\mathrm{T}}$ for $k=2,\ldots,|\mathbf{M}_i|$, and $\mathbf{R}_i$ is the covariance matrix with $[\mathbf{R}_i]_{k,k'}=\sigma_{i,1}^2+\sigma_{i,k+1}^2\delta_{k,k'}$, where $\delta_{k,k'}$ is the Kronecker delta. The localization error metric is defined as $L(v_i)=\sqrt{\mathrm{CRLB}(v_i)}$. In addition to requiring $|\mathbf{M}_i|\ge4$, the Fisher information matrix $\mathbf{D}_i^{\mathrm{T}}\mathbf{R}_i^{-1}\mathbf{D}_i$ must be numerically valid.
 % TODO: Confirm whether the implementation should include a condition-number rejection threshold for ill-conditioned Fisher information matrices, and report the threshold if used.
 
-\subsubsection{Normalized Fingerprints}
-To place the two heterogeneous service metrics on a common scale, normalized fingerprints are constructed through sigmoid mapping. Let $S(x)=1/(1+e^{-x})$ and define
+\subsubsection{Normalized Service Features}
+Sigmoid mapping places the two service metrics on a common scale. Let $S(x)=1/(1+e^{-x})$ and define
 \begin{equation}
 \Phi(x;\tau,\alpha)=\frac{S(\alpha(x-\tau))-S(-\alpha\tau)}{1-S(-\alpha\tau)}.
 \end{equation}
-The communication and localization components of the LCF are then given by
+The resulting communication and localization service scores are
 \begin{equation}
 f_{\mathrm{comm}}(v_i)=
 \begin{cases}
@@ -219,7 +219,7 @@ $}
 \end{equation}
 Here, $w_E$ denotes the energy penalty factor, while $w_C$ and $w_L$ denote the communication and localization weight factors, where $w_L=1-w_C$. Moreover, $E_n^{\mathrm{fly}}(t)$ is the single-step flight energy. The constraints define feasible adjacent movements, co-voxel collision avoidance, edge-swap collision avoidance, and terminal behavior.
 
-Although the LCF map is constructed offline, each UAV only has access to local information during execution. The problem is therefore a partially observable multi-agent sequential decision-making problem. 
+The service map is constructed offline. During execution, each UAV uses local information, including service features for candidate voxels. The problem is therefore a partially observable multi-agent sequential decision-making problem.
 
 \section{Proposed Algorithm}
 
@@ -228,12 +228,12 @@ Under the CTDE framework, the optimization problem formulated in Section~II is s
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.96\columnwidth]{outputs/image2.png}
-\caption{MAPPO framework for LCF-aided multi-UAV trajectory planning.}
+\caption{Map-aided MAPPO framework for multi-UAV trajectory planning.}
 \label{fig:ctde_marl_framework}
 \end{figure}
 
 \subsubsection{State Space}
-At time slot $t$, the global system state consists of the voxel positions of all UAVs and their LCF values, which is defined as
+At time slot $t$, the global system state consists of the voxel positions of all UAVs and their map-derived service features,
 \begin{equation}
 s(t)=\{v_n(t),F(v_n(t))\}_{n=1,\cdots,|\mathbf{U}|}.
 \end{equation}
@@ -241,7 +241,7 @@ During decentralized execution, the local observation of UAV $u_n$ is defined as
 \begin{equation}
 o_n(t)=\{v_n(t),F(v_n(t)),\mathbf{V}_n^{\mathrm{adj}}(t),F(\mathbf{V}_n^{\mathrm{adj}}(t))\},
 \end{equation}
-where $\mathbf{V}_n^{\mathrm{adj}}(t)$ and $F(\mathbf{V}_n^{\mathrm{adj}}(t))$ denote the adjacent feasible voxels of $v_n(t)$ and the corresponding fingerprint information.
+where $\mathbf{V}_n^{\mathrm{adj}}(t)$ and $F(\mathbf{V}_n^{\mathrm{adj}}(t))$ denote the adjacent feasible voxels of $v_n(t)$ and the corresponding candidate service features.
 For neural-network input, the observation uses fixed 27 Moore-neighborhood slots, including hovering; invalid slots are zero-padded and flagged as infeasible.
 
 \subsubsection{Action Space}
@@ -252,7 +252,7 @@ a_n(t)\in\mathcal{A}_n=\{\mathbf{V}_n^{\mathrm{adj}}(t)\}.
 The action determines the next voxel from the feasible adjacent voxel set, i.e., $v_n(t)\xrightarrow{a_n(t)}v_n(t+1)$. Although $\mathbf{V}_n^{\mathrm{adj}}(t)$ varies with the current voxel, policy outputs use the same 27 motion slots, and an action mask removes infeasible slots.
 
 \subsubsection{Reward Design}
-A team-averaged immediate reward is designed based on voxel fingerprint information. Since the communication and localization components of the LCF are already normalized, they are directly used in the reward, while the energy term is separately normalized. The immediate reward is defined as
+The team-averaged immediate reward uses the normalized communication and localization service scores at the executed voxel and a separately normalized energy term,
 \begin{equation}
 \begin{aligned}
 r(t)=&\frac{1}{|\mathbf{U}|}\sum_{n}\Big\{X_n(t)\Big[
@@ -270,7 +270,7 @@ X_n(t)=
 0, & \mathrm{otherwise},
 \end{cases}
 \end{equation}
-which indicates whether UAV $u_n$ remains in an unfinished mission state. When $X_n(t)=0$, the UAV is regarded as having reached its target voxel; its action is fixed to hovering, and it no longer accumulates communication fingerprint, localization fingerprint, or flight-energy cost.
+which indicates whether UAV $u_n$ remains active. When $X_n(t)=0$, the UAV has reached its target voxel and hovers. The service and flight-energy terms are accumulated for active UAVs.
 
 The normalized energy penalty is defined as 
 $\tilde{E}_n(t)=E_n(t)/E_{\max}$, where $E_n(t)$ is the single-step flight energy and 
@@ -296,11 +296,11 @@ The collision indicator captures both co-voxel occupancy and edge-swap crossing 
 Based on the above designs, the MAPPO algorithm proceeds as follows, where Generalized advantage estimation (GAE) is used to compute policy-gradient advantages.
 
 \begin{algorithm}[!t]
-\caption{LCF-Aided Multi-UAV Trajectory Planning via MAPPO}
-\label{alg:lcf_mappo}
+\caption{Service Map-Aided Multi-UAV Trajectory Planning via MAPPO}
+\label{alg:map_aided_mappo}
 \begin{algorithmic}
 \footnotesize
-\REQUIRE LCF map $F(v_i)$, $\mathbf{V}_{\mathrm{feas}}$, start/goal voxels, and MAPPO hyperparameters.
+\REQUIRE Map-derived service features $F(v_i)$, $\mathbf{V}_{\mathrm{feas}}$, start/goal voxels, and MAPPO hyperparameters.
 \ENSURE Shared policy network $\pi_{\theta}$.
 \STATE Initialize shared actor $\theta$, centralized critic $\phi$, and buffer $\mathcal{D}$.
 \REPEAT
@@ -369,13 +369,13 @@ Training episodes & 4000 \\
 \hline
 Greedy geodesic & 18.69 & 38.72 & 23 \\
 GeoAgg-style raw-metric RL & 20.69 & 19.34 & 29 \\
-LCF (proposed) & 20.74 & 11.14 & 24 \\
+Map-aided MAPPO & 20.74 & 11.14 & 24 \\
 \hline
 \end{tabular}
 \end{center}
 \end{figure}
 
-Fig.~\ref{fig:method_comparison} compares representative 3D trajectories and their communication capacity (Mbit/s) and localization error (m). Table~\ref{tab:method_metrics} reports averaged service values and path steps. The geodesic greedy baseline is LCF-blind and follows geometry-only shortest paths. The GeoAgg-style raw-metric RL baseline, adapted from~\cite{ref8}, uses a log-potential reward on raw physical quantities rather than the LCF map. All three methods achieve full arrival without collisions in the discrete collision model. The proposed complete LCF-aware design yields the lowest mean localization error while maintaining a mean capacity close to the raw-metric RL baseline. The representative geodesic trajectory crosses the dead zone and shows a larger localization error, whereas the raw-metric RL baseline has no fingerprint-based observation. The observed performance is consistent with the use of adjacent-voxel service-quality information, which may facilitate service-aware trajectory decisions.
+Fig.~\ref{fig:method_comparison} compares representative 3D trajectories and their communication capacity (Mbit/s) and localization error (m). Table~\ref{tab:method_metrics} reports averaged service values and path steps. The greedy geodesic baseline follows geometry-only shortest paths. The GeoAgg-style raw-metric RL baseline, adapted from~\cite{ref8}, uses a log-potential reward on raw physical quantities. All three methods achieve full arrival without collisions in the discrete collision model. Map-aided MAPPO yields the lowest mean localization error and a mean capacity close to that of the raw-metric RL baseline. The representative geodesic trajectory crosses the dead zone and shows a larger localization error. The observed performance is consistent with the use of adjacent-voxel service features to inform trajectory decisions.
 
 \begin{figure}[!t]
 \centering
@@ -400,7 +400,7 @@ Fig.~\ref{fig:pareto} shows that the localization--communication balance can be 
 
 \section{Conclusion}
 
-This letter presents an LCF-aided cooperative trajectory planning framework for multi-UAV ILAC systems in urban low-altitude environments. The offline LCF map provides localization and communication information from the current and adjacent voxels, which MAPPO utilizes for cooperative planning. Simulation results demonstrate that the proposed LCF-aware planner outperforms the geometry-only and raw-metric RL baselines by achieving lower localization error at comparable communication capacity. Moreover, sweeping the localization weight reveals an effective localization--communication tradeoff.
+This letter presents cooperative trajectory planning for multi-UAV ILAC systems in urban low-altitude environments using a model-based communication and localization service map. Map-aided MAPPO uses service features from current and adjacent voxels for cooperative planning. In the representative experiment, it achieves lower mean localization error at communication capacity comparable to that of the raw-metric RL baseline. The localization-weight sweep illustrates the trade-off between the two service metrics.
 
 \balance
 

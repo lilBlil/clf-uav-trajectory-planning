@@ -1,0 +1,2 @@
+{"update":1,"joint_steps":4096,"actor_loss":-0.0018784784138034638,"critic_loss":0.8141181349754334,"entropy":2.066031074523926,"actor_samples":9837,"counterfactual_ranking_loss":0.6748229384422302,"counterfactual_branches":196273,"counterfactual_seconds":85.99382790000163}
+{"update":2,"joint_steps":8192,"actor_loss":-0.00047453371905419316,"critic_loss":0.2156574845314026,"entropy":2.066718077659607,"actor_samples":9796,"counterfactual_ranking_loss":0.6313622534275055,"counterfactual_branches":195566,"counterfactual_seconds":78.7491703000087}

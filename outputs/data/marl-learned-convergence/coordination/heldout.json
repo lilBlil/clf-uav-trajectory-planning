@@ -1,0 +1,615 @@
+{
+  "shared_certified_fallbacks": [
+    "test-map-6-service-task-4"
+  ],
+  "methods": {
+    "counterfactual": {
+      "mean_reward": -244.46703694881973,
+      "mean_joint_pass": 0.7312822368555123,
+      "mean_cycles": 135.79166666666666,
+      "all_arrived_tasks": 24,
+      "tasks": {
+        "test-map-1-service-task-1": {
+          "reward": -206.26176815429486,
+          "joint_pass": 0.6008771929824561,
+          "cycles": 79,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-2": {
+          "reward": -122.6289424165607,
+          "joint_pass": 0.6666666666666666,
+          "cycles": 63,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-3": {
+          "reward": -204.87726507271492,
+          "joint_pass": 0.7238493723849372,
+          "cycles": 133,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-4": {
+          "reward": -147.35595873559214,
+          "joint_pass": 0.885593220338983,
+          "cycles": 102,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-1": {
+          "reward": -133.7778692718749,
+          "joint_pass": 0.6882352941176471,
+          "cycles": 65,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-2": {
+          "reward": -473.7778304419472,
+          "joint_pass": 0.6712328767123288,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-3": {
+          "reward": -285.7097634693642,
+          "joint_pass": 0.7016393442622951,
+          "cycles": 167,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-4": {
+          "reward": -464.4818273114529,
+          "joint_pass": 0.8247787610619469,
+          "cycles": 243,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-1": {
+          "reward": -150.69354657176314,
+          "joint_pass": 0.543859649122807,
+          "cycles": 62,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-2": {
+          "reward": -276.61355950648124,
+          "joint_pass": 0.8494318181818182,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-3": {
+          "reward": -312.35065050244873,
+          "joint_pass": 0.5766666666666667,
+          "cycles": 106,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-4": {
+          "reward": -288.2447500557885,
+          "joint_pass": 0.7677419354838709,
+          "cycles": 148,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-1": {
+          "reward": -203.1067534309289,
+          "joint_pass": 0.7122641509433962,
+          "cycles": 94,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-2": {
+          "reward": -329.8510566917802,
+          "joint_pass": 0.8329048843187661,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-3": {
+          "reward": -370.51352956155813,
+          "joint_pass": 0.656441717791411,
+          "cycles": 131,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-4": {
+          "reward": -293.4855241718382,
+          "joint_pass": 0.9139240506329114,
+          "cycles": 244,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-1": {
+          "reward": -131.9929003613222,
+          "joint_pass": 0.8367346938775511,
+          "cycles": 86,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-2": {
+          "reward": -142.51042804713845,
+          "joint_pass": 0.6115107913669064,
+          "cycles": 49,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-3": {
+          "reward": -288.39209144531844,
+          "joint_pass": 0.7801047120418848,
+          "cycles": 232,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-4": {
+          "reward": -207.4027979827162,
+          "joint_pass": 0.8125,
+          "cycles": 90,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-1": {
+          "reward": -206.34933456944304,
+          "joint_pass": 0.7490636704119851,
+          "cycles": 101,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-2": {
+          "reward": -230.7571956941833,
+          "joint_pass": 0.6513761467889908,
+          "cycles": 89,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-3": {
+          "reward": -190.39189734321184,
+          "joint_pass": 0.7350427350427351,
+          "cycles": 104,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-4": {
+          "reward": -205.68164596195095,
+          "joint_pass": 0.7583333333333333,
+          "cycles": 103,
+          "all_arrived": true
+        }
+      }
+    },
+    "mappo": {
+      "mean_reward": -236.5790384295982,
+      "mean_joint_pass": 0.6086528501641374,
+      "mean_cycles": 94.75,
+      "all_arrived_tasks": 24,
+      "tasks": {
+        "test-map-1-service-task-1": {
+          "reward": -205.0183930683574,
+          "joint_pass": 0.5409090909090909,
+          "cycles": 78,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-2": {
+          "reward": -190.68975382220506,
+          "joint_pass": 0.5632183908045977,
+          "cycles": 64,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-3": {
+          "reward": -250.00203609475156,
+          "joint_pass": 0.6233766233766234,
+          "cycles": 117,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-4": {
+          "reward": -231.94345208630946,
+          "joint_pass": 0.6,
+          "cycles": 106,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-1": {
+          "reward": -159.97556203666588,
+          "joint_pass": 0.525,
+          "cycles": 65,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-2": {
+          "reward": -429.2362746031104,
+          "joint_pass": 0.3664383561643836,
+          "cycles": 101,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-3": {
+          "reward": -261.09846060270297,
+          "joint_pass": 0.4536082474226804,
+          "cycles": 70,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-4": {
+          "reward": -380.02783990627864,
+          "joint_pass": 0.5777777777777777,
+          "cycles": 108,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-1": {
+          "reward": -155.67662981767228,
+          "joint_pass": 0.5355191256830601,
+          "cycles": 67,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-2": {
+          "reward": -139.15142840644813,
+          "joint_pass": 0.647887323943662,
+          "cycles": 57,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-3": {
+          "reward": -314.4610625624959,
+          "joint_pass": 0.45188284518828453,
+          "cycles": 96,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-4": {
+          "reward": -254.5205635335415,
+          "joint_pass": 0.5242718446601942,
+          "cycles": 82,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-1": {
+          "reward": -213.52439992812722,
+          "joint_pass": 0.7024793388429752,
+          "cycles": 124,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-2": {
+          "reward": -238.6965594018395,
+          "joint_pass": 0.6826086956521739,
+          "cycles": 114,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-3": {
+          "reward": -368.018823955493,
+          "joint_pass": 0.5322033898305085,
+          "cycles": 113,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-4": {
+          "reward": -172.53506277890955,
+          "joint_pass": 0.8208955223880597,
+          "cycles": 107,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-1": {
+          "reward": -195.57405949587368,
+          "joint_pass": 0.7069767441860465,
+          "cycles": 104,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-2": {
+          "reward": -138.4750547046059,
+          "joint_pass": 0.6808510638297872,
+          "cycles": 49,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-3": {
+          "reward": -197.6034684251251,
+          "joint_pass": 0.8083623693379791,
+          "cycles": 147,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-4": {
+          "reward": -250.96724762739132,
+          "joint_pass": 0.6768060836501901,
+          "cycles": 92,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-1": {
+          "reward": -241.4945738458468,
+          "joint_pass": 0.7035573122529645,
+          "cycles": 96,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-2": {
+          "reward": -253.94533028274714,
+          "joint_pass": 0.5384615384615384,
+          "cycles": 95,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-3": {
+          "reward": -235.0083670810307,
+          "joint_pass": 0.6825396825396826,
+          "cycles": 120,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-4": {
+          "reward": -200.25251824282802,
+          "joint_pass": 0.6620370370370371,
+          "cycles": 102,
+          "all_arrived": true
+        }
+      }
+    },
+    "qmix": {
+      "mean_reward": -399.7507939937465,
+      "mean_joint_pass": 0.6822834446933683,
+      "mean_cycles": 198.04166666666666,
+      "all_arrived_tasks": 24,
+      "tasks": {
+        "test-map-1-service-task-1": {
+          "reward": -214.72882156946432,
+          "joint_pass": 0.5941422594142259,
+          "cycles": 81,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-2": {
+          "reward": -523.1087916187107,
+          "joint_pass": 0.5095890410958904,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-3": {
+          "reward": -363.38333935608773,
+          "joint_pass": 0.8571428571428571,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-4": {
+          "reward": -243.40665038875963,
+          "joint_pass": 0.8856447688564477,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-1": {
+          "reward": -130.9119356567266,
+          "joint_pass": 0.558282208588957,
+          "cycles": 65,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-2": {
+          "reward": -1018.1378700067435,
+          "joint_pass": 0.49206349206349204,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-3": {
+          "reward": -271.20502510506964,
+          "joint_pass": 0.6498054474708171,
+          "cycles": 138,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-4": {
+          "reward": -900.8234260718858,
+          "joint_pass": 0.5978112175102599,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-1": {
+          "reward": -182.957216595262,
+          "joint_pass": 0.5333333333333333,
+          "cycles": 71,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-2": {
+          "reward": -285.25569555560037,
+          "joint_pass": 0.7727272727272727,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-3": {
+          "reward": -798.0115182661074,
+          "joint_pass": 0.4539130434782609,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-4": {
+          "reward": -415.7335192317236,
+          "joint_pass": 0.48533333333333334,
+          "cycles": 168,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-1": {
+          "reward": -509.4638789400491,
+          "joint_pass": 0.8209982788296041,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-2": {
+          "reward": -296.32045991803665,
+          "joint_pass": 0.7857142857142857,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-3": {
+          "reward": -329.5541293694935,
+          "joint_pass": 0.7210031347962382,
+          "cycles": 121,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-4": {
+          "reward": -196.73497064896048,
+          "joint_pass": 0.7674418604651163,
+          "cycles": 112,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-1": {
+          "reward": -297.87709447099206,
+          "joint_pass": 0.8164893617021277,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-2": {
+          "reward": -157.18914338030652,
+          "joint_pass": 0.6013513513513513,
+          "cycles": 53,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-3": {
+          "reward": -354.3852171417183,
+          "joint_pass": 0.8054919908466819,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-4": {
+          "reward": -626.009265635607,
+          "joint_pass": 0.7984293193717278,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-1": {
+          "reward": -357.8750903477382,
+          "joint_pass": 0.8348968105065666,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-2": {
+          "reward": -500.65304193290103,
+          "joint_pass": 0.6312217194570136,
+          "cycles": 256,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-3": {
+          "reward": -210.4219467061401,
+          "joint_pass": 0.6565217391304348,
+          "cycles": 104,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-4": {
+          "reward": -409.87100793583187,
+          "joint_pass": 0.7454545454545455,
+          "cycles": 256,
+          "all_arrived": true
+        }
+      }
+    },
+    "ippo": {
+      "mean_reward": -237.6196219375627,
+      "mean_joint_pass": 0.6180753654885036,
+      "mean_cycles": 98.75,
+      "all_arrived_tasks": 24,
+      "tasks": {
+        "test-map-1-service-task-1": {
+          "reward": -197.62615499642183,
+          "joint_pass": 0.5945945945945946,
+          "cycles": 82,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-2": {
+          "reward": -141.7523206919453,
+          "joint_pass": 0.5868263473053892,
+          "cycles": 69,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-3": {
+          "reward": -233.38168992896883,
+          "joint_pass": 0.6638655462184874,
+          "cycles": 132,
+          "all_arrived": true
+        },
+        "test-map-1-service-task-4": {
+          "reward": -147.44636252862662,
+          "joint_pass": 0.7945205479452054,
+          "cycles": 100,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-1": {
+          "reward": -189.19383159983295,
+          "joint_pass": 0.7777777777777778,
+          "cycles": 186,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-2": {
+          "reward": -445.5190423200061,
+          "joint_pass": 0.3710247349823322,
+          "cycles": 104,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-3": {
+          "reward": -257.58246067622736,
+          "joint_pass": 0.49230769230769234,
+          "cycles": 71,
+          "all_arrived": true
+        },
+        "test-map-2-service-task-4": {
+          "reward": -428.8522082911033,
+          "joint_pass": 0.5638629283489096,
+          "cycles": 123,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-1": {
+          "reward": -176.6922976098123,
+          "joint_pass": 0.5222222222222223,
+          "cycles": 63,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-2": {
+          "reward": -190.54208633560688,
+          "joint_pass": 0.4968944099378882,
+          "cycles": 68,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-3": {
+          "reward": -345.14441299500413,
+          "joint_pass": 0.4186046511627907,
+          "cycles": 100,
+          "all_arrived": true
+        },
+        "test-map-3-service-task-4": {
+          "reward": -266.5546922415553,
+          "joint_pass": 0.5670995670995671,
+          "cycles": 91,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-1": {
+          "reward": -211.9159870707298,
+          "joint_pass": 0.7260869565217392,
+          "cycles": 94,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-2": {
+          "reward": -271.03235983565503,
+          "joint_pass": 0.5833333333333334,
+          "cycles": 125,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-3": {
+          "reward": -357.4934945463132,
+          "joint_pass": 0.6,
+          "cycles": 121,
+          "all_arrived": true
+        },
+        "test-map-4-service-task-4": {
+          "reward": -172.50856012116796,
+          "joint_pass": 0.7755102040816326,
+          "cycles": 108,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-1": {
+          "reward": -186.6850198418005,
+          "joint_pass": 0.7093596059113301,
+          "cycles": 94,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-2": {
+          "reward": -148.36452723289716,
+          "joint_pass": 0.6027397260273972,
+          "cycles": 50,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-3": {
+          "reward": -180.83270753509166,
+          "joint_pass": 0.7478632478632479,
+          "cycles": 90,
+          "all_arrived": true
+        },
+        "test-map-5-service-task-4": {
+          "reward": -248.10927194338456,
+          "joint_pass": 0.6436781609195402,
+          "cycles": 93,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-1": {
+          "reward": -233.2824750602955,
+          "joint_pass": 0.7757352941176471,
+          "cycles": 114,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-2": {
+          "reward": -259.59889654019537,
+          "joint_pass": 0.4608294930875576,
+          "cycles": 88,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-3": {
+          "reward": -205.91521669906504,
+          "joint_pass": 0.7257383966244726,
+          "cycles": 107,
+          "all_arrived": true
+        },
+        "test-map-6-service-task-4": {
+          "reward": -206.8448498597979,
+          "joint_pass": 0.6333333333333333,
+          "cycles": 97,
+          "all_arrived": true
+        }
+      }
+    }
+  }
+}

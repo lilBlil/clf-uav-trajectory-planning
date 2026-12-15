@@ -1,0 +1,70 @@
+{
+  "counterfactual": {
+    "final_validation_reward": -79.91778279410644,
+    "last_three_round_mean_reward": -80.22020889119527,
+    "heldout": {
+      "mean_reward": -127.24945495455047,
+      "by_layout": {
+        "test-map-1": -86.78968327695799,
+        "test-map-2": -145.60234919039752,
+        "test-map-3": -174.57158521839872,
+        "test-map-4": -106.36733274728432,
+        "test-map-5": -121.017260844064,
+        "test-map-6": -129.14851845020027
+      },
+      "all_arrived": 24,
+      "tasks": 24
+    }
+  },
+  "mappo": {
+    "final_validation_reward": -80.65194049408126,
+    "last_three_round_mean_reward": -80.46336347880646,
+    "heldout": {
+      "mean_reward": -113.71401718507292,
+      "by_layout": {
+        "test-map-1": -86.06811177839755,
+        "test-map-2": -154.4401661869443,
+        "test-map-3": -118.71316689015019,
+        "test-map-4": -137.75647752401127,
+        "test-map-5": -86.96835140136153,
+        "test-map-6": -98.33782932957267
+      },
+      "all_arrived": 24,
+      "tasks": 24
+    }
+  },
+  "ippo": {
+    "final_validation_reward": -80.60957467441186,
+    "last_three_round_mean_reward": -80.34200049469472,
+    "heldout": {
+      "mean_reward": -108.42296335402077,
+      "by_layout": {
+        "test-map-1": -85.6352914770677,
+        "test-map-2": -154.37291257543512,
+        "test-map-3": -119.13384046439472,
+        "test-map-4": -105.87944005828211,
+        "test-map-5": -87.37955642617487,
+        "test-map-6": -98.13673912277005
+      },
+      "all_arrived": 24,
+      "tasks": 24
+    }
+  },
+  "qmix": {
+    "final_validation_reward": -83.9898806475478,
+    "last_three_round_mean_reward": -83.02319765340253,
+    "heldout": {
+      "mean_reward": -127.81467715237329,
+      "by_layout": {
+        "test-map-1": -87.64721562727485,
+        "test-map-2": -190.66898188067498,
+        "test-map-3": -128.19215734531457,
+        "test-map-4": -147.27108365132176,
+        "test-map-5": -105.03832196625987,
+        "test-map-6": -108.0703024433937
+      },
+      "all_arrived": 24,
+      "tasks": 24
+    }
+  }
+}

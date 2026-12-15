@@ -68,3 +68,15 @@ class Safety:
         else:
             executed = actions.copy()
         return SafetyResult(executed, destinations, actions != executed, float(distances.min(initial=np.inf)))
+
+    def apply_batch(self, voxels, actions):
+        """Check alternative joint actions from a common starting configuration."""
+        starts = self.geometry.positions[voxels]
+        destinations = self.geometry.adjacent[voxels, actions]
+        if np.any(destinations < 0):
+            raise ValueError("Safety received a move outside the single-UAV feasible graph")
+        distances = self._distances(starts, self.geometry.positions[destinations]).min(axis=-1, initial=np.inf)
+        untouched = np.zeros(len(voxels), dtype=bool)
+        return [self.apply(voxels, alternative) if distance < self.threshold else
+                SafetyResult(alternative, destination, untouched, float(distance))
+                for alternative, destination, distance in zip(actions, destinations, distances, strict=True)]

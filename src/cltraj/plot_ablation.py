@@ -10,16 +10,17 @@ from matplotlib.patches import Patch
 import numpy as np
 
 from .ablation import AblationArchive, FIELDS, FULL, MASKED, aggregate
+from .plot_comparison import MAP_POLICY_LABEL
 from .plot_paper import DOUBLE_COLUMN, FlightTrace, UAV_STYLES, _draw_city, _paper_axis, _save, plt, trajectory_figure
 from .records import write_json
 
 
 METHODS = (
-    (MASKED, "LCF masked", "#a96b48", "--"),
-    (FULL, "LCF MAPPO", "#285b9b", "-"),
+    (MASKED, "Map features masked", "#a96b48", "--"),
+    (FULL, MAP_POLICY_LABEL, "#285b9b", "-"),
 )
 CASE_LABELS = ("多布局测试集", "交叉任务 A", "交叉任务 B")
-GROUP_LABELS = {MASKED: "指纹置零组", FULL: "完整指纹组"}
+GROUP_LABELS = {MASKED: "服务特征置零组", FULL: "完整地图辅助组"}
 TABLE_HEADERS = (
     "平均下行速率（Mbit/s）", "平均三维 PEB（m）", "通定联合达标率（%）", "不可定位比例（%）",
     "最长连续定位未达标时长（s）", "任务用时（s）", "平均单机航程（m）",
@@ -41,9 +42,11 @@ def export_tables(directory, archive, summary, by_task, records):
     seeds = "、".join(map(str, archive.seeds))
     headers = ("测试任务", "组别", *TABLE_HEADERS)
     lines = [
-        "# 指纹地图消融性能",
+        "# 通定服务地图消融性能",
         "",
         f"结果为种子 {seeds} 的配对均值。多布局测试集先在各布局内汇总任务，再按布局等权。",
+        "",
+        f"完整地图辅助组使用 {MAP_POLICY_LABEL} 的完整流程。服务特征置零组将候选通定服务特征置零。",
         "",
         "| " + " | ".join(headers) + " |",
         "|---|---|" + "---:|" * len(FIELDS),
@@ -64,13 +67,13 @@ def export_tables(directory, archive, summary, by_task, records):
     csv_fields = [key.removesuffix("_rate") + "_pct" if key in PERCENT_FIELDS else key for key in FIELDS]
     with (directory / "per_run_metrics.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(["seed", "layout", "task", "group", *csv_fields, "planning_seconds"])
+        writer.writerow(["seed", "layout", "task", "group", "group_label", *csv_fields, "planning_seconds"])
         for (seed, task), groups in records.items():
             layout = archive.tasks[task]["scene"]["layout_id"]
             for key, *_ in METHODS:
                 row = groups[key]
                 cells = [None if value is None else f"{value:.6f}" for value in _values(row)]
-                writer.writerow([seed, layout, task, key, *cells, row.get("refinement_seconds", 0)])
+                writer.writerow([seed, layout, task, key, GROUP_LABELS[key], *cells, row.get("refinement_seconds", 0)])
     write_json(directory / "summary.json", {"seeds": list(archive.seeds), "groups": summary, "per_task": by_task})
 
 

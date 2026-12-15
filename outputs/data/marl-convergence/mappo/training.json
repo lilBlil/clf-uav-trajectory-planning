@@ -1,0 +1,18 @@
+{
+  "joint_steps": 16384,
+  "updates": 8,
+  "counterfactual_branches": 0,
+  "counterfactual_seconds": 0.0,
+  "method": "mappo",
+  "seed": 0,
+  "training_seconds": 28.59763909999674,
+  "training_task_episodes": {
+    "service-map-1-task-1": 33,
+    "service-map-1-task-2": 32,
+    "service-map-2-task-1": 33,
+    "service-map-2-task-2": 33,
+    "service-map-3-task-1": 32,
+    "service-map-3-task-2": 33
+  },
+  "checkpoint_sha256": "4f3ec06ced3c750a4f1aea5350061e12c1e7eb10b36596d46212b18197b5f955"
+}

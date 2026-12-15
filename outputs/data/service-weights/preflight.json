@@ -1,0 +1,184 @@
+{
+  "task_suite_sha256": "3986136079e47138352b4d90adea5a1e06f83bf559ab248d11b8e1f663e6cd80",
+  "source_test_suite_sha256": "282ef065d6cc9b19dcf11be18a37ccde121dc5aa588fd4bb747371272c967788",
+  "results": {
+    "train": {
+      "service-map-1-task-1": {
+        "joint_steps": 64,
+        "min_separation_m": 33.8501600193165,
+        "joint_service_pass_rate": 1.0,
+        "endpoint_changes": [
+          {
+            "uav_id": 2,
+            "field": "start_m",
+            "from_m": [
+              67.5,
+              412.5,
+              107.5
+            ],
+            "to_m": [
+              62.5,
+              412.5,
+              107.5
+            ],
+            "shift_m": 5.0
+          }
+        ]
+      },
+      "service-map-1-task-2": {
+        "joint_steps": 64,
+        "min_separation_m": 20.615528128088304,
+        "joint_service_pass_rate": 1.0,
+        "endpoint_changes": [
+          {
+            "uav_id": 1,
+            "field": "goal_m",
+            "from_m": [
+              87.5,
+              357.5,
+              112.5
+            ],
+            "to_m": [
+              82.5,
+              357.5,
+              112.5
+            ],
+            "shift_m": 5.0
+          }
+        ]
+      },
+      "service-map-2-task-1": {
+        "joint_steps": 75,
+        "min_separation_m": 42.720018726587654,
+        "joint_service_pass_rate": 1.0
+      },
+      "service-map-2-task-2": {
+        "joint_steps": 64,
+        "min_separation_m": 17.320508075688775,
+        "joint_service_pass_rate": 1.0,
+        "endpoint_changes": [
+          {
+            "uav_id": 0,
+            "field": "start_m",
+            "from_m": [
+              337.5,
+              402.5,
+              107.5
+            ],
+            "to_m": [
+              337.5,
+              402.5,
+              112.5
+            ],
+            "shift_m": 5.0
+          }
+        ]
+      },
+      "service-map-3-task-1": {
+        "joint_steps": 90,
+        "min_separation_m": 14.142135623730951,
+        "joint_service_pass_rate": 1.0,
+        "endpoint_changes": [
+          {
+            "uav_id": 2,
+            "field": "goal_m",
+            "from_m": [
+              22.5,
+              387.5,
+              97.5
+            ],
+            "to_m": [
+              62.5,
+              307.5,
+              97.5
+            ],
+            "shift_m": 89.44271909999159
+          }
+        ]
+      },
+      "service-map-3-task-2": {
+        "joint_steps": 61,
+        "min_separation_m": 53.103672189407014,
+        "joint_service_pass_rate": 1.0,
+        "endpoint_changes": [
+          {
+            "uav_id": 0,
+            "field": "goal_m",
+            "from_m": [
+              117.5,
+              402.5,
+              102.5
+            ],
+            "to_m": [
+              137.5,
+              397.5,
+              107.5
+            ],
+            "shift_m": 21.213203435596427
+          }
+        ]
+      }
+    },
+    "validation": {
+      "validation-map-1-service-task-1": {
+        "joint_steps": 71,
+        "min_separation_m": 15.0,
+        "joint_service_pass_rate": 1.0,
+        "endpoint_changes": [
+          {
+            "uav_id": 2,
+            "field": "goal_m",
+            "from_m": [
+              302.5,
+              167.5,
+              112.5
+            ],
+            "to_m": [
+              302.5,
+              167.5,
+              107.5
+            ],
+            "shift_m": 5.0
+          }
+        ]
+      },
+      "validation-map-1-service-task-2": {
+        "joint_steps": 99,
+        "min_separation_m": 26.92582403567252,
+        "joint_service_pass_rate": 1.0
+      }
+    },
+    "test": {
+      "test-map-1-service-task-1": {
+        "joint_steps": 78,
+        "min_separation_m": 45.8257569495584,
+        "joint_service_pass_rate": 1.0
+      },
+      "test-map-1-service-task-2": {
+        "joint_steps": 63,
+        "min_separation_m": 67.82329983125268,
+        "joint_service_pass_rate": 1.0
+      },
+      "test-map-2-service-task-1": {
+        "joint_steps": 65,
+        "min_separation_m": 25.0,
+        "joint_service_pass_rate": 1.0
+      },
+      "test-map-2-service-task-2": {
+        "joint_steps": 158,
+        "min_separation_m": 11.785113019775793,
+        "joint_service_pass_rate": 1.0
+      },
+      "test-map-3-service-task-1": {
+        "joint_steps": 62,
+        "min_separation_m": 13.416407864998739,
+        "joint_service_pass_rate": 1.0
+      },
+      "test-map-3-service-task-2": {
+        "joint_steps": 56,
+        "min_separation_m": 31.622776601683793,
+        "joint_service_pass_rate": 1.0
+      }
+    }
+  }
+}

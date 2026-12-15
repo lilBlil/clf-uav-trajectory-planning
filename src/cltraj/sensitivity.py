@@ -1,16 +1,19 @@
 """One-factor CL experiments and PEB checks on frozen main-comparison traces."""
 
 import gzip
+from hashlib import file_digest
 import json
 from zlib import crc32
 
 import numpy as np
 
-from .config import parameter_variant
+from .config import Config, parameter_variant
 from .env import Environment
 from .fingerprint import Fingerprint
+from .geometry import Geometry
 from .positioning import Positioning
-from .records import write_json
+from .radio import Radio
+from .records import write_json, write_json_line
 from .study import METHODS, Study, geometry_only
 from .tasks import TaskWorlds, task_splits
 
@@ -38,10 +41,109 @@ def _reference_cost(settings):
     return rescore
 
 
+def _sync_solver(config, radio, rms_ns):
+    rms_s = rms_ns * 1e-9
+    variant = parameter_variant(config, {"positioning": {
+        "sync_residual_std_s": rms_s, "sync_max_abs_error_s": 2 * rms_s,
+    }})
+    return Positioning(variant, radio)
+
+
+def _sync_metrics(peb, threshold):
+    finite = peb[np.isfinite(peb)]
+    return {"samples": len(peb), "finite_peb_samples": len(finite),
+            "median_finite_peb_m": float(np.median(finite)) if finite.size else None,
+            "peb_p95_m": float(np.quantile(finite, 0.95)) if finite.size else None,
+            "peb_service_pass_rate": float((peb <= threshold).mean()) if peb.size else None}
+
+
+def _archive_sync_residual(main_run, main, output, seeds, values):
+    if tuple(seeds) != (main["seed"],):
+        raise ValueError(f"Use --seed {main['seed']} for this single-seed archive")
+    effective = main_run / "effective_config.json"
+    saved = json.loads(effective.read_text(encoding="utf-8"))
+    config = Config(saved["parameters"], saved["experiment"], effective)
+    _, _, cases, representative = task_splits(config, test_only=True)
+    nominal = round(config["positioning"]["sync_residual_std_s"] * 1e9, 6)
+    if nominal not in values or main["representative_task"] != representative:
+        raise ValueError("The scan must include the nominal setting and use the archived task suite")
+    if set(main["method_trace_dirs"]) != {*METHODS, "geodesic"}:
+        raise ValueError("The cross-layout archive must contain the three comparison methods")
+    manifest = main_run.parent / "sha256.json"
+    stage_prefix = main_run.name + "/"
+    digests = json.loads(manifest.read_text(encoding="utf-8"))
+    for name in ("effective_config.json", "summary.json", "task_suite.json"):
+        with (main_run / name).open("rb") as stream:
+            if file_digest(stream, "sha256").hexdigest() != digests[stage_prefix + name]:
+                raise ValueError(f"Invalid archived checksum for {name}")
+
+    results = {str(value): {method: {} for method in (*METHODS, "geodesic")} for value in values}
+    layouts, geometry = {}, {}
+    nominal_gap = 0.0
+    thresholds = config["fingerprint"]
+    cycle = config["timing"]["cycle_s"]
+    with gzip.open(output / "peb_samples.jsonl.gz", "wt", encoding="utf-8") as stream:
+        for name, case in cases:
+            layout = case["scene"]["layout_id"]
+            layouts[name] = layout
+            if layout not in geometry:
+                radio = Radio(case, Geometry(case, build_adjacency=False))
+                geometry[layout] = radio, {value: _sync_solver(case, radio, value) for value in values}
+            radio, solvers = geometry[layout]
+            for method, trace_location in main["method_trace_dirs"].items():
+                directory = main_run / trace_location
+                if name != representative:
+                    directory = directory / "tasks" / name
+                relative = (directory / "evaluation_steps.jsonl.gz").relative_to(main_run).as_posix()
+                with (main_run / relative).open("rb") as trace:
+                    if file_digest(trace, "sha256").hexdigest() != digests[stage_prefix + relative]:
+                        raise ValueError(f"Invalid archived checksum for {relative}")
+                rows = _trace_rows(directory)
+                active = np.asarray([row["active_before"] for row in rows], dtype=bool)
+                positions = np.asarray([row["position_m"] for row in rows], dtype=float)[active]
+                rates = np.asarray([row["rate_bps"] for row in rows], dtype=float)[active]
+                original = np.asarray([row["peb_m"] for row in rows], dtype=float)[active]
+                points, inverse = np.unique(positions, axis=0, return_inverse=True)
+                gains, los = radio.link_gains(points)
+                histories = {}
+                for value, solver in solvers.items():
+                    peb = solver.pebs(points, gains, los)[inverse]
+                    finite = np.isfinite(peb)
+                    if value == nominal:
+                        np.testing.assert_array_equal(finite, np.isfinite(original))
+                        np.testing.assert_allclose(peb[finite], original[finite], atol=1e-9, rtol=1e-10)
+                        if finite.any():
+                            nominal_gap = max(nominal_gap, float(np.abs(peb[finite] - original[finite]).max()))
+                    timeline = np.full(active.shape, np.nan)
+                    timeline[active] = peb
+                    streak = np.zeros(active.shape[1], dtype=int)
+                    longest = np.zeros_like(streak)
+                    for failed in active & ~(timeline <= thresholds["required_peb_m"]):
+                        streak = np.where(failed, streak + 1, 0)
+                        longest = np.maximum(longest, streak)
+                    results[str(value)][method][name] = {
+                        **_sync_metrics(peb, thresholds["required_peb_m"]),
+                        "joint_service_pass_rate": float(((rates >= thresholds["required_rate_bps"])
+                                                          & (peb <= thresholds["required_peb_m"])).mean()),
+                        "longest_peb_outage_s": float(longest.max() * cycle),
+                        "uav_longest_peb_outage_s": (longest * cycle).tolist(),
+                    }
+                    histories[str(value)] = np.where(np.isfinite(timeline), timeline, None).tolist()
+                write_json_line(stream, {"layout": layout, "task": name, "method": method, "source_trace": relative,
+                                         "steps": [row["step"] for row in rows], "active_before": active.tolist(),
+                                         "peb_m_by_rms_ns": histories})
+    return {"source": main_run.as_posix(), "seed": main["seed"], "layouts": layouts,
+            "cycle_s": cycle, "positioning_threshold_m": thresholds["required_peb_m"],
+            "rms_ns": values, "nominal_rms_ns": nominal, "nominal_max_abs_difference_m": nominal_gap,
+            "mode": "fixed_executed_positions", "by_rms_ns": results}
+
+
 def _sync_residual(config, cache_dir, output, main_run, seeds, values):
     if main_run is None:
         raise ValueError("Synchronization sensitivity requires --main-run with frozen traces")
     main = json.loads((main_run / "summary.json").read_text(encoding="utf-8"))
+    if main["phase"] == "main-frozen-pilot":
+        return _archive_sync_residual(main_run, main, output, seeds, values)
     suite = json.loads((main_run / "task_suite.json").read_text(encoding="utf-8"))
     expected = json.loads((config.source.parent / config.experiment["task_suite"]).read_text(encoding="utf-8"))
     if main["phase"] != "main" or any(suite[key] != expected[key] for key in ("map_layouts", "test")):
@@ -59,18 +161,8 @@ def _sync_residual(config, cache_dir, output, main_run, seeds, values):
             world = study.worlds.get(case)
             gains, los = world.radio.link_gains(points.reshape(-1, 3))
             for value in values:
-                settings = parameter_variant(case, {"positioning": {
-                    "sync_residual_std_s": value * 1e-9, "sync_max_abs_error_s": 2 * value * 1e-9,
-                }})
-                solver = Positioning(settings, world.radio)
-                peb = solver.pebs(points.reshape(-1, 3), gains, los)
-                finite = peb[np.isfinite(peb)]
-                result = {"samples": len(peb), "finite_peb_samples": len(finite),
-                          "median_finite_peb_m": float(np.median(finite)) if len(finite) else None,
-                          "peb_p95_m": float(np.quantile(finite, 0.95)) if len(finite) else None,
-                          "peb_service_pass_rate": float((peb <= settings["fingerprint"]["required_peb_m"]).mean())
-                          if len(peb) else None}
-                results[str(value)].setdefault(label, {})[name] = result
+                peb = _sync_solver(case, world.radio, value).pebs(points.reshape(-1, 3), gains, los)
+                results[str(value)].setdefault(label, {})[name] = _sync_metrics(peb, case["fingerprint"]["required_peb_m"])
     return results
 
 

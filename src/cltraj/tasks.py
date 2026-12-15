@@ -67,8 +67,8 @@ class TaskWorlds:
 
 
 class TrainingTasks:
-    def __init__(self, cases, worlds, seed, *, candidate_fingerprint):
-        self.environments = [(name, Environment(config, worlds.get(config), candidate_fingerprint=candidate_fingerprint))
+    def __init__(self, cases, worlds, seed, *, candidate_fingerprint, environment_class=Environment):
+        self.environments = [(name, environment_class(config, worlds.get(config), candidate_fingerprint=candidate_fingerprint))
                              for name, config in cases]
         self.rng = np.random.default_rng(seed)
         self.order = iter(())
@@ -94,3 +94,6 @@ class TrainingTasks:
 
     def critic_features(self, state):
         return self.current.critic_features(state)
+
+    def counterfactual_outcomes(self, state, candidates):
+        return self.current.counterfactual_outcomes(state, candidates)

@@ -1,0 +1,18 @@
+{
+  "joint_steps": 322533,
+  "optimizer_updates": 80570,
+  "episodes": 4000,
+  "method": "qmix",
+  "seed": 0,
+  "training_wall_seconds": 703.4459637,
+  "round_count": 500,
+  "training_task_episodes": {
+    "service-map-1-task-1": 667,
+    "service-map-1-task-2": 667,
+    "service-map-2-task-1": 667,
+    "service-map-2-task-2": 666,
+    "service-map-3-task-1": 667,
+    "service-map-3-task-2": 666
+  },
+  "checkpoint_sha256": "d9835ee53125aa76c63b624bd888fbd3f11acb672f51fb2077dcd45018d4e745"
+}

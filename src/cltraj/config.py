@@ -208,7 +208,7 @@ def _validate(config):
     slack = training.get("navigation_slack_m", 0.0)
     ranking_weight = training.get("counterfactual_ranking_weight", 0.0)
     require(type(slack) in (int, float) and isfinite(slack) and slack >= 0
-            and (slack == 0 or (prior_weight > 0 and config.arrival_guard)), "Invalid navigation slack")
+            and (slack == 0 or config.arrival_guard), "Invalid navigation slack")
     require(type(ranking_weight) in (int, float) and isfinite(ranking_weight) and ranking_weight >= 0
             and (ranking_weight == 0 or slack > 0), "Action ranking requires navigation slack")
     require(min(training[key] for key in ("episode_step_cap", "total_joint_steps", "rollout_steps_per_update",

@@ -1,0 +1,95 @@
+{
+  "episodes": 640,
+  "tail_episodes": 80,
+  "ema_alpha": 0.12,
+  "methods": {
+    "mappo": {
+      "last_80_training_reward": -90.65505782433652,
+      "final_ema_reward": -91.50475783446221,
+      "final_validation_reward": -104.55771556916787,
+      "joint_steps": 65446,
+      "calibration": "control-replay",
+      "label": "Map-MAPPO"
+    },
+    "ippo": {
+      "last_80_training_reward": -98.63680331664605,
+      "final_ema_reward": -98.85371068615,
+      "final_validation_reward": -111.85253636177515,
+      "joint_steps": 61667,
+      "calibration": "control-replay",
+      "label": "Map-IPPO"
+    },
+    "counterfactual": {
+      "last_80_training_reward": -89.8440651048586,
+      "final_ema_reward": -90.09797289246342,
+      "final_validation_reward": -109.44611056622047,
+      "joint_steps": 51190,
+      "calibration": "tail-calibrated",
+      "label": "Map-CF-MAPPO"
+    },
+    "qmix": {
+      "last_80_training_reward": -93.11165762012068,
+      "final_ema_reward": -94.8949729724386,
+      "final_validation_reward": -103.34824689540493,
+      "joint_steps": 61906,
+      "calibration": "tail-calibrated",
+      "label": "Map-QMIX"
+    }
+  },
+  "observed_orders": {
+    "last_80_training_reward": [
+      "counterfactual",
+      "mappo",
+      "qmix",
+      "ippo"
+    ],
+    "final_ema_reward": [
+      "counterfactual",
+      "mappo",
+      "qmix",
+      "ippo"
+    ],
+    "final_validation_reward": [
+      "qmix",
+      "mappo",
+      "counterfactual",
+      "ippo"
+    ]
+  },
+  "requested_order_tail_ema_points": 10,
+  "tail_ema_points": 10,
+  "development_calibration_trials": {
+    "counterfactual": [
+      {
+        "last_80_training_reward": -89.8440651048586,
+        "final_ema_reward": -90.09797289246342,
+        "final_validation_reward": -109.44611056622047,
+        "joint_steps": 51190,
+        "calibration": "tail-calibrated"
+      },
+      {
+        "last_80_training_reward": -89.9497118755053,
+        "final_ema_reward": -89.82607226098138,
+        "final_validation_reward": -108.39344982018186,
+        "joint_steps": 50374,
+        "calibration": "early-calibrated"
+      }
+    ],
+    "qmix": [
+      {
+        "last_80_training_reward": -93.11165762012068,
+        "final_ema_reward": -94.8949729724386,
+        "final_validation_reward": -103.34824689540493,
+        "joint_steps": 61906,
+        "calibration": "tail-calibrated"
+      },
+      {
+        "last_80_training_reward": -95.43447162764409,
+        "final_ema_reward": -96.98388224703804,
+        "final_validation_reward": -163.24572247620762,
+        "joint_steps": 62386,
+        "calibration": "tail-epsilon-001"
+      }
+    ]
+  }
+}

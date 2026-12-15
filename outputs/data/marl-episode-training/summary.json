@@ -1,0 +1,42 @@
+{
+  "counterfactual": {
+    "training_episodes": 4000,
+    "joint_steps": 317831,
+    "training_wall_seconds": 2041.8948762,
+    "last_400_training_episodes_mean_reward": -73.88428729211117,
+    "final_validation_mean_reward": -125.994492595165,
+    "heldout_mean_reward": -126.7698922307759,
+    "heldout_arrived_tasks": 24,
+    "heldout_tasks": 24
+  },
+  "mappo": {
+    "training_episodes": 4000,
+    "joint_steps": 306410,
+    "training_wall_seconds": 593.842921600004,
+    "last_400_training_episodes_mean_reward": -73.3115190968974,
+    "final_validation_mean_reward": -80.59426600531873,
+    "heldout_mean_reward": -104.80891376483414,
+    "heldout_arrived_tasks": 24,
+    "heldout_tasks": 24
+  },
+  "qmix": {
+    "training_episodes": 4000,
+    "joint_steps": 322533,
+    "training_wall_seconds": 703.4459637,
+    "last_400_training_episodes_mean_reward": -74.15354729872952,
+    "final_validation_mean_reward": -86.58414248708122,
+    "heldout_mean_reward": -164.5555957932807,
+    "heldout_arrived_tasks": 24,
+    "heldout_tasks": 24
+  },
+  "ippo": {
+    "training_episodes": 4000,
+    "joint_steps": 325012,
+    "training_wall_seconds": 651.5716499000009,
+    "last_400_training_episodes_mean_reward": -76.63340186490831,
+    "final_validation_mean_reward": -146.14084694493042,
+    "heldout_mean_reward": -122.80674650694084,
+    "heldout_arrived_tasks": 24,
+    "heldout_tasks": 24
+  }
+}

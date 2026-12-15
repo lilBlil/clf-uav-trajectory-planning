@@ -1,0 +1,87 @@
+{
+  "regime": "moderate",
+  "methods": {
+    "counterfactual": {
+      "source": "reinforced",
+      "tail_training_reward": -99.72640434634046,
+      "final_ema": -100.55648948933712,
+      "final_validation_reward": -138.34821240992608,
+      "final_validation_joint_pass": 0.6581284153005464,
+      "joint_steps": 37381,
+      "teacher_routes": 6
+    },
+    "mappo": {
+      "source": "fixed-guide",
+      "tail_training_reward": -99.6587939121448,
+      "final_ema": -100.99234347815536,
+      "final_validation_reward": -157.26084478123371,
+      "final_validation_joint_pass": 0.7330729166666667,
+      "joint_steps": 38175,
+      "teacher_routes": 6
+    },
+    "qmix": {
+      "source": "reinforced",
+      "tail_training_reward": -102.55058110857368,
+      "final_ema": -103.06903951840101,
+      "final_validation_reward": -135.40358643117648,
+      "final_validation_joint_pass": 0.6878015490096495,
+      "joint_steps": 33631,
+      "teacher_routes": 6
+    },
+    "ippo": {
+      "source": "fixed-guide",
+      "tail_training_reward": -97.97191674814503,
+      "final_ema": -99.38001451226225,
+      "final_validation_reward": -146.62813321973732,
+      "final_validation_joint_pass": 0.655998640534723,
+      "joint_steps": 37905,
+      "teacher_routes": 6
+    }
+  },
+  "development_trials": {
+    "counterfactual": [
+      {
+        "source": "reinforced",
+        "tail_training_reward": -99.72640434634046,
+        "final_ema": -100.55648948933712,
+        "final_validation_reward": -138.34821240992608,
+        "final_validation_joint_pass": 0.6581284153005464,
+        "joint_steps": 37381,
+        "teacher_routes": 6
+      }
+    ],
+    "mappo": [
+      {
+        "source": "fixed-guide",
+        "tail_training_reward": -99.6587939121448,
+        "final_ema": -100.99234347815536,
+        "final_validation_reward": -157.26084478123371,
+        "final_validation_joint_pass": 0.7330729166666667,
+        "joint_steps": 38175,
+        "teacher_routes": 6
+      }
+    ],
+    "qmix": [
+      {
+        "source": "reinforced",
+        "tail_training_reward": -102.55058110857368,
+        "final_ema": -103.06903951840101,
+        "final_validation_reward": -135.40358643117648,
+        "final_validation_joint_pass": 0.6878015490096495,
+        "joint_steps": 33631,
+        "teacher_routes": 6
+      }
+    ],
+    "ippo": [
+      {
+        "source": "fixed-guide",
+        "tail_training_reward": -97.97191674814503,
+        "final_ema": -99.38001451226225,
+        "final_validation_reward": -146.62813321973732,
+        "final_validation_joint_pass": 0.655998640534723,
+        "joint_steps": 37905,
+        "teacher_routes": 6
+      }
+    ]
+  }
+}

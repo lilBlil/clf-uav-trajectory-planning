@@ -1,0 +1,3095 @@
+{
+  "phase": "sensitivity",
+  "factors": {
+    "sync-residual": {
+      "source": "outputs/data/generalization/6x4",
+      "seed": 0,
+      "layouts": {
+        "test-map-1-service-task-1": "test-map-1",
+        "test-map-1-service-task-2": "test-map-1",
+        "test-map-1-service-task-3": "test-map-1",
+        "test-map-1-service-task-4": "test-map-1",
+        "test-map-2-service-task-1": "test-map-2",
+        "test-map-2-service-task-2": "test-map-2",
+        "test-map-2-service-task-3": "test-map-2",
+        "test-map-2-service-task-4": "test-map-2",
+        "test-map-3-service-task-1": "test-map-3",
+        "test-map-3-service-task-2": "test-map-3",
+        "test-map-3-service-task-3": "test-map-3",
+        "test-map-3-service-task-4": "test-map-3",
+        "test-map-4-service-task-1": "test-map-4",
+        "test-map-4-service-task-2": "test-map-4",
+        "test-map-4-service-task-3": "test-map-4",
+        "test-map-4-service-task-4": "test-map-4",
+        "test-map-5-service-task-1": "test-map-5",
+        "test-map-5-service-task-2": "test-map-5",
+        "test-map-5-service-task-3": "test-map-5",
+        "test-map-5-service-task-4": "test-map-5",
+        "test-map-6-service-task-1": "test-map-6",
+        "test-map-6-service-task-2": "test-map-6",
+        "test-map-6-service-task-3": "test-map-6",
+        "test-map-6-service-task-4": "test-map-6"
+      },
+      "cycle_s": 3.0,
+      "positioning_threshold_m": 50.0,
+      "rms_ns": [
+        20,
+        50,
+        100
+      ],
+      "nominal_rms_ns": 20.0,
+      "nominal_max_abs_difference_m": 0.0,
+      "mode": "fixed_executed_positions",
+      "by_rms_ns": {
+        "20": {
+          "counterfactual_mappo": {
+            "test-map-1-service-task-1": {
+              "samples": 213,
+              "finite_peb_samples": 213,
+              "median_finite_peb_m": 14.84612837166807,
+              "peb_p95_m": 20.56303951732191,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-1-service-task-2": {
+              "samples": 166,
+              "finite_peb_samples": 166,
+              "median_finite_peb_m": 15.323532010885625,
+              "peb_p95_m": 20.549135906762714,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-1-service-task-3": {
+              "samples": 256,
+              "finite_peb_samples": 256,
+              "median_finite_peb_m": 17.970797373662833,
+              "peb_p95_m": 36.249637564536464,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-1-service-task-4": {
+              "samples": 208,
+              "finite_peb_samples": 208,
+              "median_finite_peb_m": 15.320741409051283,
+              "peb_p95_m": 33.51771733229856,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-1": {
+              "samples": 158,
+              "finite_peb_samples": 158,
+              "median_finite_peb_m": 16.583513123366473,
+              "peb_p95_m": 20.552482626477182,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-2": {
+              "samples": 433,
+              "finite_peb_samples": 433,
+              "median_finite_peb_m": 22.027802104620303,
+              "peb_p95_m": 34.20763143572051,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-3": {
+              "samples": 383,
+              "finite_peb_samples": 383,
+              "median_finite_peb_m": 21.387516655267028,
+              "peb_p95_m": 30.334334920131447,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-4": {
+              "samples": 400,
+              "finite_peb_samples": 400,
+              "median_finite_peb_m": 21.550398500202142,
+              "peb_p95_m": 32.94929196450078,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-1": {
+              "samples": 170,
+              "finite_peb_samples": 170,
+              "median_finite_peb_m": 16.737660361604387,
+              "peb_p95_m": 26.642661943181913,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-2": {
+              "samples": 152,
+              "finite_peb_samples": 152,
+              "median_finite_peb_m": 16.81776687221916,
+              "peb_p95_m": 23.246186353951995,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-3": {
+              "samples": 337,
+              "finite_peb_samples": 337,
+              "median_finite_peb_m": 18.231459184589482,
+              "peb_p95_m": 34.42269900631371,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-4": {
+              "samples": 211,
+              "finite_peb_samples": 211,
+              "median_finite_peb_m": 19.2038827996265,
+              "peb_p95_m": 38.656761474560184,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-1": {
+              "samples": 218,
+              "finite_peb_samples": 218,
+              "median_finite_peb_m": 17.237332273461647,
+              "peb_p95_m": 40.78415436164651,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-2": {
+              "samples": 270,
+              "finite_peb_samples": 270,
+              "median_finite_peb_m": 16.649799450618083,
+              "peb_p95_m": 35.04689508302192,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-3": {
+              "samples": 345,
+              "finite_peb_samples": 345,
+              "median_finite_peb_m": 16.78658399580804,
+              "peb_p95_m": 36.95104715304908,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-4": {
+              "samples": 214,
+              "finite_peb_samples": 214,
+              "median_finite_peb_m": 17.63262826461922,
+              "peb_p95_m": 36.955652761228166,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-1": {
+              "samples": 194,
+              "finite_peb_samples": 194,
+              "median_finite_peb_m": 17.459410297598897,
+              "peb_p95_m": 27.92049944439836,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-2": {
+              "samples": 156,
+              "finite_peb_samples": 156,
+              "median_finite_peb_m": 17.601723391055458,
+              "peb_p95_m": 37.13196498317706,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-3": {
+              "samples": 226,
+              "finite_peb_samples": 226,
+              "median_finite_peb_m": 18.422862926208083,
+              "peb_p95_m": 28.48943761045436,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-4": {
+              "samples": 254,
+              "finite_peb_samples": 254,
+              "median_finite_peb_m": 19.17832774100596,
+              "peb_p95_m": 38.39281869683737,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-1": {
+              "samples": 237,
+              "finite_peb_samples": 237,
+              "median_finite_peb_m": 16.67207191771898,
+              "peb_p95_m": 32.0242929763693,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-2": {
+              "samples": 257,
+              "finite_peb_samples": 257,
+              "median_finite_peb_m": 16.643079588472034,
+              "peb_p95_m": 29.589276405489116,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-3": {
+              "samples": 242,
+              "finite_peb_samples": 242,
+              "median_finite_peb_m": 17.844819100028296,
+              "peb_p95_m": 43.66572007002859,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-4": {
+              "samples": 224,
+              "finite_peb_samples": 224,
+              "median_finite_peb_m": 16.174224948433668,
+              "peb_p95_m": 20.933643173238078,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "murm_astar": {
+            "test-map-1-service-task-1": {
+              "samples": 213,
+              "finite_peb_samples": 213,
+              "median_finite_peb_m": 14.993778284393578,
+              "peb_p95_m": 21.782960378798187,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-1-service-task-2": {
+              "samples": 166,
+              "finite_peb_samples": 166,
+              "median_finite_peb_m": 15.021806643558392,
+              "peb_p95_m": 23.052660703297278,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-1-service-task-3": {
+              "samples": 256,
+              "finite_peb_samples": 256,
+              "median_finite_peb_m": 19.822248545364936,
+              "peb_p95_m": 38.282424759610244,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-1-service-task-4": {
+              "samples": 207,
+              "finite_peb_samples": 207,
+              "median_finite_peb_m": 15.43141692421908,
+              "peb_p95_m": 34.53358518854151,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-1": {
+              "samples": 158,
+              "finite_peb_samples": 158,
+              "median_finite_peb_m": 16.806859051232443,
+              "peb_p95_m": 26.61693825374309,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-2": {
+              "samples": 432,
+              "finite_peb_samples": 432,
+              "median_finite_peb_m": 21.966860446129715,
+              "peb_p95_m": 35.83979889719347,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-3": {
+              "samples": 383,
+              "finite_peb_samples": 383,
+              "median_finite_peb_m": 21.702127252627843,
+              "peb_p95_m": 31.63219973843273,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-4": {
+              "samples": 400,
+              "finite_peb_samples": 400,
+              "median_finite_peb_m": 21.52790144623642,
+              "peb_p95_m": 35.060490191091944,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-1": {
+              "samples": 169,
+              "finite_peb_samples": 169,
+              "median_finite_peb_m": 16.571770158572708,
+              "peb_p95_m": 29.308583180679992,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-2": {
+              "samples": 152,
+              "finite_peb_samples": 152,
+              "median_finite_peb_m": 16.625285822164628,
+              "peb_p95_m": 26.211192174451224,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-3": {
+              "samples": 337,
+              "finite_peb_samples": 337,
+              "median_finite_peb_m": 19.18594604538576,
+              "peb_p95_m": 38.90348844544859,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-4": {
+              "samples": 211,
+              "finite_peb_samples": 211,
+              "median_finite_peb_m": 18.15309814215788,
+              "peb_p95_m": 39.53086763706318,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-1": {
+              "samples": 218,
+              "finite_peb_samples": 218,
+              "median_finite_peb_m": 17.367544862519008,
+              "peb_p95_m": 41.996537503150556,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-2": {
+              "samples": 269,
+              "finite_peb_samples": 269,
+              "median_finite_peb_m": 16.77553228624461,
+              "peb_p95_m": 36.0705344037225,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-3": {
+              "samples": 345,
+              "finite_peb_samples": 345,
+              "median_finite_peb_m": 17.254054843760006,
+              "peb_p95_m": 37.6968290768339,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-4": {
+              "samples": 214,
+              "finite_peb_samples": 214,
+              "median_finite_peb_m": 17.517280826670127,
+              "peb_p95_m": 37.23852603208719,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-1": {
+              "samples": 194,
+              "finite_peb_samples": 194,
+              "median_finite_peb_m": 17.91727252771311,
+              "peb_p95_m": 28.77164916586305,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-2": {
+              "samples": 156,
+              "finite_peb_samples": 156,
+              "median_finite_peb_m": 18.69480652655438,
+              "peb_p95_m": 37.39200535573953,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-3": {
+              "samples": 226,
+              "finite_peb_samples": 226,
+              "median_finite_peb_m": 17.819512996257984,
+              "peb_p95_m": 29.205438980647436,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-4": {
+              "samples": 254,
+              "finite_peb_samples": 254,
+              "median_finite_peb_m": 20.170248096324478,
+              "peb_p95_m": 39.933192390499315,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-1": {
+              "samples": 235,
+              "finite_peb_samples": 235,
+              "median_finite_peb_m": 16.786811614183776,
+              "peb_p95_m": 41.51708434616455,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-2": {
+              "samples": 257,
+              "finite_peb_samples": 257,
+              "median_finite_peb_m": 17.04928962106715,
+              "peb_p95_m": 30.250901200313425,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-3": {
+              "samples": 241,
+              "finite_peb_samples": 241,
+              "median_finite_peb_m": 18.41886348737377,
+              "peb_p95_m": 44.38614503917248,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-4": {
+              "samples": 224,
+              "finite_peb_samples": 224,
+              "median_finite_peb_m": 16.471986323889563,
+              "peb_p95_m": 23.702279436243728,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "geodesic": {
+            "test-map-1-service-task-1": {
+              "samples": 213,
+              "finite_peb_samples": 213,
+              "median_finite_peb_m": 15.763342290610332,
+              "peb_p95_m": 32.49296586796451,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-1-service-task-2": {
+              "samples": 166,
+              "finite_peb_samples": 166,
+              "median_finite_peb_m": 14.942817990542164,
+              "peb_p95_m": 22.205887500185327,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-1-service-task-3": {
+              "samples": 256,
+              "finite_peb_samples": 256,
+              "median_finite_peb_m": 21.785186456129836,
+              "peb_p95_m": 39.77851225408877,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-1-service-task-4": {
+              "samples": 208,
+              "finite_peb_samples": 208,
+              "median_finite_peb_m": 17.838976312867278,
+              "peb_p95_m": 38.44663753165368,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-1": {
+              "samples": 158,
+              "finite_peb_samples": 158,
+              "median_finite_peb_m": 17.72362522104088,
+              "peb_p95_m": 39.134261839625495,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-2": {
+              "samples": 432,
+              "finite_peb_samples": 432,
+              "median_finite_peb_m": 24.392057706828645,
+              "peb_p95_m": 44.37606028787285,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-3": {
+              "samples": 383,
+              "finite_peb_samples": 383,
+              "median_finite_peb_m": 21.89074239604782,
+              "peb_p95_m": 40.185158077156494,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-2-service-task-4": {
+              "samples": 401,
+              "finite_peb_samples": 401,
+              "median_finite_peb_m": 22.69067291948124,
+              "peb_p95_m": 43.020308875850915,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-1": {
+              "samples": 173,
+              "finite_peb_samples": 173,
+              "median_finite_peb_m": 16.38529693222114,
+              "peb_p95_m": 25.048914828308074,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-2": {
+              "samples": 152,
+              "finite_peb_samples": 152,
+              "median_finite_peb_m": 19.37121604768924,
+              "peb_p95_m": 35.13338744571345,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-3": {
+              "samples": 340,
+              "finite_peb_samples": 340,
+              "median_finite_peb_m": 20.912336413493232,
+              "peb_p95_m": 43.41583340783731,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-3-service-task-4": {
+              "samples": 212,
+              "finite_peb_samples": 212,
+              "median_finite_peb_m": 20.19066483340655,
+              "peb_p95_m": 41.16857599390808,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-1": {
+              "samples": 221,
+              "finite_peb_samples": 221,
+              "median_finite_peb_m": 17.697618100117886,
+              "peb_p95_m": 42.97715729612834,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-2": {
+              "samples": 269,
+              "finite_peb_samples": 269,
+              "median_finite_peb_m": 17.486379329963228,
+              "peb_p95_m": 39.623289334003466,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-3": {
+              "samples": 345,
+              "finite_peb_samples": 345,
+              "median_finite_peb_m": 17.65523507591666,
+              "peb_p95_m": 39.35042716972852,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-4-service-task-4": {
+              "samples": 214,
+              "finite_peb_samples": 214,
+              "median_finite_peb_m": 17.931678102951373,
+              "peb_p95_m": 36.989740037052805,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-1": {
+              "samples": 194,
+              "finite_peb_samples": 194,
+              "median_finite_peb_m": 18.1001971678255,
+              "peb_p95_m": 35.538188739867984,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-2": {
+              "samples": 156,
+              "finite_peb_samples": 156,
+              "median_finite_peb_m": 19.076518523538702,
+              "peb_p95_m": 41.092028336588086,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-3": {
+              "samples": 227,
+              "finite_peb_samples": 227,
+              "median_finite_peb_m": 20.483658495290914,
+              "peb_p95_m": 40.279591601494715,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-5-service-task-4": {
+              "samples": 254,
+              "finite_peb_samples": 254,
+              "median_finite_peb_m": 19.62827974304139,
+              "peb_p95_m": 42.1736761266362,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-1": {
+              "samples": 237,
+              "finite_peb_samples": 237,
+              "median_finite_peb_m": 17.988365985799486,
+              "peb_p95_m": 42.386281019985155,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-2": {
+              "samples": 257,
+              "finite_peb_samples": 257,
+              "median_finite_peb_m": 17.907666787202576,
+              "peb_p95_m": 34.10417470389256,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-3": {
+              "samples": 241,
+              "finite_peb_samples": 241,
+              "median_finite_peb_m": 21.02517131705186,
+              "peb_p95_m": 47.61566144155659,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "test-map-6-service-task-4": {
+              "samples": 224,
+              "finite_peb_samples": 224,
+              "median_finite_peb_m": 18.051665423337525,
+              "peb_p95_m": 32.79431695413601,
+              "peb_service_pass_rate": 1.0,
+              "joint_service_pass_rate": 1.0,
+              "longest_peb_outage_s": 0.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "50": {
+          "counterfactual_mappo": {
+            "test-map-1-service-task-1": {
+              "samples": 213,
+              "finite_peb_samples": 213,
+              "median_finite_peb_m": 37.11531905377573,
+              "peb_p95_m": 51.40734174689567,
+              "peb_service_pass_rate": 0.9342723004694836,
+              "joint_service_pass_rate": 0.9342723004694836,
+              "longest_peb_outage_s": 21.0,
+              "uav_longest_peb_outage_s": [
+                21.0,
+                3.0,
+                18.0
+              ]
+            },
+            "test-map-1-service-task-2": {
+              "samples": 166,
+              "finite_peb_samples": 166,
+              "median_finite_peb_m": 38.308723592919264,
+              "peb_p95_m": 51.372633550057216,
+              "peb_service_pass_rate": 0.9156626506024096,
+              "joint_service_pass_rate": 0.9156626506024096,
+              "longest_peb_outage_s": 36.0,
+              "uav_longest_peb_outage_s": [
+                6.0,
+                0.0,
+                36.0
+              ]
+            },
+            "test-map-1-service-task-3": {
+              "samples": 256,
+              "finite_peb_samples": 256,
+              "median_finite_peb_m": 44.92697961527065,
+              "peb_p95_m": 90.6240846098316,
+              "peb_service_pass_rate": 0.55859375,
+              "joint_service_pass_rate": 0.55859375,
+              "longest_peb_outage_s": 90.0,
+              "uav_longest_peb_outage_s": [
+                90.0,
+                30.0,
+                24.0
+              ]
+            },
+            "test-map-1-service-task-4": {
+              "samples": 208,
+              "finite_peb_samples": 208,
+              "median_finite_peb_m": 38.30170749724556,
+              "peb_p95_m": 83.79380955027548,
+              "peb_service_pass_rate": 0.7355769230769231,
+              "joint_service_pass_rate": 0.7355769230769231,
+              "longest_peb_outage_s": 87.0,
+              "uav_longest_peb_outage_s": [
+                87.0,
+                27.0,
+                36.0
+              ]
+            },
+            "test-map-2-service-task-1": {
+              "samples": 158,
+              "finite_peb_samples": 158,
+              "median_finite_peb_m": 41.45874295175521,
+              "peb_p95_m": 51.38120423719793,
+              "peb_service_pass_rate": 0.9367088607594937,
+              "joint_service_pass_rate": 0.9367088607594937,
+              "longest_peb_outage_s": 9.0,
+              "uav_longest_peb_outage_s": [
+                9.0,
+                9.0,
+                3.0
+              ]
+            },
+            "test-map-2-service-task-2": {
+              "samples": 433,
+              "finite_peb_samples": 433,
+              "median_finite_peb_m": 55.06945940849566,
+              "peb_p95_m": 85.51897067987811,
+              "peb_service_pass_rate": 0.4295612009237875,
+              "joint_service_pass_rate": 0.4295612009237875,
+              "longest_peb_outage_s": 120.0,
+              "uav_longest_peb_outage_s": [
+                120.0,
+                120.0,
+                120.0
+              ]
+            },
+            "test-map-2-service-task-3": {
+              "samples": 383,
+              "finite_peb_samples": 383,
+              "median_finite_peb_m": 53.46864069148993,
+              "peb_p95_m": 75.83445563214192,
+              "peb_service_pass_rate": 0.4177545691906005,
+              "joint_service_pass_rate": 0.4177545691906005,
+              "longest_peb_outage_s": 123.0,
+              "uav_longest_peb_outage_s": [
+                123.0,
+                117.0,
+                120.0
+              ]
+            },
+            "test-map-2-service-task-4": {
+              "samples": 400,
+              "finite_peb_samples": 400,
+              "median_finite_peb_m": 53.8749794523891,
+              "peb_p95_m": 82.37063339834407,
+              "peb_service_pass_rate": 0.3925,
+              "joint_service_pass_rate": 0.3925,
+              "longest_peb_outage_s": 120.0,
+              "uav_longest_peb_outage_s": [
+                120.0,
+                117.0,
+                96.0
+              ]
+            },
+            "test-map-3-service-task-1": {
+              "samples": 170,
+              "finite_peb_samples": 170,
+              "median_finite_peb_m": 41.84405611280175,
+              "peb_p95_m": 66.6055187007838,
+              "peb_service_pass_rate": 0.788235294117647,
+              "joint_service_pass_rate": 0.788235294117647,
+              "longest_peb_outage_s": 51.0,
+              "uav_longest_peb_outage_s": [
+                6.0,
+                21.0,
+                51.0
+              ]
+            },
+            "test-map-3-service-task-2": {
+              "samples": 152,
+              "finite_peb_samples": 152,
+              "median_finite_peb_m": 42.04436887447944,
+              "peb_p95_m": 58.11546089143479,
+              "peb_service_pass_rate": 0.7960526315789473,
+              "joint_service_pass_rate": 0.7960526315789473,
+              "longest_peb_outage_s": 30.0,
+              "uav_longest_peb_outage_s": [
+                15.0,
+                15.0,
+                30.0
+              ]
+            },
+            "test-map-3-service-task-3": {
+              "samples": 337,
+              "finite_peb_samples": 337,
+              "median_finite_peb_m": 45.57858095791982,
+              "peb_p95_m": 86.05665465850419,
+              "peb_service_pass_rate": 0.6112759643916914,
+              "joint_service_pass_rate": 0.6112759643916914,
+              "longest_peb_outage_s": 84.0,
+              "uav_longest_peb_outage_s": [
+                84.0,
+                84.0,
+                15.0
+              ]
+            },
+            "test-map-3-service-task-4": {
+              "samples": 211,
+              "finite_peb_samples": 211,
+              "median_finite_peb_m": 48.00967664565802,
+              "peb_p95_m": 96.64173253707423,
+              "peb_service_pass_rate": 0.5308056872037915,
+              "joint_service_pass_rate": 0.5308056872037915,
+              "longest_peb_outage_s": 105.0,
+              "uav_longest_peb_outage_s": [
+                45.0,
+                105.0,
+                42.0
+              ]
+            },
+            "test-map-4-service-task-1": {
+              "samples": 218,
+              "finite_peb_samples": 218,
+              "median_finite_peb_m": 43.0932994918285,
+              "peb_p95_m": 101.96023634156361,
+              "peb_service_pass_rate": 0.6100917431192661,
+              "joint_service_pass_rate": 0.6100917431192661,
+              "longest_peb_outage_s": 66.0,
+              "uav_longest_peb_outage_s": [
+                60.0,
+                63.0,
+                66.0
+              ]
+            },
+            "test-map-4-service-task-2": {
+              "samples": 270,
+              "finite_peb_samples": 270,
+              "median_finite_peb_m": 41.62449537613504,
+              "peb_p95_m": 87.61543312158743,
+              "peb_service_pass_rate": 0.7333333333333333,
+              "joint_service_pass_rate": 0.7333333333333333,
+              "longest_peb_outage_s": 63.0,
+              "uav_longest_peb_outage_s": [
+                57.0,
+                63.0,
+                45.0
+              ]
+            },
+            "test-map-4-service-task-3": {
+              "samples": 345,
+              "finite_peb_samples": 345,
+              "median_finite_peb_m": 41.96645732537711,
+              "peb_p95_m": 92.377501939531,
+              "peb_service_pass_rate": 0.6666666666666666,
+              "joint_service_pass_rate": 0.6666666666666666,
+              "longest_peb_outage_s": 72.0,
+              "uav_longest_peb_outage_s": [
+                72.0,
+                66.0,
+                60.0
+              ]
+            },
+            "test-map-4-service-task-4": {
+              "samples": 214,
+              "finite_peb_samples": 214,
+              "median_finite_peb_m": 44.0814980991668,
+              "peb_p95_m": 92.38886303460345,
+              "peb_service_pass_rate": 0.6214953271028038,
+              "joint_service_pass_rate": 0.6214953271028038,
+              "longest_peb_outage_s": 63.0,
+              "uav_longest_peb_outage_s": [
+                63.0,
+                60.0,
+                42.0
+              ]
+            },
+            "test-map-5-service-task-1": {
+              "samples": 194,
+              "finite_peb_samples": 194,
+              "median_finite_peb_m": 43.64839871096882,
+              "peb_p95_m": 69.8006191300602,
+              "peb_service_pass_rate": 0.6958762886597938,
+              "joint_service_pass_rate": 0.6958762886597938,
+              "longest_peb_outage_s": 87.0,
+              "uav_longest_peb_outage_s": [
+                87.0,
+                27.0,
+                27.0
+              ]
+            },
+            "test-map-5-service-task-2": {
+              "samples": 156,
+              "finite_peb_samples": 156,
+              "median_finite_peb_m": 44.00395645078609,
+              "peb_p95_m": 92.82956090458987,
+              "peb_service_pass_rate": 0.6089743589743589,
+              "joint_service_pass_rate": 0.6089743589743589,
+              "longest_peb_outage_s": 60.0,
+              "uav_longest_peb_outage_s": [
+                60.0,
+                54.0,
+                42.0
+              ]
+            },
+            "test-map-5-service-task-3": {
+              "samples": 226,
+              "finite_peb_samples": 226,
+              "median_finite_peb_m": 46.05714869211508,
+              "peb_p95_m": 71.22252495729126,
+              "peb_service_pass_rate": 0.6238938053097345,
+              "joint_service_pass_rate": 0.6238938053097345,
+              "longest_peb_outage_s": 87.0,
+              "uav_longest_peb_outage_s": [
+                27.0,
+                21.0,
+                87.0
+              ]
+            },
+            "test-map-5-service-task-4": {
+              "samples": 254,
+              "finite_peb_samples": 254,
+              "median_finite_peb_m": 47.94572912923168,
+              "peb_p95_m": 95.98055700705433,
+              "peb_service_pass_rate": 0.562992125984252,
+              "joint_service_pass_rate": 0.562992125984252,
+              "longest_peb_outage_s": 105.0,
+              "uav_longest_peb_outage_s": [
+                105.0,
+                30.0,
+                30.0
+              ]
+            },
+            "test-map-6-service-task-1": {
+              "samples": 237,
+              "finite_peb_samples": 237,
+              "median_finite_peb_m": 41.679712000268665,
+              "peb_p95_m": 80.06045613541383,
+              "peb_service_pass_rate": 0.7510548523206751,
+              "joint_service_pass_rate": 0.7510548523206751,
+              "longest_peb_outage_s": 45.0,
+              "uav_longest_peb_outage_s": [
+                27.0,
+                45.0,
+                21.0
+              ]
+            },
+            "test-map-6-service-task-2": {
+              "samples": 257,
+              "finite_peb_samples": 257,
+              "median_finite_peb_m": 41.607672409907536,
+              "peb_p95_m": 73.97312475106129,
+              "peb_service_pass_rate": 0.669260700389105,
+              "joint_service_pass_rate": 0.669260700389105,
+              "longest_peb_outage_s": 75.0,
+              "uav_longest_peb_outage_s": [
+                75.0,
+                48.0,
+                6.0
+              ]
+            },
+            "test-map-6-service-task-3": {
+              "samples": 242,
+              "finite_peb_samples": 242,
+              "median_finite_peb_m": 44.61177902555485,
+              "peb_p95_m": 109.16424561043611,
+              "peb_service_pass_rate": 0.6239669421487604,
+              "joint_service_pass_rate": 0.6239669421487604,
+              "longest_peb_outage_s": 57.0,
+              "uav_longest_peb_outage_s": [
+                24.0,
+                39.0,
+                57.0
+              ]
+            },
+            "test-map-6-service-task-4": {
+              "samples": 224,
+              "finite_peb_samples": 224,
+              "median_finite_peb_m": 40.43538077604311,
+              "peb_p95_m": 52.333983860454566,
+              "peb_service_pass_rate": 0.9196428571428571,
+              "joint_service_pass_rate": 0.9196428571428571,
+              "longest_peb_outage_s": 18.0,
+              "uav_longest_peb_outage_s": [
+                18.0,
+                3.0,
+                12.0
+              ]
+            }
+          },
+          "murm_astar": {
+            "test-map-1-service-task-1": {
+              "samples": 213,
+              "finite_peb_samples": 213,
+              "median_finite_peb_m": 37.48436334953203,
+              "peb_p95_m": 54.45734128859947,
+              "peb_service_pass_rate": 0.8967136150234741,
+              "joint_service_pass_rate": 0.8967136150234741,
+              "longest_peb_outage_s": 27.0,
+              "uav_longest_peb_outage_s": [
+                27.0,
+                3.0,
+                21.0
+              ]
+            },
+            "test-map-1-service-task-2": {
+              "samples": 166,
+              "finite_peb_samples": 166,
+              "median_finite_peb_m": 37.554503147911504,
+              "peb_p95_m": 57.63143840143148,
+              "peb_service_pass_rate": 0.8975903614457831,
+              "joint_service_pass_rate": 0.8975903614457831,
+              "longest_peb_outage_s": 27.0,
+              "uav_longest_peb_outage_s": [
+                3.0,
+                27.0,
+                21.0
+              ]
+            },
+            "test-map-1-service-task-3": {
+              "samples": 256,
+              "finite_peb_samples": 256,
+              "median_finite_peb_m": 49.55550807803097,
+              "peb_p95_m": 95.70592523907588,
+              "peb_service_pass_rate": 0.50390625,
+              "joint_service_pass_rate": 0.50390625,
+              "longest_peb_outage_s": 105.0,
+              "uav_longest_peb_outage_s": [
+                105.0,
+                33.0,
+                27.0
+              ]
+            },
+            "test-map-1-service-task-4": {
+              "samples": 207,
+              "finite_peb_samples": 207,
+              "median_finite_peb_m": 38.57853307073437,
+              "peb_p95_m": 86.33396020609736,
+              "peb_service_pass_rate": 0.6811594202898551,
+              "joint_service_pass_rate": 0.6811594202898551,
+              "longest_peb_outage_s": 102.0,
+              "uav_longest_peb_outage_s": [
+                102.0,
+                30.0,
+                39.0
+              ]
+            },
+            "test-map-2-service-task-1": {
+              "samples": 158,
+              "finite_peb_samples": 158,
+              "median_finite_peb_m": 42.017032815012165,
+              "peb_p95_m": 66.54229324062649,
+              "peb_service_pass_rate": 0.879746835443038,
+              "joint_service_pass_rate": 0.879746835443038,
+              "longest_peb_outage_s": 18.0,
+              "uav_longest_peb_outage_s": [
+                6.0,
+                18.0,
+                9.0
+              ]
+            },
+            "test-map-2-service-task-2": {
+              "samples": 432,
+              "finite_peb_samples": 432,
+              "median_finite_peb_m": 54.917101936904956,
+              "peb_p95_m": 89.59936876849453,
+              "peb_service_pass_rate": 0.42592592592592593,
+              "joint_service_pass_rate": 0.42592592592592593,
+              "longest_peb_outage_s": 120.0,
+              "uav_longest_peb_outage_s": [
+                117.0,
+                120.0,
+                117.0
+              ]
+            },
+            "test-map-2-service-task-3": {
+              "samples": 383,
+              "finite_peb_samples": 383,
+              "median_finite_peb_m": 54.25528232225495,
+              "peb_p95_m": 79.08017313007595,
+              "peb_service_pass_rate": 0.402088772845953,
+              "joint_service_pass_rate": 0.402088772845953,
+              "longest_peb_outage_s": 138.0,
+              "uav_longest_peb_outage_s": [
+                123.0,
+                120.0,
+                138.0
+              ]
+            },
+            "test-map-2-service-task-4": {
+              "samples": 400,
+              "finite_peb_samples": 400,
+              "median_finite_peb_m": 53.818970777810605,
+              "peb_p95_m": 87.65109598167793,
+              "peb_service_pass_rate": 0.41,
+              "joint_service_pass_rate": 0.41,
+              "longest_peb_outage_s": 117.0,
+              "uav_longest_peb_outage_s": [
+                117.0,
+                117.0,
+                96.0
+              ]
+            },
+            "test-map-3-service-task-1": {
+              "samples": 169,
+              "finite_peb_samples": 169,
+              "median_finite_peb_m": 41.429236160999935,
+              "peb_p95_m": 73.27096871931688,
+              "peb_service_pass_rate": 0.7218934911242604,
+              "joint_service_pass_rate": 0.7218934911242604,
+              "longest_peb_outage_s": 51.0,
+              "uav_longest_peb_outage_s": [
+                27.0,
+                15.0,
+                51.0
+              ]
+            },
+            "test-map-3-service-task-2": {
+              "samples": 152,
+              "finite_peb_samples": 152,
+              "median_finite_peb_m": 41.56254547684328,
+              "peb_p95_m": 65.52790557863337,
+              "peb_service_pass_rate": 0.7894736842105263,
+              "joint_service_pass_rate": 0.7894736842105263,
+              "longest_peb_outage_s": 21.0,
+              "uav_longest_peb_outage_s": [
+                21.0,
+                12.0,
+                18.0
+              ]
+            },
+            "test-map-3-service-task-3": {
+              "samples": 337,
+              "finite_peb_samples": 337,
+              "median_finite_peb_m": 47.964788909747455,
+              "peb_p95_m": 97.2586192830846,
+              "peb_service_pass_rate": 0.5608308605341247,
+              "joint_service_pass_rate": 0.5608308605341247,
+              "longest_peb_outage_s": 87.0,
+              "uav_longest_peb_outage_s": [
+                87.0,
+                87.0,
+                18.0
+              ]
+            },
+            "test-map-3-service-task-4": {
+              "samples": 211,
+              "finite_peb_samples": 211,
+              "median_finite_peb_m": 45.38249625676187,
+              "peb_p95_m": 98.82696437615499,
+              "peb_service_pass_rate": 0.5971563981042654,
+              "joint_service_pass_rate": 0.5971563981042654,
+              "longest_peb_outage_s": 105.0,
+              "uav_longest_peb_outage_s": [
+                54.0,
+                105.0,
+                42.0
+              ]
+            },
+            "test-map-4-service-task-1": {
+              "samples": 218,
+              "finite_peb_samples": 218,
+              "median_finite_peb_m": 43.41885934132985,
+              "peb_p95_m": 104.99073339254579,
+              "peb_service_pass_rate": 0.5963302752293578,
+              "joint_service_pass_rate": 0.5963302752293578,
+              "longest_peb_outage_s": 66.0,
+              "uav_longest_peb_outage_s": [
+                60.0,
+                66.0,
+                66.0
+              ]
+            },
+            "test-map-4-service-task-2": {
+              "samples": 269,
+              "finite_peb_samples": 269,
+              "median_finite_peb_m": 41.93882998652166,
+              "peb_p95_m": 90.17504831390595,
+              "peb_service_pass_rate": 0.7286245353159851,
+              "joint_service_pass_rate": 0.7286245353159851,
+              "longest_peb_outage_s": 75.0,
+              "uav_longest_peb_outage_s": [
+                57.0,
+                75.0,
+                48.0
+              ]
+            },
+            "test-map-4-service-task-3": {
+              "samples": 345,
+              "finite_peb_samples": 345,
+              "median_finite_peb_m": 43.13511647434642,
+              "peb_p95_m": 94.24183902812663,
+              "peb_service_pass_rate": 0.6434782608695652,
+              "joint_service_pass_rate": 0.6434782608695652,
+              "longest_peb_outage_s": 75.0,
+              "uav_longest_peb_outage_s": [
+                75.0,
+                69.0,
+                60.0
+              ]
+            },
+            "test-map-4-service-task-4": {
+              "samples": 214,
+              "finite_peb_samples": 214,
+              "median_finite_peb_m": 43.792946330179866,
+              "peb_p95_m": 93.09612562035767,
+              "peb_service_pass_rate": 0.6261682242990654,
+              "joint_service_pass_rate": 0.6261682242990654,
+              "longest_peb_outage_s": 63.0,
+              "uav_longest_peb_outage_s": [
+                63.0,
+                60.0,
+                42.0
+              ]
+            },
+            "test-map-5-service-task-1": {
+              "samples": 194,
+              "finite_peb_samples": 194,
+              "median_finite_peb_m": 44.792880211117556,
+              "peb_p95_m": 71.92814062279929,
+              "peb_service_pass_rate": 0.6494845360824743,
+              "joint_service_pass_rate": 0.6494845360824743,
+              "longest_peb_outage_s": 99.0,
+              "uav_longest_peb_outage_s": [
+                99.0,
+                45.0,
+                24.0
+              ]
+            },
+            "test-map-5-service-task-2": {
+              "samples": 156,
+              "finite_peb_samples": 156,
+              "median_finite_peb_m": 46.735659741998234,
+              "peb_p95_m": 93.4799054686261,
+              "peb_service_pass_rate": 0.5641025641025641,
+              "joint_service_pass_rate": 0.5641025641025641,
+              "longest_peb_outage_s": 60.0,
+              "uav_longest_peb_outage_s": [
+                60.0,
+                60.0,
+                42.0
+              ]
+            },
+            "test-map-5-service-task-3": {
+              "samples": 226,
+              "finite_peb_samples": 226,
+              "median_finite_peb_m": 44.548009885966394,
+              "peb_p95_m": 73.01132346384097,
+              "peb_service_pass_rate": 0.6371681415929203,
+              "joint_service_pass_rate": 0.6371681415929203,
+              "longest_peb_outage_s": 78.0,
+              "uav_longest_peb_outage_s": [
+                30.0,
+                24.0,
+                78.0
+              ]
+            },
+            "test-map-5-service-task-4": {
+              "samples": 254,
+              "finite_peb_samples": 254,
+              "median_finite_peb_m": 50.42442201438513,
+              "peb_p95_m": 99.83264497112249,
+              "peb_service_pass_rate": 0.48031496062992124,
+              "joint_service_pass_rate": 0.48031496062992124,
+              "longest_peb_outage_s": 159.0,
+              "uav_longest_peb_outage_s": [
+                159.0,
+                66.0,
+                33.0
+              ]
+            },
+            "test-map-6-service-task-1": {
+              "samples": 235,
+              "finite_peb_samples": 235,
+              "median_finite_peb_m": 41.96689000738935,
+              "peb_p95_m": 103.79217049433821,
+              "peb_service_pass_rate": 0.7106382978723405,
+              "joint_service_pass_rate": 0.7106382978723405,
+              "longest_peb_outage_s": 84.0,
+              "uav_longest_peb_outage_s": [
+                30.0,
+                84.0,
+                24.0
+              ]
+            },
+            "test-map-6-service-task-2": {
+              "samples": 257,
+              "finite_peb_samples": 257,
+              "median_finite_peb_m": 42.623220450315344,
+              "peb_p95_m": 75.62709621000708,
+              "peb_service_pass_rate": 0.6926070038910506,
+              "joint_service_pass_rate": 0.6926070038910506,
+              "longest_peb_outage_s": 75.0,
+              "uav_longest_peb_outage_s": [
+                75.0,
+                39.0,
+                15.0
+              ]
+            },
+            "test-map-6-service-task-3": {
+              "samples": 241,
+              "finite_peb_samples": 241,
+              "median_finite_peb_m": 46.04713279400795,
+              "peb_p95_m": 110.96521047797688,
+              "peb_service_pass_rate": 0.5560165975103735,
+              "joint_service_pass_rate": 0.5560165975103735,
+              "longest_peb_outage_s": 57.0,
+              "uav_longest_peb_outage_s": [
+                39.0,
+                39.0,
+                57.0
+              ]
+            },
+            "test-map-6-service-task-4": {
+              "samples": 224,
+              "finite_peb_samples": 224,
+              "median_finite_peb_m": 41.179748591475104,
+              "peb_p95_m": 59.255571404907556,
+              "peb_service_pass_rate": 0.7991071428571429,
+              "joint_service_pass_rate": 0.7991071428571429,
+              "longest_peb_outage_s": 24.0,
+              "uav_longest_peb_outage_s": [
+                24.0,
+                18.0,
+                24.0
+              ]
+            }
+          },
+          "geodesic": {
+            "test-map-1-service-task-1": {
+              "samples": 213,
+              "finite_peb_samples": 213,
+              "median_finite_peb_m": 39.40829766528795,
+              "peb_p95_m": 81.23240642243333,
+              "peb_service_pass_rate": 0.7934272300469484,
+              "joint_service_pass_rate": 0.7934272300469484,
+              "longest_peb_outage_s": 54.0,
+              "uav_longest_peb_outage_s": [
+                45.0,
+                54.0,
+                18.0
+              ]
+            },
+            "test-map-1-service-task-2": {
+              "samples": 166,
+              "finite_peb_samples": 166,
+              "median_finite_peb_m": 37.35700837484109,
+              "peb_p95_m": 55.514716575426874,
+              "peb_service_pass_rate": 0.9156626506024096,
+              "joint_service_pass_rate": 0.9156626506024096,
+              "longest_peb_outage_s": 27.0,
+              "uav_longest_peb_outage_s": [
+                3.0,
+                9.0,
+                27.0
+              ]
+            },
+            "test-map-1-service-task-3": {
+              "samples": 256,
+              "finite_peb_samples": 256,
+              "median_finite_peb_m": 54.46245702684661,
+              "peb_p95_m": 99.44596735375231,
+              "peb_service_pass_rate": 0.4609375,
+              "joint_service_pass_rate": 0.4609375,
+              "longest_peb_outage_s": 90.0,
+              "uav_longest_peb_outage_s": [
+                90.0,
+                60.0,
+                48.0
+              ]
+            },
+            "test-map-1-service-task-4": {
+              "samples": 208,
+              "finite_peb_samples": 208,
+              "median_finite_peb_m": 44.59737714791571,
+              "peb_p95_m": 96.11658878227347,
+              "peb_service_pass_rate": 0.5721153846153846,
+              "joint_service_pass_rate": 0.5721153846153846,
+              "longest_peb_outage_s": 102.0,
+              "uav_longest_peb_outage_s": [
+                102.0,
+                60.0,
+                39.0
+              ]
+            },
+            "test-map-2-service-task-1": {
+              "samples": 158,
+              "finite_peb_samples": 158,
+              "median_finite_peb_m": 44.309052792329766,
+              "peb_p95_m": 97.83561294337198,
+              "peb_service_pass_rate": 0.6962025316455697,
+              "joint_service_pass_rate": 0.6962025316455697,
+              "longest_peb_outage_s": 75.0,
+              "uav_longest_peb_outage_s": [
+                48.0,
+                6.0,
+                75.0
+              ]
+            },
+            "test-map-2-service-task-2": {
+              "samples": 432,
+              "finite_peb_samples": 432,
+              "median_finite_peb_m": 60.98012214373112,
+              "peb_p95_m": 110.93933874988736,
+              "peb_service_pass_rate": 0.3263888888888889,
+              "joint_service_pass_rate": 0.3263888888888889,
+              "longest_peb_outage_s": 123.0,
+              "uav_longest_peb_outage_s": [
+                123.0,
+                123.0,
+                123.0
+              ]
+            },
+            "test-map-2-service-task-3": {
+              "samples": 383,
+              "finite_peb_samples": 383,
+              "median_finite_peb_m": 54.72672624586036,
+              "peb_p95_m": 100.46256703539208,
+              "peb_service_pass_rate": 0.3629242819843342,
+              "joint_service_pass_rate": 0.3629242819843342,
+              "longest_peb_outage_s": 123.0,
+              "uav_longest_peb_outage_s": [
+                120.0,
+                120.0,
+                123.0
+              ]
+            },
+            "test-map-2-service-task-4": {
+              "samples": 401,
+              "finite_peb_samples": 401,
+              "median_finite_peb_m": 56.726656948883964,
+              "peb_p95_m": 107.54892994394872,
+              "peb_service_pass_rate": 0.34413965087281795,
+              "joint_service_pass_rate": 0.34413965087281795,
+              "longest_peb_outage_s": 123.0,
+              "uav_longest_peb_outage_s": [
+                117.0,
+                123.0,
+                99.0
+              ]
+            },
+            "test-map-3-service-task-1": {
+              "samples": 173,
+              "finite_peb_samples": 173,
+              "median_finite_peb_m": 40.96321316364749,
+              "peb_p95_m": 62.62228018998809,
+              "peb_service_pass_rate": 0.7861271676300579,
+              "joint_service_pass_rate": 0.7861271676300579,
+              "longest_peb_outage_s": 39.0,
+              "uav_longest_peb_outage_s": [
+                39.0,
+                3.0,
+                27.0
+              ]
+            },
+            "test-map-3-service-task-2": {
+              "samples": 152,
+              "finite_peb_samples": 152,
+              "median_finite_peb_m": 48.42800558593447,
+              "peb_p95_m": 87.83318265334724,
+              "peb_service_pass_rate": 0.5328947368421053,
+              "joint_service_pass_rate": 0.5328947368421053,
+              "longest_peb_outage_s": 108.0,
+              "uav_longest_peb_outage_s": [
+                0.0,
+                108.0,
+                63.0
+              ]
+            },
+            "test-map-3-service-task-3": {
+              "samples": 340,
+              "finite_peb_samples": 340,
+              "median_finite_peb_m": 52.280824240132496,
+              "peb_p95_m": 108.53956448647914,
+              "peb_service_pass_rate": 0.42058823529411765,
+              "joint_service_pass_rate": 0.42058823529411765,
+              "longest_peb_outage_s": 105.0,
+              "uav_longest_peb_outage_s": [
+                105.0,
+                84.0,
+                84.0
+              ]
+            },
+            "test-map-3-service-task-4": {
+              "samples": 212,
+              "finite_peb_samples": 212,
+              "median_finite_peb_m": 50.47657075725587,
+              "peb_p95_m": 102.92141315695213,
+              "peb_service_pass_rate": 0.4811320754716981,
+              "joint_service_pass_rate": 0.4811320754716981,
+              "longest_peb_outage_s": 105.0,
+              "uav_longest_peb_outage_s": [
+                42.0,
+                105.0,
+                60.0
+              ]
+            },
+            "test-map-4-service-task-1": {
+              "samples": 221,
+              "finite_peb_samples": 221,
+              "median_finite_peb_m": 44.244041369235696,
+              "peb_p95_m": 107.44276099121605,
+              "peb_service_pass_rate": 0.5746606334841629,
+              "joint_service_pass_rate": 0.5746606334841629,
+              "longest_peb_outage_s": 75.0,
+              "uav_longest_peb_outage_s": [
+                69.0,
+                75.0,
+                69.0
+              ]
+            },
+            "test-map-4-service-task-2": {
+              "samples": 269,
+              "finite_peb_samples": 269,
+              "median_finite_peb_m": 43.71592787300369,
+              "peb_p95_m": 99.05798272249248,
+              "peb_service_pass_rate": 0.6282527881040892,
+              "joint_service_pass_rate": 0.6282527881040892,
+              "longest_peb_outage_s": 72.0,
+              "uav_longest_peb_outage_s": [
+                57.0,
+                72.0,
+                48.0
+              ]
+            },
+            "test-map-4-service-task-3": {
+              "samples": 345,
+              "finite_peb_samples": 345,
+              "median_finite_peb_m": 44.13808665832726,
+              "peb_p95_m": 98.37567164483069,
+              "peb_service_pass_rate": 0.5942028985507246,
+              "joint_service_pass_rate": 0.5942028985507246,
+              "longest_peb_outage_s": 159.0,
+              "uav_longest_peb_outage_s": [
+                159.0,
+                72.0,
+                39.0
+              ]
+            },
+            "test-map-4-service-task-4": {
+              "samples": 214,
+              "finite_peb_samples": 214,
+              "median_finite_peb_m": 44.82917829971234,
+              "peb_p95_m": 92.474231719303,
+              "peb_service_pass_rate": 0.5654205607476636,
+              "joint_service_pass_rate": 0.5654205607476636,
+              "longest_peb_outage_s": 99.0,
+              "uav_longest_peb_outage_s": [
+                99.0,
+                60.0,
+                42.0
+              ]
+            },
+            "test-map-5-service-task-1": {
+              "samples": 194,
+              "finite_peb_samples": 194,
+              "median_finite_peb_m": 45.25027828633476,
+              "peb_p95_m": 88.84524743124499,
+              "peb_service_pass_rate": 0.5824742268041238,
+              "joint_service_pass_rate": 0.5824742268041238,
+              "longest_peb_outage_s": 84.0,
+              "uav_longest_peb_outage_s": [
+                84.0,
+                33.0,
+                54.0
+              ]
+            },
+            "test-map-5-service-task-2": {
+              "samples": 156,
+              "finite_peb_samples": 156,
+              "median_finite_peb_m": 47.69098900234563,
+              "peb_p95_m": 102.7290113023151,
+              "peb_service_pass_rate": 0.5384615384615384,
+              "joint_service_pass_rate": 0.5384615384615384,
+              "longest_peb_outage_s": 60.0,
+              "uav_longest_peb_outage_s": [
+                57.0,
+                60.0,
+                51.0
+              ]
+            },
+            "test-map-5-service-task-3": {
+              "samples": 227,
+              "finite_peb_samples": 227,
+              "median_finite_peb_m": 51.20906711009893,
+              "peb_p95_m": 100.69836551804012,
+              "peb_service_pass_rate": 0.4669603524229075,
+              "joint_service_pass_rate": 0.4669603524229075,
+              "longest_peb_outage_s": 69.0,
+              "uav_longest_peb_outage_s": [
+                69.0,
+                45.0,
+                63.0
+              ]
+            },
+            "test-map-5-service-task-4": {
+              "samples": 254,
+              "finite_peb_samples": 254,
+              "median_finite_peb_m": 49.07062845669138,
+              "peb_p95_m": 105.43394143675413,
+              "peb_service_pass_rate": 0.5196850393700787,
+              "joint_service_pass_rate": 0.5196850393700787,
+              "longest_peb_outage_s": 102.0,
+              "uav_longest_peb_outage_s": [
+                102.0,
+                30.0,
+                72.0
+              ]
+            },
+            "test-map-6-service-task-1": {
+              "samples": 237,
+              "finite_peb_samples": 237,
+              "median_finite_peb_m": 44.97085958283273,
+              "peb_p95_m": 105.96564922457407,
+              "peb_service_pass_rate": 0.5991561181434599,
+              "joint_service_pass_rate": 0.5991561181434599,
+              "longest_peb_outage_s": 45.0,
+              "uav_longest_peb_outage_s": [
+                45.0,
+                45.0,
+                42.0
+              ]
+            },
+            "test-map-6-service-task-2": {
+              "samples": 257,
+              "finite_peb_samples": 257,
+              "median_finite_peb_m": 44.769164203628726,
+              "peb_p95_m": 85.25883745527764,
+              "peb_service_pass_rate": 0.5680933852140078,
+              "joint_service_pass_rate": 0.5680933852140078,
+              "longest_peb_outage_s": 75.0,
+              "uav_longest_peb_outage_s": [
+                75.0,
+                75.0,
+                12.0
+              ]
+            },
+            "test-map-6-service-task-3": {
+              "samples": 241,
+              "finite_peb_samples": 241,
+              "median_finite_peb_m": 52.56289131109579,
+              "peb_p95_m": 119.03914952311345,
+              "peb_service_pass_rate": 0.48132780082987553,
+              "joint_service_pass_rate": 0.48132780082987553,
+              "longest_peb_outage_s": 66.0,
+              "uav_longest_peb_outage_s": [
+                51.0,
+                66.0,
+                57.0
+              ]
+            },
+            "test-map-6-service-task-4": {
+              "samples": 224,
+              "finite_peb_samples": 224,
+              "median_finite_peb_m": 45.12911038186719,
+              "peb_p95_m": 81.98567247596037,
+              "peb_service_pass_rate": 0.6517857142857143,
+              "joint_service_pass_rate": 0.6517857142857143,
+              "longest_peb_outage_s": 45.0,
+              "uav_longest_peb_outage_s": [
+                45.0,
+                45.0,
+                36.0
+              ]
+            }
+          }
+        },
+        "100": {
+          "counterfactual_mappo": {
+            "test-map-1-service-task-1": {
+              "samples": 213,
+              "finite_peb_samples": 213,
+              "median_finite_peb_m": 74.23063757172437,
+              "peb_p95_m": 102.8146100505923,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 234.0,
+              "uav_longest_peb_outage_s": [
+                201.0,
+                234.0,
+                204.0
+              ]
+            },
+            "test-map-1-service-task-2": {
+              "samples": 166,
+              "finite_peb_samples": 166,
+              "median_finite_peb_m": 76.61741677580468,
+              "peb_p95_m": 102.74520817990857,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 189.0,
+              "uav_longest_peb_outage_s": [
+                159.0,
+                189.0,
+                150.0
+              ]
+            },
+            "test-map-1-service-task-3": {
+              "samples": 256,
+              "finite_peb_samples": 256,
+              "median_finite_peb_m": 89.85395528228557,
+              "peb_p95_m": 181.24816656208867,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 456.0,
+              "uav_longest_peb_outage_s": [
+                456.0,
+                192.0,
+                120.0
+              ]
+            },
+            "test-map-1-service-task-4": {
+              "samples": 208,
+              "finite_peb_samples": 208,
+              "median_finite_peb_m": 76.60337327119045,
+              "peb_p95_m": 167.58748087641771,
+              "peb_service_pass_rate": 0.009615384615384616,
+              "joint_service_pass_rate": 0.009615384615384616,
+              "longest_peb_outage_s": 237.0,
+              "uav_longest_peb_outage_s": [
+                204.0,
+                237.0,
+                120.0
+              ]
+            },
+            "test-map-2-service-task-1": {
+              "samples": 158,
+              "finite_peb_samples": 158,
+              "median_finite_peb_m": 82.91747451585445,
+              "peb_p95_m": 102.7624078089687,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 195.0,
+              "uav_longest_peb_outage_s": [
+                147.0,
+                195.0,
+                132.0
+              ]
+            },
+            "test-map-2-service-task-2": {
+              "samples": 433,
+              "finite_peb_samples": 433,
+              "median_finite_peb_m": 110.13890571611205,
+              "peb_p95_m": 171.0379105284709,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 474.0,
+              "uav_longest_peb_outage_s": [
+                438.0,
+                474.0,
+                387.0
+              ]
+            },
+            "test-map-2-service-task-3": {
+              "samples": 383,
+              "finite_peb_samples": 383,
+              "median_finite_peb_m": 106.93723825528583,
+              "peb_p95_m": 151.6685164949556,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 459.0,
+              "uav_longest_peb_outage_s": [
+                459.0,
+                324.0,
+                366.0
+              ]
+            },
+            "test-map-2-service-task-4": {
+              "samples": 400,
+              "finite_peb_samples": 400,
+              "median_finite_peb_m": 107.74966838565004,
+              "peb_p95_m": 164.74052491854195,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 444.0,
+              "uav_longest_peb_outage_s": [
+                411.0,
+                444.0,
+                345.0
+              ]
+            },
+            "test-map-3-service-task-1": {
+              "samples": 170,
+              "finite_peb_samples": 170,
+              "median_finite_peb_m": 83.68808514229278,
+              "peb_p95_m": 133.21071277266444,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 186.0,
+              "uav_longest_peb_outage_s": [
+                174.0,
+                186.0,
+                150.0
+              ]
+            },
+            "test-map-3-service-task-2": {
+              "samples": 152,
+              "finite_peb_samples": 152,
+              "median_finite_peb_m": 84.08872394718107,
+              "peb_p95_m": 116.2309203561709,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 168.0,
+              "uav_longest_peb_outage_s": [
+                123.0,
+                165.0,
+                168.0
+              ]
+            },
+            "test-map-3-service-task-3": {
+              "samples": 337,
+              "finite_peb_samples": 337,
+              "median_finite_peb_m": 91.15714277192889,
+              "peb_p95_m": 172.11328278633928,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 369.0,
+              "uav_longest_peb_outage_s": [
+                369.0,
+                273.0,
+                369.0
+              ]
+            },
+            "test-map-3-service-task-4": {
+              "samples": 211,
+              "finite_peb_samples": 211,
+              "median_finite_peb_m": 96.01934461890704,
+              "peb_p95_m": 193.283416174291,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 234.0,
+              "uav_longest_peb_outage_s": [
+                231.0,
+                168.0,
+                234.0
+              ]
+            },
+            "test-map-4-service-task-1": {
+              "samples": 218,
+              "finite_peb_samples": 218,
+              "median_finite_peb_m": 86.18659007169961,
+              "peb_p95_m": 203.92042995087434,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 318.0,
+              "uav_longest_peb_outage_s": [
+                141.0,
+                318.0,
+                195.0
+              ]
+            },
+            "test-map-4-service-task-2": {
+              "samples": 270,
+              "finite_peb_samples": 270,
+              "median_finite_peb_m": 83.24898982358138,
+              "peb_p95_m": 175.2303506326461,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 342.0,
+              "uav_longest_peb_outage_s": [
+                213.0,
+                255.0,
+                342.0
+              ]
+            },
+            "test-map-4-service-task-3": {
+              "samples": 345,
+              "finite_peb_samples": 345,
+              "median_finite_peb_m": 83.93291388957036,
+              "peb_p95_m": 184.75497075241807,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 411.0,
+              "uav_longest_peb_outage_s": [
+                411.0,
+                360.0,
+                264.0
+              ]
+            },
+            "test-map-4-service-task-4": {
+              "samples": 214,
+              "finite_peb_samples": 214,
+              "median_finite_peb_m": 88.16297546608224,
+              "peb_p95_m": 184.77764924943722,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 321.0,
+              "uav_longest_peb_outage_s": [
+                123.0,
+                198.0,
+                321.0
+              ]
+            },
+            "test-map-5-service-task-1": {
+              "samples": 194,
+              "finite_peb_samples": 194,
+              "median_finite_peb_m": 87.29676112662295,
+              "peb_p95_m": 139.60105840526444,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 255.0,
+              "uav_longest_peb_outage_s": [
+                168.0,
+                159.0,
+                255.0
+              ]
+            },
+            "test-map-5-service-task-2": {
+              "samples": 156,
+              "finite_peb_samples": 156,
+              "median_finite_peb_m": 88.0078123219096,
+              "peb_p95_m": 185.65902136508288,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 183.0,
+              "uav_longest_peb_outage_s": [
+                138.0,
+                147.0,
+                183.0
+              ]
+            },
+            "test-map-5-service-task-3": {
+              "samples": 226,
+              "finite_peb_samples": 226,
+              "median_finite_peb_m": 92.11429492039969,
+              "peb_p95_m": 142.44474445920272,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 258.0,
+              "uav_longest_peb_outage_s": [
+                258.0,
+                204.0,
+                216.0
+              ]
+            },
+            "test-map-5-service-task-4": {
+              "samples": 254,
+              "finite_peb_samples": 254,
+              "median_finite_peb_m": 95.89143248010554,
+              "peb_p95_m": 191.9606883631909,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 270.0,
+              "uav_longest_peb_outage_s": [
+                225.0,
+                270.0,
+                267.0
+              ]
+            },
+            "test-map-6-service-task-1": {
+              "samples": 237,
+              "finite_peb_samples": 237,
+              "median_finite_peb_m": 83.35929034402439,
+              "peb_p95_m": 160.12083332610825,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 282.0,
+              "uav_longest_peb_outage_s": [
+                282.0,
+                198.0,
+                231.0
+              ]
+            },
+            "test-map-6-service-task-2": {
+              "samples": 257,
+              "finite_peb_samples": 257,
+              "median_finite_peb_m": 83.21533723087725,
+              "peb_p95_m": 147.94623056990758,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 309.0,
+              "uav_longest_peb_outage_s": [
+                303.0,
+                309.0,
+                159.0
+              ]
+            },
+            "test-map-6-service-task-3": {
+              "samples": 242,
+              "finite_peb_samples": 242,
+              "median_finite_peb_m": 89.22348127223556,
+              "peb_p95_m": 218.32847563096533,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 312.0,
+              "uav_longest_peb_outage_s": [
+                198.0,
+                312.0,
+                216.0
+              ]
+            },
+            "test-map-6-service-task-4": {
+              "samples": 224,
+              "finite_peb_samples": 224,
+              "median_finite_peb_m": 80.87070966725403,
+              "peb_p95_m": 104.66793227121791,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 291.0,
+              "uav_longest_peb_outage_s": [
+                228.0,
+                291.0,
+                153.0
+              ]
+            }
+          },
+          "murm_astar": {
+            "test-map-1-service-task-1": {
+              "samples": 213,
+              "finite_peb_samples": 213,
+              "median_finite_peb_m": 74.9687031670836,
+              "peb_p95_m": 108.91466553177621,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 234.0,
+              "uav_longest_peb_outage_s": [
+                201.0,
+                234.0,
+                204.0
+              ]
+            },
+            "test-map-1-service-task-2": {
+              "samples": 166,
+              "finite_peb_samples": 166,
+              "median_finite_peb_m": 75.10900244982189,
+              "peb_p95_m": 115.26281584360277,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 189.0,
+              "uav_longest_peb_outage_s": [
+                159.0,
+                189.0,
+                150.0
+              ]
+            },
+            "test-map-1-service-task-3": {
+              "samples": 256,
+              "finite_peb_samples": 256,
+              "median_finite_peb_m": 99.11098378869568,
+              "peb_p95_m": 191.4118114321511,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 456.0,
+              "uav_longest_peb_outage_s": [
+                456.0,
+                192.0,
+                120.0
+              ]
+            },
+            "test-map-1-service-task-4": {
+              "samples": 207,
+              "finite_peb_samples": 207,
+              "median_finite_peb_m": 77.15706350151244,
+              "peb_p95_m": 172.6679196221215,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 300.0,
+              "uav_longest_peb_outage_s": [
+                204.0,
+                300.0,
+                117.0
+              ]
+            },
+            "test-map-2-service-task-1": {
+              "samples": 158,
+              "finite_peb_samples": 158,
+              "median_finite_peb_m": 84.03403282592157,
+              "peb_p95_m": 133.08457151160843,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 195.0,
+              "uav_longest_peb_outage_s": [
+                147.0,
+                195.0,
+                132.0
+              ]
+            },
+            "test-map-2-service-task-2": {
+              "samples": 432,
+              "finite_peb_samples": 432,
+              "median_finite_peb_m": 109.8341898228207,
+              "peb_p95_m": 179.1987008299622,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 474.0,
+              "uav_longest_peb_outage_s": [
+                435.0,
+                474.0,
+                387.0
+              ]
+            },
+            "test-map-2-service-task-3": {
+              "samples": 383,
+              "finite_peb_samples": 383,
+              "median_finite_peb_m": 108.5105544132697,
+              "peb_p95_m": 158.1602530541758,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 459.0,
+              "uav_longest_peb_outage_s": [
+                459.0,
+                324.0,
+                366.0
+              ]
+            },
+            "test-map-2-service-task-4": {
+              "samples": 400,
+              "finite_peb_samples": 400,
+              "median_finite_peb_m": 107.63771788465456,
+              "peb_p95_m": 175.30215496442221,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 444.0,
+              "uav_longest_peb_outage_s": [
+                411.0,
+                444.0,
+                345.0
+              ]
+            },
+            "test-map-3-service-task-1": {
+              "samples": 169,
+              "finite_peb_samples": 169,
+              "median_finite_peb_m": 82.85841825414097,
+              "peb_p95_m": 146.5417976556311,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 186.0,
+              "uav_longest_peb_outage_s": [
+                174.0,
+                186.0,
+                147.0
+              ]
+            },
+            "test-map-3-service-task-2": {
+              "samples": 152,
+              "finite_peb_samples": 152,
+              "median_finite_peb_m": 83.1248997769537,
+              "peb_p95_m": 131.05578976939447,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 168.0,
+              "uav_longest_peb_outage_s": [
+                123.0,
+                165.0,
+                168.0
+              ]
+            },
+            "test-map-3-service-task-3": {
+              "samples": 337,
+              "finite_peb_samples": 337,
+              "median_finite_peb_m": 95.92955604696554,
+              "peb_p95_m": 194.51720947170944,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 369.0,
+              "uav_longest_peb_outage_s": [
+                369.0,
+                273.0,
+                369.0
+              ]
+            },
+            "test-map-3-service-task-4": {
+              "samples": 211,
+              "finite_peb_samples": 211,
+              "median_finite_peb_m": 90.76492134219889,
+              "peb_p95_m": 197.65387026179735,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 234.0,
+              "uav_longest_peb_outage_s": [
+                231.0,
+                168.0,
+                234.0
+              ]
+            },
+            "test-map-4-service-task-1": {
+              "samples": 218,
+              "finite_peb_samples": 218,
+              "median_finite_peb_m": 86.83771787838316,
+              "peb_p95_m": 209.9812923931958,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 318.0,
+              "uav_longest_peb_outage_s": [
+                141.0,
+                318.0,
+                195.0
+              ]
+            },
+            "test-map-4-service-task-2": {
+              "samples": 269,
+              "finite_peb_samples": 269,
+              "median_finite_peb_m": 83.87765976473199,
+              "peb_p95_m": 180.34972870535086,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 342.0,
+              "uav_longest_peb_outage_s": [
+                213.0,
+                252.0,
+                342.0
+              ]
+            },
+            "test-map-4-service-task-3": {
+              "samples": 345,
+              "finite_peb_samples": 345,
+              "median_finite_peb_m": 86.27022705296137,
+              "peb_p95_m": 188.48361129476956,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 411.0,
+              "uav_longest_peb_outage_s": [
+                411.0,
+                360.0,
+                264.0
+              ]
+            },
+            "test-map-4-service-task-4": {
+              "samples": 214,
+              "finite_peb_samples": 214,
+              "median_finite_peb_m": 87.58581959230162,
+              "peb_p95_m": 186.19219710924315,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 321.0,
+              "uav_longest_peb_outage_s": [
+                123.0,
+                198.0,
+                321.0
+              ]
+            },
+            "test-map-5-service-task-1": {
+              "samples": 194,
+              "finite_peb_samples": 194,
+              "median_finite_peb_m": 89.585674390333,
+              "peb_p95_m": 143.85600058316282,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 255.0,
+              "uav_longest_peb_outage_s": [
+                168.0,
+                159.0,
+                255.0
+              ]
+            },
+            "test-map-5-service-task-2": {
+              "samples": 156,
+              "finite_peb_samples": 156,
+              "median_finite_peb_m": 93.47093187664993,
+              "peb_p95_m": 186.959780102719,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 183.0,
+              "uav_longest_peb_outage_s": [
+                138.0,
+                147.0,
+                183.0
+              ]
+            },
+            "test-map-5-service-task-3": {
+              "samples": 226,
+              "finite_peb_samples": 226,
+              "median_finite_peb_m": 89.09579902496165,
+              "peb_p95_m": 146.02199716737928,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 258.0,
+              "uav_longest_peb_outage_s": [
+                258.0,
+                204.0,
+                216.0
+              ]
+            },
+            "test-map-5-service-task-4": {
+              "samples": 254,
+              "finite_peb_samples": 254,
+              "median_finite_peb_m": 100.84850166686553,
+              "peb_p95_m": 199.66519394042405,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 270.0,
+              "uav_longest_peb_outage_s": [
+                225.0,
+                270.0,
+                267.0
+              ]
+            },
+            "test-map-6-service-task-1": {
+              "samples": 235,
+              "finite_peb_samples": 235,
+              "median_finite_peb_m": 83.93374029239011,
+              "peb_p95_m": 207.58418659642274,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 282.0,
+              "uav_longest_peb_outage_s": [
+                282.0,
+                192.0,
+                231.0
+              ]
+            },
+            "test-map-6-service-task-2": {
+              "samples": 257,
+              "finite_peb_samples": 257,
+              "median_finite_peb_m": 85.24643987138705,
+              "peb_p95_m": 151.25414762194174,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 309.0,
+              "uav_longest_peb_outage_s": [
+                303.0,
+                309.0,
+                159.0
+              ]
+            },
+            "test-map-6-service-task-3": {
+              "samples": 241,
+              "finite_peb_samples": 241,
+              "median_finite_peb_m": 92.09425818103405,
+              "peb_p95_m": 221.9303774923073,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 312.0,
+              "uav_longest_peb_outage_s": [
+                195.0,
+                312.0,
+                216.0
+              ]
+            },
+            "test-map-6-service-task-4": {
+              "samples": 224,
+              "finite_peb_samples": 224,
+              "median_finite_peb_m": 82.35943511823676,
+              "peb_p95_m": 118.511106470997,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 291.0,
+              "uav_longest_peb_outage_s": [
+                228.0,
+                291.0,
+                153.0
+              ]
+            }
+          },
+          "geodesic": {
+            "test-map-1-service-task-1": {
+              "samples": 213,
+              "finite_peb_samples": 213,
+              "median_finite_peb_m": 78.81657874157968,
+              "peb_p95_m": 162.46481048844376,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 234.0,
+              "uav_longest_peb_outage_s": [
+                201.0,
+                234.0,
+                204.0
+              ]
+            },
+            "test-map-1-service-task-2": {
+              "samples": 166,
+              "finite_peb_samples": 166,
+              "median_finite_peb_m": 74.71400629208924,
+              "peb_p95_m": 111.02943252941492,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 189.0,
+              "uav_longest_peb_outage_s": [
+                159.0,
+                189.0,
+                150.0
+              ]
+            },
+            "test-map-1-service-task-3": {
+              "samples": 256,
+              "finite_peb_samples": 256,
+              "median_finite_peb_m": 108.92476859138203,
+              "peb_p95_m": 198.89184519823885,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 456.0,
+              "uav_longest_peb_outage_s": [
+                456.0,
+                192.0,
+                120.0
+              ]
+            },
+            "test-map-1-service-task-4": {
+              "samples": 208,
+              "finite_peb_samples": 208,
+              "median_finite_peb_m": 89.1947361145869,
+              "peb_p95_m": 192.23317612258663,
+              "peb_service_pass_rate": 0.004807692307692308,
+              "joint_service_pass_rate": 0.004807692307692308,
+              "longest_peb_outage_s": 243.0,
+              "uav_longest_peb_outage_s": [
+                207.0,
+                243.0,
+                117.0
+              ]
+            },
+            "test-map-2-service-task-1": {
+              "samples": 158,
+              "finite_peb_samples": 158,
+              "median_finite_peb_m": 88.61810265315071,
+              "peb_p95_m": 195.6712139851128,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 195.0,
+              "uav_longest_peb_outage_s": [
+                147.0,
+                195.0,
+                132.0
+              ]
+            },
+            "test-map-2-service-task-2": {
+              "samples": 432,
+              "finite_peb_samples": 432,
+              "median_finite_peb_m": 121.96023796650638,
+              "peb_p95_m": 221.8784455072295,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 474.0,
+              "uav_longest_peb_outage_s": [
+                435.0,
+                474.0,
+                387.0
+              ]
+            },
+            "test-map-2-service-task-3": {
+              "samples": 383,
+              "finite_peb_samples": 383,
+              "median_finite_peb_m": 109.45341542181009,
+              "peb_p95_m": 200.9250403113231,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 459.0,
+              "uav_longest_peb_outage_s": [
+                459.0,
+                324.0,
+                366.0
+              ]
+            },
+            "test-map-2-service-task-4": {
+              "samples": 401,
+              "finite_peb_samples": 401,
+              "median_finite_peb_m": 113.45330665496063,
+              "peb_p95_m": 215.0973335207147,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 444.0,
+              "uav_longest_peb_outage_s": [
+                414.0,
+                444.0,
+                345.0
+              ]
+            },
+            "test-map-3-service-task-1": {
+              "samples": 173,
+              "finite_peb_samples": 173,
+              "median_finite_peb_m": 81.9264179938894,
+              "peb_p95_m": 125.2445584140383,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 186.0,
+              "uav_longest_peb_outage_s": [
+                174.0,
+                186.0,
+                159.0
+              ]
+            },
+            "test-map-3-service-task-2": {
+              "samples": 152,
+              "finite_peb_samples": 152,
+              "median_finite_peb_m": 96.85600130520939,
+              "peb_p95_m": 175.66628360327087,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 168.0,
+              "uav_longest_peb_outage_s": [
+                123.0,
+                165.0,
+                168.0
+              ]
+            },
+            "test-map-3-service-task-3": {
+              "samples": 340,
+              "finite_peb_samples": 340,
+              "median_finite_peb_m": 104.56164368209178,
+              "peb_p95_m": 217.07912353492495,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 372.0,
+              "uav_longest_peb_outage_s": [
+                372.0,
+                282.0,
+                366.0
+              ]
+            },
+            "test-map-3-service-task-4": {
+              "samples": 212,
+              "finite_peb_samples": 212,
+              "median_finite_peb_m": 100.95311542119865,
+              "peb_p95_m": 205.84281864881177,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 234.0,
+              "uav_longest_peb_outage_s": [
+                234.0,
+                168.0,
+                234.0
+              ]
+            },
+            "test-map-4-service-task-1": {
+              "samples": 221,
+              "finite_peb_samples": 221,
+              "median_finite_peb_m": 88.48808162959696,
+              "peb_p95_m": 214.8854841969342,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 318.0,
+              "uav_longest_peb_outage_s": [
+                144.0,
+                318.0,
+                201.0
+              ]
+            },
+            "test-map-4-service-task-2": {
+              "samples": 269,
+              "finite_peb_samples": 269,
+              "median_finite_peb_m": 87.43184990260379,
+              "peb_p95_m": 198.11589669835234,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 342.0,
+              "uav_longest_peb_outage_s": [
+                213.0,
+                252.0,
+                342.0
+              ]
+            },
+            "test-map-4-service-task-3": {
+              "samples": 345,
+              "finite_peb_samples": 345,
+              "median_finite_peb_m": 88.2761730219504,
+              "peb_p95_m": 196.7512300655766,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 411.0,
+              "uav_longest_peb_outage_s": [
+                411.0,
+                360.0,
+                264.0
+              ]
+            },
+            "test-map-4-service-task-4": {
+              "samples": 214,
+              "finite_peb_samples": 214,
+              "median_finite_peb_m": 89.65835175437579,
+              "peb_p95_m": 184.94842961762188,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 321.0,
+              "uav_longest_peb_outage_s": [
+                123.0,
+                198.0,
+                321.0
+              ]
+            },
+            "test-map-5-service-task-1": {
+              "samples": 194,
+              "finite_peb_samples": 194,
+              "median_finite_peb_m": 90.50049524614215,
+              "peb_p95_m": 177.69043074272506,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 255.0,
+              "uav_longest_peb_outage_s": [
+                168.0,
+                159.0,
+                255.0
+              ]
+            },
+            "test-map-5-service-task-2": {
+              "samples": 156,
+              "finite_peb_samples": 156,
+              "median_finite_peb_m": 95.38189020228165,
+              "peb_p95_m": 205.4577198751487,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 183.0,
+              "uav_longest_peb_outage_s": [
+                138.0,
+                147.0,
+                183.0
+              ]
+            },
+            "test-map-5-service-task-3": {
+              "samples": 227,
+              "finite_peb_samples": 227,
+              "median_finite_peb_m": 102.41811161211669,
+              "peb_p95_m": 201.39655575380266,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 261.0,
+              "uav_longest_peb_outage_s": [
+                261.0,
+                204.0,
+                216.0
+              ]
+            },
+            "test-map-5-service-task-4": {
+              "samples": 254,
+              "finite_peb_samples": 254,
+              "median_finite_peb_m": 98.14123665596023,
+              "peb_p95_m": 210.86781176475927,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 270.0,
+              "uav_longest_peb_outage_s": [
+                225.0,
+                270.0,
+                267.0
+              ]
+            },
+            "test-map-6-service-task-1": {
+              "samples": 237,
+              "finite_peb_samples": 237,
+              "median_finite_peb_m": 89.94170334227921,
+              "peb_p95_m": 211.93128321331304,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 282.0,
+              "uav_longest_peb_outage_s": [
+                282.0,
+                198.0,
+                231.0
+              ]
+            },
+            "test-map-6-service-task-2": {
+              "samples": 257,
+              "finite_peb_samples": 257,
+              "median_finite_peb_m": 89.53832761743531,
+              "peb_p95_m": 170.51721796031677,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 309.0,
+              "uav_longest_peb_outage_s": [
+                303.0,
+                309.0,
+                159.0
+              ]
+            },
+            "test-map-6-service-task-3": {
+              "samples": 241,
+              "finite_peb_samples": 241,
+              "median_finite_peb_m": 105.12577205603378,
+              "peb_p95_m": 238.0782978802927,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 312.0,
+              "uav_longest_peb_outage_s": [
+                195.0,
+                312.0,
+                216.0
+              ]
+            },
+            "test-map-6-service-task-4": {
+              "samples": 224,
+              "finite_peb_samples": 224,
+              "median_finite_peb_m": 90.25820557044206,
+              "peb_p95_m": 163.97131069206517,
+              "peb_service_pass_rate": 0.0,
+              "joint_service_pass_rate": 0.0,
+              "longest_peb_outage_s": 291.0,
+              "uav_longest_peb_outage_s": [
+                228.0,
+                291.0,
+                153.0
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

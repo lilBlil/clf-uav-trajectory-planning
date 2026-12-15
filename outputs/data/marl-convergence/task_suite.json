@@ -1,0 +1,1611 @@
+{
+  "map_layouts": {
+    "service-map-1": {
+      "footprint_seed": 184944,
+      "height_seed": 82019,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [
+          230,
+          150
+        ],
+        [
+          400,
+          320
+        ]
+      ],
+      "highrise_height_scale_m": 50
+    },
+    "service-map-2": {
+      "footprint_seed": 184943,
+      "height_seed": 82018,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [
+          170,
+          245
+        ],
+        [
+          340,
+          415
+        ]
+      ],
+      "highrise_height_scale_m": 50
+    },
+    "service-map-3": {
+      "footprint_seed": 20261124,
+      "minimum_street_width_m": 6
+    },
+    "validation-map-1": {
+      "footprint_seed": 184945,
+      "height_seed": 82020,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [
+          185,
+          215
+        ],
+        [
+          355,
+          385
+        ]
+      ],
+      "highrise_height_scale_m": 50
+    },
+    "test-map-1": {
+      "footprint_seed": 184946,
+      "height_seed": 82021,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [
+          210,
+          180
+        ],
+        [
+          380,
+          350
+        ]
+      ],
+      "highrise_height_scale_m": 50
+    },
+    "test-map-2": {
+      "footprint_seed": 184947,
+      "height_seed": 82022,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [
+          155,
+          220
+        ],
+        [
+          325,
+          390
+        ]
+      ],
+      "highrise_height_scale_m": 50
+    },
+    "test-map-3": {
+      "footprint_seed": 184948,
+      "height_seed": 82023,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [
+          255,
+          235
+        ],
+        [
+          425,
+          405
+        ]
+      ],
+      "highrise_height_scale_m": 50
+    },
+    "test-map-4": {
+      "footprint_seed": 184949,
+      "height_seed": 82024,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [
+          225,
+          195
+        ],
+        [
+          395,
+          365
+        ]
+      ],
+      "highrise_height_scale_m": 50
+    },
+    "test-map-5": {
+      "footprint_seed": 184950,
+      "height_seed": 82025,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [
+          180,
+          260
+        ],
+        [
+          350,
+          430
+        ]
+      ],
+      "highrise_height_scale_m": 50
+    },
+    "test-map-6": {
+      "footprint_seed": 184951,
+      "height_seed": 82026,
+      "minimum_street_width_m": 6,
+      "highrise_district_m": [
+        [
+          255,
+          155
+        ],
+        [
+          425,
+          325
+        ]
+      ],
+      "highrise_height_scale_m": 50
+    }
+  },
+  "holdout_screen": {
+    "seed": 1146138,
+    "max_draws_per_map": 30000,
+    "target_tasks_per_map": 2,
+    "minimum_uav_horizontal_od_m": 200,
+    "minimum_endpoint_separation_m": 45,
+    "minimum_detour_above_direct_distance_m": 20,
+    "accepted_geometry_screen_joint_steps": [
+      60,
+      170
+    ]
+  },
+  "representative_test_id": "test-map-2-service-task-2",
+  "train": [
+    {
+      "map": "service-map-1",
+      "id": "service-map-1-task-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            102.5,
+            227.5,
+            87.5
+          ],
+          "goal_m": [
+            302.5,
+            547.5,
+            117.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            152.5,
+            392.5,
+            77.5
+          ],
+          "goal_m": [
+            72.5,
+            182.5,
+            87.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            62.5,
+            412.5,
+            107.5
+          ],
+          "goal_m": [
+            287.5,
+            412.5,
+            117.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "service-map-1",
+      "id": "service-map-1-task-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            82.5,
+            222.5,
+            112.5
+          ],
+          "goal_m": [
+            342.5,
+            392.5,
+            97.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            362.5,
+            382.5,
+            102.5
+          ],
+          "goal_m": [
+            82.5,
+            357.5,
+            112.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            82.5,
+            442.5,
+            92.5
+          ],
+          "goal_m": [
+            67.5,
+            237.5,
+            102.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "service-map-2",
+      "id": "service-map-2-task-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            297.5,
+            242.5,
+            92.5
+          ],
+          "goal_m": [
+            87.5,
+            252.5,
+            117.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            302.5,
+            447.5,
+            107.5
+          ],
+          "goal_m": [
+            92.5,
+            207.5,
+            62.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            127.5,
+            252.5,
+            77.5
+          ],
+          "goal_m": [
+            327.5,
+            197.5,
+            92.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "service-map-2",
+      "id": "service-map-2-task-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            337.5,
+            402.5,
+            112.5
+          ],
+          "goal_m": [
+            102.5,
+            227.5,
+            97.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            277.5,
+            427.5,
+            87.5
+          ],
+          "goal_m": [
+            302.5,
+            112.5,
+            107.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            122.5,
+            202.5,
+            62.5
+          ],
+          "goal_m": [
+            322.5,
+            227.5,
+            112.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "service-map-3",
+      "id": "service-map-3-task-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            512.5,
+            207.5,
+            72.5
+          ],
+          "goal_m": [
+            277.5,
+            192.5,
+            67.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            297.5,
+            27.5,
+            102.5
+          ],
+          "goal_m": [
+            487.5,
+            472.5,
+            97.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            512.5,
+            152.5,
+            72.5
+          ],
+          "goal_m": [
+            62.5,
+            307.5,
+            97.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "service-map-3",
+      "id": "service-map-3-task-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            312.5,
+            222.5,
+            117.5
+          ],
+          "goal_m": [
+            137.5,
+            397.5,
+            107.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            302.5,
+            132.5,
+            77.5
+          ],
+          "goal_m": [
+            502.5,
+            267.5,
+            72.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            497.5,
+            397.5,
+            117.5
+          ],
+          "goal_m": [
+            517.5,
+            147.5,
+            107.5
+          ]
+        }
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "map": "validation-map-1",
+      "id": "validation-map-1-service-task-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            117.5,
+            162.5,
+            117.5
+          ],
+          "goal_m": [
+            82.5,
+            452.5,
+            107.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            292.5,
+            352.5,
+            117.5
+          ],
+          "goal_m": [
+            277.5,
+            112.5,
+            112.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            92.5,
+            442.5,
+            102.5
+          ],
+          "goal_m": [
+            302.5,
+            167.5,
+            107.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "validation-map-1",
+      "id": "validation-map-1-service-task-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            67.5,
+            452.5,
+            82.5
+          ],
+          "goal_m": [
+            262.5,
+            177.5,
+            72.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            342.5,
+            387.5,
+            97.5
+          ],
+          "goal_m": [
+            37.5,
+            457.5,
+            117.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            107.5,
+            182.5,
+            82.5
+          ],
+          "goal_m": [
+            102.5,
+            442.5,
+            117.5
+          ]
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "map": "test-map-1",
+      "id": "test-map-1-service-task-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            542.5,
+            397.5,
+            102.5
+          ],
+          "goal_m": [
+            307.5,
+            72.5,
+            77.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            307.5,
+            17.5,
+            117.5
+          ],
+          "goal_m": [
+            382.5,
+            407.5,
+            107.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            532.5,
+            467.5,
+            107.5
+          ],
+          "goal_m": [
+            542.5,
+            127.5,
+            102.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-1",
+      "id": "test-map-1-service-task-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            292.5,
+            457.5,
+            97.5
+          ],
+          "goal_m": [
+            557.5,
+            412.5,
+            87.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            182.5,
+            417.5,
+            112.5
+          ],
+          "goal_m": [
+            497.5,
+            382.5,
+            97.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            577.5,
+            397.5,
+            112.5
+          ],
+          "goal_m": [
+            437.5,
+            192.5,
+            117.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-1",
+      "id": "test-map-1-service-task-3",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            77.5,
+            47.5,
+            117.5
+          ],
+          "goal_m": [
+            492.5,
+            592.5,
+            112.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            562.5,
+            407.5,
+            92.5
+          ],
+          "goal_m": [
+            362.5,
+            107.5,
+            77.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            362.5,
+            62.5,
+            77.5
+          ],
+          "goal_m": [
+            562.5,
+            222.5,
+            82.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-1",
+      "id": "test-map-1-service-task-4",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            102.5,
+            227.5,
+            62.5
+          ],
+          "goal_m": [
+            397.5,
+            187.5,
+            77.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            362.5,
+            97.5,
+            92.5
+          ],
+          "goal_m": [
+            282.5,
+            597.5,
+            87.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            282.5,
+            412.5,
+            92.5
+          ],
+          "goal_m": [
+            462.5,
+            217.5,
+            102.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-2",
+      "id": "test-map-2-service-task-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            507.5,
+            427.5,
+            77.5
+          ],
+          "goal_m": [
+            487.5,
+            182.5,
+            87.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            517.5,
+            167.5,
+            82.5
+          ],
+          "goal_m": [
+            512.5,
+            492.5,
+            112.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            567.5,
+            212.5,
+            112.5
+          ],
+          "goal_m": [
+            547.5,
+            432.5,
+            97.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-2",
+      "id": "test-map-2-service-task-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            2.5,
+            347.5,
+            97.5
+          ],
+          "goal_m": [
+            502.5,
+            492.5,
+            107.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            492.5,
+            242.5,
+            72.5
+          ],
+          "goal_m": [
+            12.5,
+            392.5,
+            92.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            112.5,
+            417.5,
+            67.5
+          ],
+          "goal_m": [
+            492.5,
+            412.5,
+            77.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-2",
+      "id": "test-map-2-service-task-3",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            77.5,
+            152.5,
+            102.5
+          ],
+          "goal_m": [
+            322.5,
+            407.5,
+            92.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            327.5,
+            582.5,
+            112.5
+          ],
+          "goal_m": [
+            87.5,
+            247.5,
+            92.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            127.5,
+            187.5,
+            67.5
+          ],
+          "goal_m": [
+            327.5,
+            527.5,
+            102.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-2",
+      "id": "test-map-2-service-task-4",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            112.5,
+            407.5,
+            102.5
+          ],
+          "goal_m": [
+            532.5,
+            332.5,
+            92.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            307.5,
+            62.5,
+            97.5
+          ],
+          "goal_m": [
+            272.5,
+            597.5,
+            107.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            67.5,
+            597.5,
+            117.5
+          ],
+          "goal_m": [
+            542.5,
+            442.5,
+            82.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-3",
+      "id": "test-map-3-service-task-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            427.5,
+            397.5,
+            117.5
+          ],
+          "goal_m": [
+            577.5,
+            137.5,
+            112.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            502.5,
+            117.5,
+            72.5
+          ],
+          "goal_m": [
+            512.5,
+            427.5,
+            117.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            382.5,
+            162.5,
+            117.5
+          ],
+          "goal_m": [
+            562.5,
+            392.5,
+            92.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-3",
+      "id": "test-map-3-service-task-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            487.5,
+            392.5,
+            92.5
+          ],
+          "goal_m": [
+            517.5,
+            187.5,
+            92.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            497.5,
+            122.5,
+            117.5
+          ],
+          "goal_m": [
+            482.5,
+            397.5,
+            82.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            402.5,
+            407.5,
+            112.5
+          ],
+          "goal_m": [
+            407.5,
+            202.5,
+            117.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-3",
+      "id": "test-map-3-service-task-3",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            117.5,
+            517.5,
+            107.5
+          ],
+          "goal_m": [
+            507.5,
+            147.5,
+            82.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            497.5,
+            152.5,
+            67.5
+          ],
+          "goal_m": [
+            182.5,
+            412.5,
+            77.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            77.5,
+            127.5,
+            92.5
+          ],
+          "goal_m": [
+            557.5,
+            457.5,
+            97.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-3",
+      "id": "test-map-3-service-task-4",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            292.5,
+            52.5,
+            87.5
+          ],
+          "goal_m": [
+            567.5,
+            437.5,
+            112.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            277.5,
+            597.5,
+            102.5
+          ],
+          "goal_m": [
+            47.5,
+            382.5,
+            92.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            382.5,
+            117.5,
+            107.5
+          ],
+          "goal_m": [
+            412.5,
+            507.5,
+            112.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-4",
+      "id": "test-map-4-service-task-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            252.5,
+            482.5,
+            117.5
+          ],
+          "goal_m": [
+            472.5,
+            362.5,
+            97.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            482.5,
+            367.5,
+            107.5
+          ],
+          "goal_m": [
+            82.5,
+            212.5,
+            97.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            247.5,
+            407.5,
+            67.5
+          ],
+          "goal_m": [
+            572.5,
+            387.5,
+            102.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-4",
+      "id": "test-map-4-service-task-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            292.5,
+            157.5,
+            102.5
+          ],
+          "goal_m": [
+            452.5,
+            382.5,
+            112.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            267.5,
+            427.5,
+            92.5
+          ],
+          "goal_m": [
+            87.5,
+            117.5,
+            112.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            307.5,
+            12.5,
+            107.5
+          ],
+          "goal_m": [
+            312.5,
+            582.5,
+            97.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-4",
+      "id": "test-map-4-service-task-3",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            112.5,
+            12.5,
+            107.5
+          ],
+          "goal_m": [
+            292.5,
+            577.5,
+            72.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            557.5,
+            382.5,
+            102.5
+          ],
+          "goal_m": [
+            87.5,
+            147.5,
+            102.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            282.5,
+            152.5,
+            117.5
+          ],
+          "goal_m": [
+            317.5,
+            592.5,
+            107.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-4",
+      "id": "test-map-4-service-task-4",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            77.5,
+            197.5,
+            82.5
+          ],
+          "goal_m": [
+            187.5,
+            12.5,
+            117.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            507.5,
+            327.5,
+            92.5
+          ],
+          "goal_m": [
+            317.5,
+            582.5,
+            77.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            287.5,
+            572.5,
+            92.5
+          ],
+          "goal_m": [
+            297.5,
+            37.5,
+            107.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-5",
+      "id": "test-map-5-service-task-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            72.5,
+            67.5,
+            102.5
+          ],
+          "goal_m": [
+            352.5,
+            12.5,
+            112.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            327.5,
+            177.5,
+            112.5
+          ],
+          "goal_m": [
+            62.5,
+            207.5,
+            97.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            92.5,
+            192.5,
+            92.5
+          ],
+          "goal_m": [
+            517.5,
+            97.5,
+            102.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-5",
+      "id": "test-map-5-service-task-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            172.5,
+            2.5,
+            72.5
+          ],
+          "goal_m": [
+            337.5,
+            232.5,
+            117.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            312.5,
+            282.5,
+            117.5
+          ],
+          "goal_m": [
+            147.5,
+            37.5,
+            117.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            322.5,
+            22.5,
+            102.5
+          ],
+          "goal_m": [
+            527.5,
+            232.5,
+            67.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-5",
+      "id": "test-map-5-service-task-3",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            52.5,
+            97.5,
+            97.5
+          ],
+          "goal_m": [
+            482.5,
+            132.5,
+            97.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            497.5,
+            222.5,
+            62.5
+          ],
+          "goal_m": [
+            157.5,
+            117.5,
+            112.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            122.5,
+            27.5,
+            112.5
+          ],
+          "goal_m": [
+            482.5,
+            187.5,
+            87.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-5",
+      "id": "test-map-5-service-task-4",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            157.5,
+            162.5,
+            92.5
+          ],
+          "goal_m": [
+            532.5,
+            12.5,
+            102.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            522.5,
+            107.5,
+            92.5
+          ],
+          "goal_m": [
+            72.5,
+            202.5,
+            117.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            67.5,
+            172.5,
+            97.5
+          ],
+          "goal_m": [
+            512.5,
+            122.5,
+            87.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-6",
+      "id": "test-map-6-service-task-1",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            152.5,
+            377.5,
+            97.5
+          ],
+          "goal_m": [
+            567.5,
+            212.5,
+            107.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            392.5,
+            592.5,
+            102.5
+          ],
+          "goal_m": [
+            77.5,
+            427.5,
+            92.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            172.5,
+            212.5,
+            62.5
+          ],
+          "goal_m": [
+            557.5,
+            152.5,
+            112.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-6",
+      "id": "test-map-6-service-task-2",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            147.5,
+            2.5,
+            117.5
+          ],
+          "goal_m": [
+            337.5,
+            417.5,
+            107.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            122.5,
+            572.5,
+            117.5
+          ],
+          "goal_m": [
+            482.5,
+            207.5,
+            107.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            422.5,
+            177.5,
+            102.5
+          ],
+          "goal_m": [
+            232.5,
+            382.5,
+            107.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-6",
+      "id": "test-map-6-service-task-3",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            237.5,
+            27.5,
+            102.5
+          ],
+          "goal_m": [
+            502.5,
+            277.5,
+            117.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            312.5,
+            592.5,
+            107.5
+          ],
+          "goal_m": [
+            292.5,
+            72.5,
+            82.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            177.5,
+            37.5,
+            107.5
+          ],
+          "goal_m": [
+            477.5,
+            222.5,
+            107.5
+          ]
+        }
+      ]
+    },
+    {
+      "map": "test-map-6",
+      "id": "test-map-6-service-task-4",
+      "uavs": [
+        {
+          "uav_id": 0,
+          "start_m": [
+            182.5,
+            377.5,
+            102.5
+          ],
+          "goal_m": [
+            507.5,
+            192.5,
+            117.5
+          ]
+        },
+        {
+          "uav_id": 1,
+          "start_m": [
+            307.5,
+            22.5,
+            107.5
+          ],
+          "goal_m": [
+            107.5,
+            507.5,
+            92.5
+          ]
+        },
+        {
+          "uav_id": 2,
+          "start_m": [
+            102.5,
+            217.5,
+            82.5
+          ],
+          "goal_m": [
+            292.5,
+            67.5,
+            97.5
+          ]
+        }
+      ]
+    }
+  ]
+}

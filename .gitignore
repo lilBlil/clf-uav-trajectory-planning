@@ -25,6 +25,14 @@ dist/
 !/outputs/data/city-crossing/
 !/outputs/data/map-ablation/
 !/outputs/data/generalization/
+!/outputs/data/sync-residual/
+!/outputs/data/service-weights/
+!/outputs/data/marl-comparison/
+!/outputs/data/marl-convergence/
+!/outputs/data/marl-episode-training/
+!/outputs/data/marl-learned-convergence/
+/outputs/data/marl-episode-training/**/resume.pt
+/outputs/data/marl-episode-training/**/*.tmp
 !/outputs/data/fleet-scale/
 !/outputs/data/station-layout4-task3/
 !/outputs/data/跨城交叉仿真基准.zip
