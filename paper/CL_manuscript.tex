@@ -37,11 +37,6 @@
 \usepackage{orcidlink}
 \hypersetup{hidelinks}
 \graphicspath{{../outputs/figure/}{outputs/figure/}{./}}
-% Place each optional diagram beside the source to replace its placeholder.
-\newcommand{\draftpanel}[3]{\IfFileExists{#1}{\includegraphics[width=\linewidth]{#1}}{%
-\fbox{\parbox[c][#2][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\footnotesize
-\textsc{Figure placeholder}\par\medskip #3}}}}
-
 % Compact float/display spacing while preserving the normal text line spacing.
 \setlength{\textfloatsep}{6pt plus 1pt minus 2pt}
 \setlength{\floatsep}{6pt plus 1pt minus 2pt}
@@ -107,8 +102,11 @@ As shown in Fig.~\ref{fig:city}(a), we consider $U$ UAVs indexed by $n=1,\ldots,
 \end{equation}
 \begin{figure}[t]
 \centering
-\draftpanel{urban_timeline.pdf}{26mm}{(a) Urban inspection routes, stations and feasible voxels\\[5pt](b) Control, motion, positioning and downlink intervals}
-\caption{System model and operational timeline of the multi-UAV network.}
+\includegraphics[width=.86\linewidth,trim=60 10 15 55,clip]{fig1a_urban_scene.png}\par
+{\footnotesize (a)\par}\smallskip
+\includegraphics[width=\linewidth,trim=0 58 0 7,clip]{fig1b_timeline.png}\par
+{\footnotesize (b)\par}
+\caption{Multi-UAV system model. (a) UAV trajectories and BSs in a voxelized urban environment. (b) Control, movement, localization, and communication intervals within one cycle.}
 \label{fig:city}
 \end{figure}
 The mission duration is divided into discrete cycles of equal length, as illustrated in Fig.~\ref{fig:city}(b). Each cycle has duration $\Delta t=\tau_{\rm ctrl}+\tau_{\rm mov}+\tau_{\rm loc}+\tau_{\rm com}$. The UAVs first exchange control messages over a reliable link and then move to their assigned waypoints. At these waypoints, they receive positioning reference signals (PRSs) from multiple BSs and then downlink data from their respective serving BSs.
@@ -220,10 +218,11 @@ $\mathcal C_n(t)$ denotes the candidate action feature matrix, which contains th
 $\mathcal N_n(t)$ denotes the neighboring UAV state matrix, including positions, activity indicators. 
 $\mathbf N_t^0$ represents the current BS load vector. $H_t=T_{\max}-t$ denotes the number of remaining decision cycles.
 
+
 \begin{figure}[t]
 \centering
-\draftpanel{counterfactual_training.pdf}{26mm}{Shared actor and joint safety check\\[4pt]Observed return and alternative one-step transitions\\[4pt]Map lookup, centralized critic and per-UAV advantages}
-\caption{Map-aided counterfactual credit assignment in MAPPO.}
+\includegraphics[width=\linewidth]{fig2_map_cf_mappo.png}
+\caption{Map-CF-MAPPO framework for cooperative multi-UAV trajectory planning.}
 \label{fig:cf}
 \end{figure}
 According to~\eqref{eq:move}, the discrete action space of each UAV consists of 26 movement directions and hovering. 
@@ -255,7 +254,7 @@ Here, $\pi^-$ and $V_{\phi^-}$ denote the sampling policy and centralized value 
 
 The CF advantage $\widehat A_{n,t}^{\rm CF}$ thus measures how much the team return associated with UAV $n$'s sampled action exceeds or falls short of the expected return under its sampling policy. We use these individual advantages in the clipped PPO objective to update the shared actor and train the centralized critic to predict $\widehat G_t$~\cite{yu}.Algorithm~\ref{alg:cf} summarizes the training procedure.
 
-\begin{algorithm}[H]
+\begin{algorithm}[!t]
 \caption{Map-CF-MAPPO training}\label{alg:cf}
 \footnotesize
 \begin{algorithmic}[1]
